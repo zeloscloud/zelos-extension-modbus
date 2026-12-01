@@ -854,7 +854,8 @@ def _link_fields(fn: Any) -> Any:
 @zelos_sdk.action(
     "Scan Device",
     "Comprehensive, slow (tens of seconds to minutes): discover an unknown device with "
-    "reads only (FC 01-04, 43/14, 17) and return its units, identity, valid address ranges "
+    "reads only (FC 01-04, 43/14, 17) and return its units, identity, a matching bundled "
+    "device map if it has one (`device_maps`), valid address ranges "
     "and a draft register map inline: every readable address as a raw uint16 word or bool, "
     "read-only, with no datatype or byte order guessed; set those from the datasheet. "
     "For just finding devices use Auto-configure; to check an existing map use Verify Map. "
@@ -1007,20 +1008,25 @@ def verify_map(
     max_seconds: float = SCAN_ACTION_SECONDS,
 ) -> dict[str, Any]:
     """Verify a register map against a device; the report inline."""
-    from zelos_extension_modbus.register_map import load_configured_map
+    from zelos_extension_modbus.register_map import load_configured_map, load_library_map
     from zelos_extension_modbus.scan import quiet_pymodbus
     from zelos_extension_modbus.scan import verify_map as run_verify
 
     _refuse_if_running()
     endpoint, conn = _endpoint(target, transport, port, baudrate, parity, stopbits)
     unit = int(unit_id)
+    device: dict[str, Any] = {}
     if not map_file.strip():
         configured = [d for d in conn.get("devices") or [] if d.get("unit_id", 1) == unit]
-        map_file = (configured or [{}])[0].get("register_map_file") or ""
-    if not map_file:
+        device = (configured or [{}])[0]
+        map_file = device.get("register_map_file") or ""
+    if map_file:
+        register_map = load_configured_map(map_file)
+    elif device.get("register_map") == "library":
+        register_map = load_library_map(device.get("device_map") or "")
+    else:
         raise ValueError(f"No register map given and none configured for unit {unit}.")
     quiet_pymodbus()
-    register_map = load_configured_map(map_file)
     max_seconds = min(float(max_seconds), VERIFY_TIMEOUT - 60)
     return asyncio.run(run_verify(endpoint, register_map, unit, max_seconds=max_seconds))
 
@@ -1531,9 +1537,11 @@ def _merge(connections: list[dict[str, Any]], found: list[dict[str, Any]]) -> li
                     device["register_map"] = "sunspec"
                     notes.append("register_map set to sunspec")
             maps = f.get("device_maps") or []
-            if maps and device.get("device_map") not in maps:
+            source = device.get("register_map", "file")
+            picked = source == "library" and device.get("device_map")
+            if maps and picked not in maps:
                 names = " or ".join(maps)
-                if device.get("register_map_file") or device.get("register_map", "file") != "file":
+                if device.get("register_map_file") or picked or source == "sunspec":
                     notes.append(f"{names} detected, register map kept")
                 elif len(maps) > 1:
                     notes.append(f"choose device map {names}")

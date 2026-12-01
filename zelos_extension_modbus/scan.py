@@ -788,13 +788,15 @@ async def _discover_link(
         for device in [f for f in s.found if f["at"] == link.label]:
             if link.label in s.lost:
                 break
-            with contextlib.suppress(BudgetExceeded), link.stage("identify"):
-                device["identity"] = await identify(link, device["unit_id"])
-                if (base := await detect_sunspec(link, device["unit_id"])) is not None:
-                    device["sunspec"] = base + 1
-                    continue
+            unit = device["unit_id"]
+            with contextlib.suppress(BudgetExceeded):
+                with link.stage("identify"):
+                    device["identity"] = await identify(link, unit)
+                    if (base := await detect_sunspec(link, unit)) is not None:
+                        device["sunspec"] = base + 1
+                        continue
                 with link.stage("fingerprint"):
-                    if maps := await detect_maps(link, device["unit_id"], device["identity"]):
+                    if maps := await detect_maps(link, unit, device["identity"]):
                         device["device_maps"] = maps
     except Exception as e:  # noqa: BLE001  one link's fault must not lose the others' finds
         logger.warning("%s: search failed: %r", link.label, e)
@@ -1167,7 +1169,6 @@ async def scan_device(
             "message": "Bundled device map: set register_map to library and device_map to "
             + " or ".join(maps),
         }
-        return device, None  # as for SunSpec
 
     words = RangeFinder(link, unit, MODBUS_MAX_READ_COUNT)
     bits = RangeFinder(link, unit, MODBUS_MAX_BIT_READ_COUNT)

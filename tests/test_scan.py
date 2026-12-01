@@ -553,16 +553,21 @@ class TestAutoConfig:
             tcp | {"unit_id": 1, "device_maps": ["woodward/easygen_3000xt_5010"]},
             tcp | {"unit_id": 2, "device_maps": ["deif/agc_150"]},
             tcp | {"unit_id": 3, "device_maps": ["sma/a", "sma/b"]},
+            tcp | {"unit_id": 4, "device_maps": ["deif/agc_150"]},
         ]
-        conn = {"host": "h", "port": 502, "devices": [{"unit_id": 2, "register_map_file": "m"}]}
+        stale = {"unit_id": 4, "device_map": "deif/agc_150"}  # a map named, library not chosen
+        devices = [{"unit_id": 2, "register_map_file": "m"}, stale]
+        conn = {"host": "h", "port": 502, "devices": devices}
         got, _, _ = self._run(monkeypatch, found)(config={"connections": [conn]})
         assert got["message"] == (
             "h:502: found units 1 (device map set to woodward/easygen_3000xt_5010), "
             "2 (deif/agc_150 detected, register map kept), "
-            "3 (choose device map sma/a or sma/b); added 1, 3."
+            "3 (choose device map sma/a or sma/b), "
+            "4 (device map set to deif/agc_150); added 1, 3."
         )
         assert got["config"]["connections"][0]["devices"] == [
             {"unit_id": 2, "register_map_file": "m"},
+            {"unit_id": 4, "device_map": "deif/agc_150", "register_map": "library"},
             {"unit_id": 1, "register_map": "library", "device_map": "woodward/easygen_3000xt_5010"},
             {"unit_id": 3},
         ]

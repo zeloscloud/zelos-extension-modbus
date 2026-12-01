@@ -215,7 +215,7 @@ Set a device's Register Map to `library` and pick its Device Map. The maps are b
 | Woodward | `woodward/easygen_3000xt_5010`, `..._5016` | easYgen-3000XT genset control, data protocols 5010 and 5016 |
 | DEIF | `deif/agc_150`, `deif/agc_4_mk_ii` | AGC 150 and AGC-4 Mk II genset controllers |
 | Deep Sea Electronics | `dse/gencomm_73xx` | GenComm, DSE 72xx/73xx |
-| SMA | `sma/<family>` (`sbs3_7_6_0_10`, `stp_x_12_25`, ...) | SMA Modbus profile (unit ID 3): Sunny Boy, Sunny Boy Storage, Sunny Island, Sunny Tripower |
+| SMA | `sma/<family>` (`sbs3_7_6_0_10`, `stp_x_12_25`, ...) | SMA Modbus profile (unit ID 3): Sunny Boy, Sunny Boy Storage, Sunny Island, Sunny Tripower. A `_gg10` map is for a country data set of 2018 or later (SMA Grid Guard 10.0) |
 | Huawei | `huawei/sun2000`, `..._battery`, `..._meter` | SUN2000 inverter, its battery and its power meter |
 | Sungrow | `sungrow/sg_string`, `sungrow/sh_hybrid` | String and residential hybrid inverters |
 | Schneider Electric | `schneider/pm8000`, `schneider/iem3150`, `schneider/iem3155` | PowerLogic PM8000; iEM3100/3200/3300 energy meters |
@@ -225,7 +225,7 @@ Set a device's Register Map to `library` and pick its Device Map. The maps are b
 | KEBA | `keba/kecontact_p30` | KeContact P30 (unit ID 255) |
 | Alfen | `alfen/eve_station`, `alfen/eve_socket` | Eve charging station (unit 200) and its sockets (units 1, 2) |
 
-Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, Woodward easYgen-3000XT, DEIF AGC 150, SMA, Huawei SUN2000, Sungrow, Schneider iEM3150/iEM3155, KEBA KeContact P30 and Alfen Eve (unit 200). It reads the identity the vendor documents (a protocol number, a device type code, a product code) from each device that answered. Where two maps fit the same device type, it names both and you pick one.
+Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, Woodward easYgen-3000XT, DEIF AGC 150, SMA, Huawei SUN2000, Sungrow, Schneider iEM3150/iEM3155, KEBA KeContact P30 and Alfen Eve (unit 200). It reads the identity the vendor documents (a protocol number, a device type code, a product code) from each device that answered. Where two maps fit the same device type, it names both and you pick one. Scan Device names the match in its report, and Verify Map checks a device against its bundled map.
 
 To adapt a bundled map, save a copy with `save_map` and use it as a Register Map File.
 
