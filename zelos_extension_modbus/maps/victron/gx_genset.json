@@ -1,0 +1,404 @@
+{
+  "name": "victron_gx_genset",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.genset. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "genset": [
+      {
+        "name": "ProductId",
+        "address": 3212,
+        "datatype": "uint16",
+        "description": "Generator model"
+      },
+      {
+        "name": "StatusCode",
+        "address": 3213,
+        "datatype": "uint16",
+        "values": {
+          "0": "Standby",
+          "1": "Startup 1",
+          "2": "Startup 2",
+          "3": "Startup 3",
+          "4": "Startup 4",
+          "5": "Startup 5",
+          "6": "Startup 6",
+          "7": "Startup 7",
+          "8": "Running",
+          "9": "Stopping",
+          "10": "Error"
+        },
+        "description": "Status"
+      },
+      {
+        "name": "ErrorCode",
+        "address": 3214,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "AC voltage L1 too low",
+          "2": "AC frequency L1 too low",
+          "3": "AC current too low",
+          "4": "AC power too low",
+          "5": "Emergency stop",
+          "6": "Servo current too low",
+          "7": "Oil pressure too low",
+          "8": "Engine temperature too low",
+          "9": "Winding temperature too low",
+          "10": "Exhaust temperature too low",
+          "13": "Starter current too low",
+          "14": "Glow current too low",
+          "15": "Glow current too low",
+          "16": "Fuel holding magnet current too low",
+          "17": "Stop solenoid hold coil current too low",
+          "18": "Stop solenoid pull coil current too low",
+          "19": "Optional DC out current too low",
+          "20": "5V output voltage too low",
+          "21": "Boost output current too low",
+          "22": "Panel supply current too high",
+          "25": "Starter battery voltage too low",
+          "26": "Startup aborted (rotation too low)",
+          "28": "Rotation too low",
+          "29": "Power contactor current too low",
+          "30": "AC voltage L2 too low",
+          "31": "AC frequency L2 too low",
+          "32": "AC current L2 too low",
+          "33": "AC power L2 too low",
+          "34": "AC voltage L3 too low",
+          "35": "AC frequency L3 too low",
+          "36": "AC current L3 too low",
+          "37": "AC power L3 too low",
+          "62": "Fuel temperature too low",
+          "63": "Fuel level too low",
+          "65": "AC voltage L1 too high",
+          "66": "AC frequency too high",
+          "67": "AC current too high",
+          "68": "AC power too high",
+          "70": "Servo current too high",
+          "71": "Oil pressure too high",
+          "72": "Engine temperature too high",
+          "73": "Winding temperature too high",
+          "74": "Exhaust temperature too low",
+          "77": "Starter current too low",
+          "78": "Glow current too high",
+          "79": "Glow current too high",
+          "80": "Fuel holding magnet current too high",
+          "81": "Stop solenoid hold coil current too high",
+          "82": "Stop solenoid pull coil current too high",
+          "83": "Optional DC out current too high",
+          "84": "5V output voltage too high",
+          "85": "Boost output current too high",
+          "89": "Starter battery voltage too high",
+          "90": "Startup aborted (rotation too high)",
+          "92": "Rotation too high",
+          "93": "Power contactor current too high",
+          "94": "AC voltage L2 too high",
+          "95": "AC frequency L2 too high",
+          "96": "AC current L2 too high",
+          "97": "AC power L2 too high",
+          "98": "AC voltage L3 too high",
+          "99": "AC frequency L3 too high",
+          "100": "AC current L3 too high",
+          "101": "AC power L3 too high",
+          "126": "Fuel temperature too high",
+          "127": "Fuel level too high",
+          "130": "Lost control unit",
+          "131": "Lost panel",
+          "132": "Service needed",
+          "133": "Lost 3-phase module",
+          "134": "Lost AGT module",
+          "135": "Synchronization failure",
+          "137": "Intake airfilter",
+          "139": "Lost sync. module",
+          "140": "Load-balance failed",
+          "141": "Sync-mode deactivated",
+          "142": "Engine controller",
+          "148": "Rotating field wrong",
+          "149": "Fuel level sensor lost",
+          "150": "Init failed",
+          "151": "Watchdog",
+          "152": "Out: winding",
+          "153": "Out: exhaust",
+          "154": "Out: Cyl. head",
+          "155": "Inverter over temperature",
+          "156": "Inverter overload",
+          "157": "Inverter communication lost",
+          "158": "Inverter sync failed",
+          "159": "CAN communication lost",
+          "160": "L1 overload",
+          "161": "L2 overload",
+          "162": "L3 overload",
+          "163": "DC overload",
+          "164": "DC overvoltage",
+          "165": "Emergency stop",
+          "166": "No connection",
+          "65280": "Unknown error"
+        },
+        "description": "Error"
+      },
+      {
+        "name": "RemoteStartModeEnabled",
+        "address": 3215,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Auto start"
+      },
+      {
+        "name": "StarterVoltage",
+        "address": 3222,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Starter voltage"
+      },
+      {
+        "name": "Start",
+        "address": 3223,
+        "datatype": "uint16",
+        "values": {
+          "0": "Stop",
+          "1": "Start"
+        },
+        "description": "Start generator. This is normally controlled by the start/stop service. In Venus 3.00 and later, use com.victronenergy.generator/ManualStart instead."
+      },
+      {
+        "name": "CustomName",
+        "address": 3250,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Engine": [
+      {
+        "name": "Load",
+        "address": 3216,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "Engine load"
+      },
+      {
+        "name": "Speed",
+        "address": 3217,
+        "datatype": "uint16",
+        "unit": "RPM",
+        "description": "Engine speed"
+      },
+      {
+        "name": "OperatingHours",
+        "address": 3218,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "s",
+        "description": "Engine operating hours"
+      },
+      {
+        "name": "CoolantTemperature",
+        "address": 3219,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Engine coolant temperature"
+      },
+      {
+        "name": "WindingTemperature",
+        "address": 3220,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Engine winding temperature"
+      },
+      {
+        "name": "ExhaustTemperature",
+        "address": 3221,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Engine exhaust temperature"
+      },
+      {
+        "name": "OilPressure",
+        "address": 3224,
+        "datatype": "int16",
+        "unit": "kPa",
+        "description": "Oil pressure"
+      },
+      {
+        "name": "OilTemperature",
+        "address": 3228,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "description": "Engine oil temperature"
+      }
+    ],
+    "Ac": [
+      {
+        "name": "L1_Voltage",
+        "address": 3200,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Phase 1 voltage"
+      },
+      {
+        "name": "L2_Voltage",
+        "address": 3201,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Phase 2 voltage"
+      },
+      {
+        "name": "L3_Voltage",
+        "address": 3202,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Phase 3 voltage"
+      },
+      {
+        "name": "L1_Current",
+        "address": 3203,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Phase 1 current"
+      },
+      {
+        "name": "L2_Current",
+        "address": 3204,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Phase 2 current"
+      },
+      {
+        "name": "L3_Current",
+        "address": 3205,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Phase 3 current"
+      },
+      {
+        "name": "Frequency",
+        "address": 3209,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "AC Frequency"
+      },
+      {
+        "name": "L1_Power",
+        "address": 3230,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Phase 1 power"
+      },
+      {
+        "name": "L2_Power",
+        "address": 3232,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Phase 2 power"
+      },
+      {
+        "name": "L3_Power",
+        "address": 3234,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Phase 3 power"
+      },
+      {
+        "name": "L1_PowerFactor",
+        "address": 3236,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L1 Power Factor"
+      },
+      {
+        "name": "L2_PowerFactor",
+        "address": 3237,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L2 Power Factor"
+      },
+      {
+        "name": "L3_PowerFactor",
+        "address": 3238,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L3 Power Factor"
+      },
+      {
+        "name": "PowerFactor",
+        "address": 3239,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "Total Power Factor"
+      }
+    ],
+    "Error": [
+      {
+        "name": "0_Id",
+        "address": 5000,
+        "datatype": "string",
+        "length": 16,
+        "description": "1st Error string (for third party gensets)"
+      },
+      {
+        "name": "1_Id",
+        "address": 5016,
+        "datatype": "string",
+        "length": 16,
+        "description": "2nd Error string (for third party gensets)"
+      },
+      {
+        "name": "2_Id",
+        "address": 5032,
+        "datatype": "string",
+        "length": 16,
+        "description": "3rd Error string (for third party gensets)"
+      },
+      {
+        "name": "3_Id",
+        "address": 5048,
+        "datatype": "string",
+        "length": 16,
+        "description": "4th Error string (for third party gensets)"
+      },
+      {
+        "name": "4_Id",
+        "address": 5064,
+        "datatype": "string",
+        "length": 16,
+        "description": "5th Error string (for third party gensets)"
+      },
+      {
+        "name": "5_Id",
+        "address": 5080,
+        "datatype": "string",
+        "length": 16,
+        "description": "6th Error string (for third party gensets)"
+      },
+      {
+        "name": "6_Id",
+        "address": 5096,
+        "datatype": "string",
+        "length": 16,
+        "description": "7th Error string (for third party gensets)"
+      },
+      {
+        "name": "7_Id",
+        "address": 5112,
+        "datatype": "string",
+        "length": 16,
+        "description": "8th Error string (for third party gensets)"
+      }
+    ]
+  }
+}

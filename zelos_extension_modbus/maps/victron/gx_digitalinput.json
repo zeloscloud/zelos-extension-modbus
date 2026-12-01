@@ -1,0 +1,56 @@
+{
+  "name": "victron_gx_digitalinput",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.digitalinput. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "digitalinput": [
+      {
+        "name": "Count",
+        "address": 3420,
+        "datatype": "uint32",
+        "description": "Count"
+      },
+      {
+        "name": "State",
+        "address": 3422,
+        "datatype": "uint16",
+        "description": "State"
+      },
+      {
+        "name": "Alarm",
+        "address": 3423,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Alarm"
+      },
+      {
+        "name": "Type",
+        "address": 3424,
+        "datatype": "uint16",
+        "values": {
+          "2": "Door",
+          "3": "Bilge pump",
+          "4": "Bilge alarm",
+          "5": "Burglar alarm",
+          "6": "Smoke alarm",
+          "7": "Fire alarm",
+          "8": "CO2 alarm",
+          "9": "Generator"
+        },
+        "description": "Type"
+      },
+      {
+        "name": "CustomName",
+        "address": 3430,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

@@ -1,0 +1,568 @@
+{
+  "name": "carlo_gavazzi_em24",
+  "description": "Carlo Gavazzi EM24-DIN energy analyzer, PFA, PFB and X models (Modbus RTU, RS485). From 'EM24-DIN PFA, PFB & X models COMMUNICATION PROTOCOL', Version 4 Revision 0, December 03th, 2012, tables 2.3-1 to 2.7-1 and 2.9-12, https://www.gavazzi.no/wp-content/uploads/EM24_IS_CP.pdf (sha256 b0480349f670). Addresses are the 'Modicom address' minus 300000. Tables 2.4-1 to 2.7-1 are 'limited to a word at a time': their registers alternate input/holding (the document: functions 03h and 04h have exactly the same effect) so each is read alone. Read-only.",
+  "device": {
+    "address_base": 1,
+    "byte_order": "big_swap",
+    "max_block_size": 11,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Instantaneous_variables_and_meters": [
+      {
+        "name": "V_L1-N",
+        "address": 1,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L1-N"
+      },
+      {
+        "name": "V_L2-N",
+        "address": 3,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L2-N"
+      },
+      {
+        "name": "V_L3-N",
+        "address": 5,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L3-N"
+      },
+      {
+        "name": "V_L1-L2",
+        "address": 7,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L1-L2"
+      },
+      {
+        "name": "V_L2-L3",
+        "address": 9,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L2-L3"
+      },
+      {
+        "name": "V_L3-L1",
+        "address": 11,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L3-L1"
+      },
+      {
+        "name": "A_L1",
+        "address": 13,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "A L1"
+      },
+      {
+        "name": "A_L2",
+        "address": 15,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "A L2"
+      },
+      {
+        "name": "A_L3",
+        "address": 17,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "A L3"
+      },
+      {
+        "name": "W_L1",
+        "address": 19,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "W",
+        "scale": 0.1,
+        "description": "W L1"
+      },
+      {
+        "name": "W_L2",
+        "address": 21,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "W",
+        "scale": 0.1,
+        "description": "W L2"
+      },
+      {
+        "name": "W_L3",
+        "address": 23,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "W",
+        "scale": 0.1,
+        "description": "W L3"
+      },
+      {
+        "name": "VA_L1",
+        "address": 25,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "VA",
+        "scale": 0.1,
+        "description": "VA L1"
+      },
+      {
+        "name": "VA_L2",
+        "address": 27,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "VA",
+        "scale": 0.1,
+        "description": "VA L2"
+      },
+      {
+        "name": "VA_L3",
+        "address": 29,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "VA",
+        "scale": 0.1,
+        "description": "VA L3"
+      },
+      {
+        "name": "VAR_L1",
+        "address": 31,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "var",
+        "scale": 0.1,
+        "description": "VAR L1"
+      },
+      {
+        "name": "VAR_L2",
+        "address": 33,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "var",
+        "scale": 0.1,
+        "description": "VAR L2"
+      },
+      {
+        "name": "VAR_L3",
+        "address": 35,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "var",
+        "scale": 0.1,
+        "description": "VAR L3"
+      },
+      {
+        "name": "V_L-N_sum",
+        "address": 37,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L-N \u2211"
+      },
+      {
+        "name": "V_L-L_sum",
+        "address": 39,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "V L-L \u2211"
+      },
+      {
+        "name": "W_sum",
+        "address": 41,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "W",
+        "scale": 0.1,
+        "description": "W \u2211"
+      },
+      {
+        "name": "VA_sum",
+        "address": 43,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "VA",
+        "scale": 0.1,
+        "description": "VA \u2211"
+      },
+      {
+        "name": "VAR_sum",
+        "address": 45,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "var",
+        "scale": 0.1,
+        "description": "VAR \u2211"
+      },
+      {
+        "name": "DMD_W_sum",
+        "address": 47,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "W",
+        "scale": 0.1,
+        "description": "DMD W \u2211"
+      },
+      {
+        "name": "DMD_VA_sum",
+        "address": 49,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "VA",
+        "scale": 0.1,
+        "description": "DMD VA \u2211"
+      },
+      {
+        "name": "PF_L1",
+        "address": 51,
+        "type": "input",
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "PF L1. Value weight: PF*1000. Negative values correspond to lead(C), positive value correspond to lag(L)"
+      },
+      {
+        "name": "PF_L2",
+        "address": 52,
+        "type": "input",
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "PF L2. Value weight: PF*1000. Negative values correspond to lead(C), positive value correspond to lag(L)"
+      },
+      {
+        "name": "PF_L3",
+        "address": 53,
+        "type": "input",
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "PF L3. Value weight: PF*1000. Negative values correspond to lead(C), positive value correspond to lag(L)"
+      },
+      {
+        "name": "PF_sum",
+        "address": 54,
+        "type": "input",
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "PF \u2211. Value weight: PF*1000. Negative values correspond to lead(C), positive value correspond to lag(L)"
+      },
+      {
+        "name": "Phase_sequence",
+        "address": 55,
+        "type": "input",
+        "datatype": "int16",
+        "values": {
+          "-1": "L1-L3-L2",
+          "0": "L1-L2-L3"
+        },
+        "description": "Phase sequence. Value -1 correspond to L1-L3-L2 sequence, value 0 correspond to L1-L2-L3 sequence (this value is meaningful only in case of 3-phase systems)"
+      },
+      {
+        "name": "Hz",
+        "address": 56,
+        "type": "input",
+        "datatype": "int16",
+        "unit": "Hz",
+        "scale": 0.1,
+        "description": "Hz"
+      },
+      {
+        "name": "kWh_pos_TOT",
+        "address": 63,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) TOT"
+      },
+      {
+        "name": "kvarh_pos_TOT",
+        "address": 65,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) TOT"
+      },
+      {
+        "name": "KWh_pos_PAR",
+        "address": 67,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "KWh(+) PAR"
+      },
+      {
+        "name": "kvarh_pos_PAR",
+        "address": 69,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) PAR"
+      },
+      {
+        "name": "kWh_pos_L1",
+        "address": 71,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) L1"
+      },
+      {
+        "name": "kWh_pos_L2",
+        "address": 73,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) L2"
+      },
+      {
+        "name": "kWh_pos_L3",
+        "address": 75,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) L3"
+      },
+      {
+        "name": "kWh_pos_T1",
+        "address": 77,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) T1"
+      },
+      {
+        "name": "kWh_pos_T2",
+        "address": 79,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) T2"
+      },
+      {
+        "name": "kWh_pos_T3",
+        "address": 81,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) T3"
+      },
+      {
+        "name": "kWh_pos_T4",
+        "address": 83,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(+) T4"
+      },
+      {
+        "name": "kvarh_pos_T1",
+        "address": 85,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) T1"
+      },
+      {
+        "name": "kvarh_pos_T2",
+        "address": 87,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) T2"
+      },
+      {
+        "name": "kvarh_pos_T3",
+        "address": 89,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) T3"
+      },
+      {
+        "name": "kvarh_pos_T4",
+        "address": 91,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(+) T4"
+      },
+      {
+        "name": "kWh_neg_TOT",
+        "address": 93,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kWh",
+        "scale": 0.1,
+        "description": "kWh(-) TOT"
+      },
+      {
+        "name": "kvarh_neg_TOT",
+        "address": 95,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "kvarh",
+        "scale": 0.1,
+        "description": "kvarh(-) TOT"
+      },
+      {
+        "name": "Hour",
+        "address": 97,
+        "type": "input",
+        "datatype": "int32",
+        "unit": "h",
+        "scale": 0.01,
+        "description": "Hour"
+      },
+      {
+        "name": "Counter_1",
+        "address": 99,
+        "type": "input",
+        "datatype": "int32",
+        "description": "Counter 1. Value weight: Eng.Unit*10 or *100 or *1000 (see digital input configuration menu); logged raw"
+      },
+      {
+        "name": "Counter_2",
+        "address": 101,
+        "type": "input",
+        "datatype": "int32",
+        "description": "Counter 2. Value weight: Eng.Unit*10 or *100 or *1000 (see digital input configuration menu); logged raw"
+      },
+      {
+        "name": "Counter_3",
+        "address": 103,
+        "type": "input",
+        "datatype": "int32",
+        "description": "Counter 3. Value weight: Eng.Unit*10 or *100 or *1000 (see digital input configuration menu); logged raw"
+      }
+    ],
+    "Digital_input_status": [
+      {
+        "name": "Digital_input_status_Ch1",
+        "address": 769,
+        "type": "input",
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "bit0=input status Ch1; bit=0 input close, bit=1 input open"
+      },
+      {
+        "name": "Digital_input_status_Ch2",
+        "address": 769,
+        "type": "input",
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "bit1=input status Ch2; bit=0 input close, bit=1 input open"
+      },
+      {
+        "name": "Digital_input_status_Ch3",
+        "address": 769,
+        "type": "input",
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "bit2=input status Ch3; bit=0 input close, bit=1 input open"
+      }
+    ],
+    "Current_tariff": [
+      {
+        "name": "Current_tariff",
+        "address": 770,
+        "type": "holding",
+        "datatype": "uint16",
+        "values": {
+          "0": "tariff 1",
+          "1": "tariff 2",
+          "2": "tariff 3",
+          "3": "tariff 4"
+        }
+      }
+    ],
+    "Firmware_version_and_revision_code": [
+      {
+        "name": "Version_code",
+        "address": 771,
+        "type": "input",
+        "datatype": "uint16",
+        "values": {
+          "0": "EM24DINAV93XO2PFA",
+          "2": "EM24DINAV93XISPFA",
+          "3": "EM24DINAV93XXXPFA",
+          "4": "EM24DINAV23XO2PFA",
+          "5": "EM24DINAV23XISPFA",
+          "6": "EM24DINAV23XXXPFA",
+          "7": "EM24DINAV53xO2PFA",
+          "9": "EM24DINAV53xISPFA",
+          "10": "EM24DINAV53xXXPFA",
+          "75": "EM24DINAV63xO2X",
+          "76": "EM24DINAV63xR2X",
+          "77": "EM24DINAV63xISX",
+          "78": "EM24DINAV63xXXX"
+        },
+        "description": "PFA models as labelled; PFB models: add 128 to the value of the corresponding PFA models; X models: add 64 (and 75-78 as labelled)"
+      },
+      {
+        "name": "Revision_code",
+        "address": 772,
+        "type": "holding",
+        "datatype": "uint16"
+      }
+    ],
+    "Front_selector_status": [
+      {
+        "name": "Front_selector_status",
+        "address": 773,
+        "type": "input",
+        "datatype": "uint16",
+        "values": {
+          "0": "keypad unlocked",
+          "1": "keypad unlocked",
+          "2": "keypad unlocked",
+          "3": "keypad locked"
+        }
+      }
+    ],
+    "Serial_number": [
+      {
+        "name": "Serial_number",
+        "address": 4865,
+        "type": "input",
+        "datatype": "string",
+        "length": 7,
+        "description": "Letter 1 to 13 (from SX), two ASCII codes per word, MSB first; the last word carries one letter"
+      }
+    ]
+  }
+}

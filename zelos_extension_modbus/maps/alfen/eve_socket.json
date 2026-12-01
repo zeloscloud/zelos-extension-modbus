@@ -1,0 +1,436 @@
+{
+  "name": "alfen_eve_socket",
+  "description": "Alfen Eve charging station (NG9xx platform), Modbus TCP server, port 502, socket registers, FC 03: unit ID 1 is the single or left socket, unit ID 2 the right socket of a double station. Station registers are on unit 200: map alfen/eve_station. A meter that does not measure a value returns NaN (no value). Source: Alfen \"Modbus for ACE Configuration Guide\", Version 1.0, EN 05/2025, https://alfen.com/media/1047/download (sha256 c6193bef31dc). \u00a9 Alfen B.V. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big",
+    "max_read_gap": 0
+  },
+  "events": {
+    "Meter": [
+      {
+        "name": "State_initialised",
+        "address": 300,
+        "datatype": "uint16",
+        "bit": 0,
+        "invalid": [
+          65535
+        ],
+        "description": "One bit of the meter state word"
+      },
+      {
+        "name": "State_updated",
+        "address": 300,
+        "datatype": "uint16",
+        "bit": 1,
+        "invalid": [
+          65535
+        ],
+        "description": "One bit of the meter state word"
+      },
+      {
+        "name": "State_warning",
+        "address": 300,
+        "datatype": "uint16",
+        "bit": 2,
+        "invalid": [
+          65535
+        ],
+        "description": "One bit of the meter state word"
+      },
+      {
+        "name": "State_error",
+        "address": 300,
+        "datatype": "uint16",
+        "bit": 3,
+        "invalid": [
+          65535
+        ],
+        "description": "One bit of the meter state word"
+      },
+      {
+        "name": "Last_value_age",
+        "address": 301,
+        "datatype": "uint64",
+        "unit": "s",
+        "scale": 0.001,
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Time since the last measurement; register counts milliseconds"
+      },
+      {
+        "name": "Type",
+        "address": 305,
+        "datatype": "uint16",
+        "values": {
+          "0": "RTU",
+          "1": "TCP/IP",
+          "2": "UDP",
+          "3": "P1",
+          "4": "Other"
+        },
+        "invalid": [
+          65535
+        ],
+        "description": "How the energy meter is connected"
+      },
+      {
+        "name": "Frequency",
+        "address": 336,
+        "datatype": "float32",
+        "unit": "Hz"
+      }
+    ],
+    "Voltage": [
+      {
+        "name": "L1-N",
+        "address": 306,
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "L2-N",
+        "address": 308,
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "L3-N",
+        "address": 310,
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "L1-L2",
+        "address": 312,
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "L2-L3",
+        "address": 314,
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "L3-L1",
+        "address": 316,
+        "datatype": "float32",
+        "unit": "V"
+      }
+    ],
+    "Current": [
+      {
+        "name": "N",
+        "address": 318,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "L1",
+        "address": 320,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "L2",
+        "address": 322,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "L3",
+        "address": 324,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Sum",
+        "address": 326,
+        "datatype": "float32",
+        "unit": "A"
+      }
+    ],
+    "Power_factor": [
+      {
+        "name": "L1",
+        "address": 328,
+        "datatype": "float32"
+      },
+      {
+        "name": "L2",
+        "address": 330,
+        "datatype": "float32"
+      },
+      {
+        "name": "L3",
+        "address": 332,
+        "datatype": "float32"
+      },
+      {
+        "name": "Sum",
+        "address": 334,
+        "datatype": "float32"
+      }
+    ],
+    "Real_power": [
+      {
+        "name": "L1",
+        "address": 338,
+        "datatype": "float32",
+        "unit": "W"
+      },
+      {
+        "name": "L2",
+        "address": 340,
+        "datatype": "float32",
+        "unit": "W"
+      },
+      {
+        "name": "L3",
+        "address": 342,
+        "datatype": "float32",
+        "unit": "W"
+      },
+      {
+        "name": "Sum",
+        "address": 344,
+        "datatype": "float32",
+        "unit": "W"
+      }
+    ],
+    "Apparent_power": [
+      {
+        "name": "L1",
+        "address": 346,
+        "datatype": "float32",
+        "unit": "VA"
+      },
+      {
+        "name": "L2",
+        "address": 348,
+        "datatype": "float32",
+        "unit": "VA"
+      },
+      {
+        "name": "L3",
+        "address": 350,
+        "datatype": "float32",
+        "unit": "VA"
+      },
+      {
+        "name": "Sum",
+        "address": 352,
+        "datatype": "float32",
+        "unit": "VA"
+      }
+    ],
+    "Reactive_power": [
+      {
+        "name": "L1",
+        "address": 354,
+        "datatype": "float32",
+        "unit": "var"
+      },
+      {
+        "name": "L2",
+        "address": 356,
+        "datatype": "float32",
+        "unit": "var"
+      },
+      {
+        "name": "L3",
+        "address": 358,
+        "datatype": "float32",
+        "unit": "var"
+      },
+      {
+        "name": "Sum",
+        "address": 360,
+        "datatype": "float32",
+        "unit": "var"
+      }
+    ],
+    "Energy_delivered": [
+      {
+        "name": "L1",
+        "address": 362,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "L2",
+        "address": 366,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "L3",
+        "address": 370,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "Sum",
+        "address": 374,
+        "datatype": "float64",
+        "unit": "Wh"
+      }
+    ],
+    "Energy_consumed": [
+      {
+        "name": "L1",
+        "address": 378,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "L2",
+        "address": 382,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "L3",
+        "address": 386,
+        "datatype": "float64",
+        "unit": "Wh"
+      },
+      {
+        "name": "Sum",
+        "address": 390,
+        "datatype": "float64",
+        "unit": "Wh"
+      }
+    ],
+    "Apparent_energy": [
+      {
+        "name": "L1",
+        "address": 394,
+        "datatype": "float64",
+        "unit": "VAh"
+      },
+      {
+        "name": "L2",
+        "address": 398,
+        "datatype": "float64",
+        "unit": "VAh"
+      },
+      {
+        "name": "L3",
+        "address": 402,
+        "datatype": "float64",
+        "unit": "VAh"
+      },
+      {
+        "name": "Sum",
+        "address": 406,
+        "datatype": "float64",
+        "unit": "VAh"
+      }
+    ],
+    "Reactive_energy": [
+      {
+        "name": "L1",
+        "address": 410,
+        "datatype": "float64",
+        "unit": "varh"
+      },
+      {
+        "name": "L2",
+        "address": 414,
+        "datatype": "float64",
+        "unit": "varh"
+      },
+      {
+        "name": "L3",
+        "address": 418,
+        "datatype": "float64",
+        "unit": "varh"
+      },
+      {
+        "name": "Sum",
+        "address": 422,
+        "datatype": "float64",
+        "unit": "varh"
+      }
+    ],
+    "Socket": [
+      {
+        "name": "Availability",
+        "address": 1200,
+        "datatype": "uint16",
+        "values": {
+          "0": "Inoperative",
+          "1": "Operative"
+        },
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Mode3_state",
+        "address": 1201,
+        "datatype": "string",
+        "length": 5,
+        "description": "IEC 61851 state: A, B1, B2, C1, C2, D1, D2, E, F"
+      },
+      {
+        "name": "Actual_applied_max_current",
+        "address": 1206,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Max_current_valid_time",
+        "address": 1208,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Time left before the socket falls back to the safe current"
+      },
+      {
+        "name": "Max_current",
+        "address": 1210,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Limit last written by a Modbus client"
+      },
+      {
+        "name": "Safe_current",
+        "address": 1212,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Active load balancing fallback current"
+      },
+      {
+        "name": "Setpoint_accounted_for",
+        "address": 1214,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "invalid": [
+          65535
+        ],
+        "description": "Whether the written limit is taken into account"
+      },
+      {
+        "name": "Charge_phases",
+        "address": 1215,
+        "datatype": "uint16",
+        "values": {
+          "1": "1 phase",
+          "3": "3 phases"
+        },
+        "invalid": [
+          65535
+        ]
+      }
+    ]
+  }
+}

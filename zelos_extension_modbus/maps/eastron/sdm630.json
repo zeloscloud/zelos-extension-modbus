@@ -1,0 +1,649 @@
+{
+  "name": "eastron_sdm630",
+  "description": "Eastron SDM630-Modbus energy meter (Modbus RTU, RS485; input registers, function 04). From 'Eastron SDM630Modbus Smart Meter Modbus Protocol Implementation V1.8', https://www.eastroneurope.com/images/uploads/products/protocol/SDM630_MODBUS_Protocol.pdf (sha256 3968e1430002). Addresses are the 3X register numbers minus 30000 (holding: 4X minus 400000). Values are float32, most significant register first; every read is an even number of registers. At most 80 registers per request. Read-only.",
+  "device": {
+    "address_base": 1,
+    "max_read_gap": 0,
+    "max_block_size": 80
+  },
+  "events": {
+    "Input_Registers": [
+      {
+        "name": "Phase_1_line_to_neutral_volts",
+        "address": 1,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Phase 1 line to neutral volts."
+      },
+      {
+        "name": "Phase_2_line_to_neutral_volts",
+        "address": 3,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Phase 2 line to neutral volts."
+      },
+      {
+        "name": "Phase_3_line_to_neutral_volts",
+        "address": 5,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Phase 3 line to neutral volts."
+      },
+      {
+        "name": "Phase_1_current",
+        "address": 7,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 1 current."
+      },
+      {
+        "name": "Phase_2_current",
+        "address": 9,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 2 current."
+      },
+      {
+        "name": "Phase_3_current",
+        "address": 11,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 3 current."
+      },
+      {
+        "name": "Phase_1_power",
+        "address": 13,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Phase 1 power."
+      },
+      {
+        "name": "Phase_2_power",
+        "address": 15,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Phase 2 power."
+      },
+      {
+        "name": "Phase_3_power",
+        "address": 17,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Phase 3 power."
+      },
+      {
+        "name": "Phase_1_volt_amps",
+        "address": 19,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Phase 1 volt amps."
+      },
+      {
+        "name": "Phase_2_volt_amps",
+        "address": 21,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Phase 2 volt amps."
+      },
+      {
+        "name": "Phase_3_volt_amps",
+        "address": 23,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Phase 3 volt amps."
+      },
+      {
+        "name": "Phase_1_reactive_power",
+        "address": 25,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Phase 1 reactive power."
+      },
+      {
+        "name": "Phase_2_reactive_power",
+        "address": 27,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Phase 2 reactive power."
+      },
+      {
+        "name": "Phase_3_reactive_power",
+        "address": 29,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Phase 3 reactive power."
+      },
+      {
+        "name": "Phase_1_power_factor",
+        "address": 31,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Phase 1 power factor (1). Note 1: The power factor has its sign adjusted to indicate the direction of the current. Positive refers to forward current, negative refers to reverse current."
+      },
+      {
+        "name": "Phase_2_power_factor",
+        "address": 33,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Phase 2 power factor (1). Note 1: The power factor has its sign adjusted to indicate the direction of the current. Positive refers to forward current, negative refers to reverse current."
+      },
+      {
+        "name": "Phase_3_power_factor",
+        "address": 35,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Phase 3 power factor (1). Note 1: The power factor has its sign adjusted to indicate the direction of the current. Positive refers to forward current, negative refers to reverse current."
+      },
+      {
+        "name": "Phase_1_phase_angle",
+        "address": 37,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "\u00b0",
+        "description": "Phase 1 phase angle."
+      },
+      {
+        "name": "Phase_2_phase_angle",
+        "address": 39,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "\u00b0",
+        "description": "Phase 2 phase angle."
+      },
+      {
+        "name": "Phase_3_phase_angle",
+        "address": 41,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "\u00b0",
+        "description": "Phase 3 phase angle."
+      },
+      {
+        "name": "Average_line_to_neutral_volts",
+        "address": 43,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Average line to neutral volts."
+      },
+      {
+        "name": "Average_line_current",
+        "address": 47,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Average line current."
+      },
+      {
+        "name": "Sum_of_line_currents",
+        "address": 49,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Sum of line currents."
+      },
+      {
+        "name": "Total_system_power",
+        "address": 53,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Total system power."
+      },
+      {
+        "name": "Total_system_volt_amps",
+        "address": 57,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Total system volt amps."
+      },
+      {
+        "name": "Total_system_VAr",
+        "address": 61,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Total system VAr."
+      },
+      {
+        "name": "Total_system_power_factor",
+        "address": 63,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Total system power factor (1). Note 1: The power factor has its sign adjusted to indicate the direction of the current. Positive refers to forward current, negative refers to reverse current."
+      },
+      {
+        "name": "Total_system_phase_angle",
+        "address": 67,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "\u00b0",
+        "description": "Total system phase angle."
+      },
+      {
+        "name": "Frequency_of_supply_voltages",
+        "address": 71,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "Hz",
+        "description": "Frequency of supply voltages."
+      },
+      {
+        "name": "Total_Import_kWh",
+        "address": 73,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Total Import kWh"
+      },
+      {
+        "name": "Total_Export_kWh",
+        "address": 75,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Total Export kWh."
+      },
+      {
+        "name": "Total_Import_kVArh",
+        "address": 77,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Total Import kVArh ."
+      },
+      {
+        "name": "Total_Export_kVArh",
+        "address": 79,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Total Export kVArh ."
+      },
+      {
+        "name": "Total_VAh",
+        "address": 81,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kVAh",
+        "description": "Total VAh"
+      },
+      {
+        "name": "Ah",
+        "address": 83,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "Ah"
+      },
+      {
+        "name": "Total_system_power_demand",
+        "address": 85,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Total system power demand (2). Note 2: The power sum demand calculation is for import - export."
+      },
+      {
+        "name": "Total_system_VA_demand",
+        "address": 101,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Total system VA demand."
+      },
+      {
+        "name": "Neutral_current_demand",
+        "address": 105,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Neutral current demand."
+      },
+      {
+        "name": "Line_1_to_Line_2_volts",
+        "address": 201,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Line 1 to Line 2 volts."
+      },
+      {
+        "name": "Line_2_to_Line_3_volts",
+        "address": 203,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Line 2 to Line 3 volts."
+      },
+      {
+        "name": "Line_3_to_Line_1_volts",
+        "address": 205,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Line 3 to Line 1 volts."
+      },
+      {
+        "name": "Average_line_to_line_volts",
+        "address": 207,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Average line to line volts."
+      },
+      {
+        "name": "Neutral_current",
+        "address": 225,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Neutral current."
+      },
+      {
+        "name": "Phase_1_L_N_volts_THD",
+        "address": 235,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 1 L/N volts THD"
+      },
+      {
+        "name": "Phase_2_L_N_volts_THD",
+        "address": 237,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 2 L/N volts THD"
+      },
+      {
+        "name": "Phase_3_L_N_volts_THD",
+        "address": 239,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 3 L/N volts THD"
+      },
+      {
+        "name": "Phase_1_Current_THD",
+        "address": 241,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 1 Current THD"
+      },
+      {
+        "name": "Phase_2_Current_THD",
+        "address": 243,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 2 Current THD"
+      },
+      {
+        "name": "Phase_3_Current_THD",
+        "address": 245,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Phase 3 Current THD"
+      },
+      {
+        "name": "Average_line_to_neutral_volts_THD",
+        "address": 249,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Average line to neutral volts THD."
+      },
+      {
+        "name": "Average_line_current_THD",
+        "address": 251,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Average line current THD."
+      },
+      {
+        "name": "Phase_1_current_demand",
+        "address": 259,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 1 current demand."
+      },
+      {
+        "name": "Phase_2_current_demand",
+        "address": 261,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 2 current demand."
+      },
+      {
+        "name": "Phase_3_current_demand",
+        "address": 263,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 3 current demand."
+      },
+      {
+        "name": "Line_1_to_line_2_volts_THD",
+        "address": 335,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Line 1 to line 2 volts THD."
+      },
+      {
+        "name": "Line_2_to_line_3_volts_THD",
+        "address": 337,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Line 2 to line 3 volts THD."
+      },
+      {
+        "name": "Line_3_to_line_1_volts_THD",
+        "address": 339,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Line 3 to line 1 volts THD."
+      },
+      {
+        "name": "Average_line_to_line_volts_THD",
+        "address": 341,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Average line to line volts THD."
+      },
+      {
+        "name": "Total_kwh",
+        "address": 343,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Total kwh(3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "Total_kvarh",
+        "address": 345,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Total kvarh(3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L1_import_kwh",
+        "address": 347,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L1 import kwh"
+      },
+      {
+        "name": "L2_import_kwh",
+        "address": 349,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L2 import kwh"
+      },
+      {
+        "name": "L3_import_kWh",
+        "address": 351,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L3 import kWh"
+      },
+      {
+        "name": "L1_export_kWh",
+        "address": 353,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L1 export kWh"
+      },
+      {
+        "name": "L2_export_kwh",
+        "address": 355,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L2 export kwh"
+      },
+      {
+        "name": "L3_export_kWh",
+        "address": 357,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L3 export kWh"
+      },
+      {
+        "name": "L1_total_kwh",
+        "address": 359,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L1 total kwh(3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L2_total_kWh",
+        "address": 361,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L2 total kWh(3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L3_total_kwh",
+        "address": 363,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "L3 total kwh(3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L1_import_kvarh",
+        "address": 365,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L1 import kvarh"
+      },
+      {
+        "name": "L2_import_kvarh",
+        "address": 367,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L2 import kvarh"
+      },
+      {
+        "name": "L3_import_kvarh",
+        "address": 369,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L3 import kvarh"
+      },
+      {
+        "name": "L1_export_kvarh",
+        "address": 371,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L1 export kvarh"
+      },
+      {
+        "name": "L2_export_kvarh",
+        "address": 373,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L2 export kvarh"
+      },
+      {
+        "name": "L3_export_kvarh",
+        "address": 375,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L3 export kvarh"
+      },
+      {
+        "name": "L1_total_kvarh",
+        "address": 377,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L1 total kvarh (3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L2_total_kvarh",
+        "address": 379,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L2 total kvarh (3) Note 3: Total kWh / kVarh equals to Import + export."
+      },
+      {
+        "name": "L3_total_kvarh",
+        "address": 381,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "L3 total kvarh (3) Note 3: Total kWh / kVarh equals to Import + export."
+      }
+    ],
+    "Holding_Registers": [
+      {
+        "name": "Serial_number",
+        "address": 64513,
+        "type": "holding",
+        "datatype": "uint32",
+        "description": "Serial number (464513, start address FC 00). Length: 4 byte, unsigned int32, read only"
+      }
+    ]
+  }
+}

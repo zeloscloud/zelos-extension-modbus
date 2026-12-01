@@ -1,0 +1,131 @@
+{
+  "name": "victron_gx_dcdc",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.dcdc. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "dcdc": [
+      {
+        "name": "ProductId",
+        "address": 4800,
+        "datatype": "uint16",
+        "description": "Product ID"
+      },
+      {
+        "name": "FirmwareVersion",
+        "address": 4801,
+        "datatype": "uint32",
+        "description": "Firmware version"
+      },
+      {
+        "name": "ErrorCode",
+        "address": 4803,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery temperature too high",
+          "2": "Battery voltage too high",
+          "3": "Battery temperature sensor miswired (+)",
+          "4": "Battery temperature sensor miswired (-)",
+          "5": "Battery temperature sensor disconnected",
+          "6": "Battery voltage sense miswired (+)",
+          "7": "Battery voltage sense miswired (-)",
+          "8": "Battery voltage sense disconnected",
+          "9": "Battery voltage wire losses too high",
+          "17": "Charger temperature too high",
+          "18": "Charger over-current",
+          "19": "Charger current polarity reversed",
+          "20": "Bulk time limit reached",
+          "22": "Charger temperature sensor miswired",
+          "23": "Charger temperature sensor disconnected",
+          "34": "Input current too high"
+        },
+        "description": "Error code"
+      },
+      {
+        "name": "Mode",
+        "address": 4807,
+        "datatype": "uint16",
+        "values": {
+          "1": "On",
+          "4": "Off"
+        },
+        "description": "Switch position"
+      },
+      {
+        "name": "State",
+        "address": 4808,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "2": "Fault",
+          "3": "Bulk",
+          "4": "Absorption",
+          "5": "Float",
+          "6": "Storage",
+          "7": "Equalize"
+        },
+        "description": "Charge state"
+      },
+      {
+        "name": "CustomName",
+        "address": 4820,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 4804,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 4805,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery current"
+      },
+      {
+        "name": "0_Temperature",
+        "address": 4806,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Battery temperature"
+      },
+      {
+        "name": "In_V",
+        "address": 4809,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Input voltage (before DC/DC converter)"
+      },
+      {
+        "name": "In_P",
+        "address": 4810,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Input power"
+      }
+    ],
+    "History": [
+      {
+        "name": "Cumulative_User_ChargedAh",
+        "address": 4811,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "Ah",
+        "description": "Accumulated Ah converted"
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "name": "victron_gx_pvinverter",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.pvinverter. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "pvinverter": [
+      {
+        "name": "Position",
+        "address": 1026,
+        "datatype": "uint16",
+        "values": {
+          "0": "AC input 1",
+          "1": "AC output",
+          "2": "AC input 2"
+        },
+        "description": "Position"
+      },
+      {
+        "name": "Serial",
+        "address": 1039,
+        "datatype": "string",
+        "length": 7,
+        "description": "Serial. The system serial as string (MSB of first register: first character, LSB of last register: last character)."
+      },
+      {
+        "name": "CustomName",
+        "address": 1070,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Ac": [
+      {
+        "name": "L1_Voltage",
+        "address": 1027,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L1 Voltage"
+      },
+      {
+        "name": "L1_Current",
+        "address": 1028,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L1 Current"
+      },
+      {
+        "name": "L2_Voltage",
+        "address": 1031,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L2 Voltage"
+      },
+      {
+        "name": "L2_Current",
+        "address": 1032,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L2 Current"
+      },
+      {
+        "name": "L3_Voltage",
+        "address": 1035,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L3 Voltage"
+      },
+      {
+        "name": "L3_Current",
+        "address": 1036,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L3 Current"
+      },
+      {
+        "name": "L1_Energy_Forward",
+        "address": 1046,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L1 Energy"
+      },
+      {
+        "name": "L2_Energy_Forward",
+        "address": 1048,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L2 Energy"
+      },
+      {
+        "name": "L3_Energy_Forward",
+        "address": 1050,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L3 Energy"
+      },
+      {
+        "name": "Power",
+        "address": 1052,
+        "datatype": "int32",
+        "unit": "kW",
+        "description": "Total Power"
+      },
+      {
+        "name": "MaxPower",
+        "address": 1054,
+        "datatype": "uint32",
+        "unit": "kW",
+        "description": "Maximum Power Capacity"
+      },
+      {
+        "name": "PowerLimit",
+        "address": 1056,
+        "datatype": "uint32",
+        "unit": "kW",
+        "description": "Power limit. For use in ESS mode 3"
+      },
+      {
+        "name": "L1_Power",
+        "address": 1058,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "L1 Power"
+      },
+      {
+        "name": "L2_Power",
+        "address": 1060,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "L2 Power"
+      },
+      {
+        "name": "L3_Power",
+        "address": 1062,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "L3 Power"
+      },
+      {
+        "name": "Frequency",
+        "address": 1064,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "AC Frequency"
+      }
+    ]
+  }
+}

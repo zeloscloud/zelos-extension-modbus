@@ -1,0 +1,479 @@
+{
+  "name": "victron_gx_solarcharger",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.solarcharger. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 771,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 772,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery current"
+      },
+      {
+        "name": "0_Temperature",
+        "address": 773,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Battery temperature. VE.Can MPPTs only"
+      }
+    ],
+    "solarcharger": [
+      {
+        "name": "Mode",
+        "address": 774,
+        "datatype": "uint16",
+        "values": {
+          "1": "On",
+          "4": "Off"
+        },
+        "description": "Charger on/off. VE.Can MPPTs only"
+      },
+      {
+        "name": "State",
+        "address": 775,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "2": "Fault",
+          "3": "Bulk",
+          "4": "Absorption",
+          "5": "Float",
+          "6": "Storage",
+          "7": "Equalize",
+          "11": "Other (Hub-1)",
+          "245": "Wake-up",
+          "252": "External Control"
+        },
+        "description": "Charge state"
+      },
+      {
+        "name": "ErrorCode",
+        "address": 788,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery temperature too high",
+          "2": "Battery voltage too high",
+          "3": "Battery temperature sensor miswired (+)",
+          "4": "Battery temperature sensor miswired (-)",
+          "5": "Battery temperature sensor disconnected",
+          "6": "Battery voltage sense miswired (+)",
+          "7": "Battery voltage sense miswired (-)",
+          "8": "Battery voltage sense disconnected",
+          "9": "Battery voltage wire losses too high",
+          "17": "Charger temperature too high",
+          "18": "Charger over-current",
+          "19": "Charger current polarity reversed",
+          "20": "Bulk time limit reached",
+          "22": "Charger temperature sensor miswired",
+          "23": "Charger temperature sensor disconnected",
+          "34": "Input current too high"
+        },
+        "description": "Error code"
+      },
+      {
+        "name": "MppOperationMode",
+        "address": 791,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode"
+      },
+      {
+        "name": "CustomName",
+        "address": 3740,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Pv": [
+      {
+        "name": "V",
+        "address": 776,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "PV voltage. Not available if multiple VE.Can chargers are combined"
+      },
+      {
+        "name": "0_V",
+        "address": 3700,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "PV voltage for tracker 0"
+      },
+      {
+        "name": "1_V",
+        "address": 3701,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "PV voltage for tracker 1"
+      },
+      {
+        "name": "2_V",
+        "address": 3702,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "PV voltage for tracker 2"
+      },
+      {
+        "name": "3_V",
+        "address": 3703,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "PV voltage for tracker 3"
+      },
+      {
+        "name": "0_P",
+        "address": 3724,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 0"
+      },
+      {
+        "name": "1_P",
+        "address": 3725,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 1"
+      },
+      {
+        "name": "2_P",
+        "address": 3726,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 2"
+      },
+      {
+        "name": "3_P",
+        "address": 3727,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 3"
+      },
+      {
+        "name": "0_MppOperationMode",
+        "address": 3731,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 1"
+      },
+      {
+        "name": "1_MppOperationMode",
+        "address": 3732,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 2"
+      },
+      {
+        "name": "2_MppOperationMode",
+        "address": 3733,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 3"
+      },
+      {
+        "name": "3_MppOperationMode",
+        "address": 3734,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 4"
+      },
+      {
+        "name": "0_Enabled",
+        "address": 3735,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 1 enabled. Only available on MPPT RS"
+      },
+      {
+        "name": "1_Enabled",
+        "address": 3736,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 2 enabled"
+      },
+      {
+        "name": "2_Enabled",
+        "address": 3737,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 3 enabled"
+      },
+      {
+        "name": "3_Enabled",
+        "address": 3738,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 4 enabled"
+      }
+    ],
+    "Equalization": [
+      {
+        "name": "Pending",
+        "address": 778,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes",
+          "2": "Error",
+          "3": "Unavailable- Unknown"
+        },
+        "description": "Equalization pending"
+      },
+      {
+        "name": "TimeRemaining",
+        "address": 779,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "s",
+        "description": "Equalization time remaining"
+      }
+    ],
+    "Relay": [
+      {
+        "name": "0_State",
+        "address": 780,
+        "datatype": "uint16",
+        "values": {
+          "0": "Open",
+          "1": "Closed"
+        },
+        "description": "Relay on the charger"
+      }
+    ],
+    "History": [
+      {
+        "name": "Daily_0_Yield",
+        "address": 784,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today. Today's yield"
+      },
+      {
+        "name": "Daily_0_MaxPower",
+        "address": 785,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power today. Today's maximum power"
+      },
+      {
+        "name": "Daily_1_Yield",
+        "address": 786,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield yesterday. Yesterday's yield"
+      },
+      {
+        "name": "Daily_1_MaxPower",
+        "address": 787,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power yesterday. Yesterday's maximum power"
+      },
+      {
+        "name": "Daily_0_Pv_0_Yield",
+        "address": 3708,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for tracker 0"
+      },
+      {
+        "name": "Daily_0_Pv_1_Yield",
+        "address": 3709,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for tracker 1"
+      },
+      {
+        "name": "Daily_0_Pv_2_Yield",
+        "address": 3710,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for tracker 2"
+      },
+      {
+        "name": "Daily_0_Pv_3_Yield",
+        "address": 3711,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for tracker 3"
+      },
+      {
+        "name": "Daily_1_Pv_0_Yield",
+        "address": 3712,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield yesterday for tracker 0"
+      },
+      {
+        "name": "Daily_1_Pv_1_Yield",
+        "address": 3713,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield yesterday for tracker 1"
+      },
+      {
+        "name": "Daily_1_Pv_2_Yield",
+        "address": 3714,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield yesterday for tracker 2"
+      },
+      {
+        "name": "Daily_1_Pv_3_Yield",
+        "address": 3715,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield yesterday for tracker 3"
+      },
+      {
+        "name": "Daily_0_Pv_0_MaxPower",
+        "address": 3716,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power today for tracker 0"
+      },
+      {
+        "name": "Daily_0_Pv_1_MaxPower",
+        "address": 3717,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power today for tracker 1"
+      },
+      {
+        "name": "Daily_0_Pv_2_MaxPower",
+        "address": 3718,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power today for tracker 2"
+      },
+      {
+        "name": "Daily_0_Pv_3_MaxPower",
+        "address": 3719,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power today for tracker 3"
+      },
+      {
+        "name": "Daily_1_Pv_0_MaxPower",
+        "address": 3720,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power yesterday tracker 0"
+      },
+      {
+        "name": "Daily_1_Pv_1_MaxPower",
+        "address": 3721,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power yesterday tracker 1"
+      },
+      {
+        "name": "Daily_1_Pv_2_MaxPower",
+        "address": 3722,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power yesterday tracker 2"
+      },
+      {
+        "name": "Daily_1_Pv_3_MaxPower",
+        "address": 3723,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum charge power yesterday tracker 3"
+      }
+    ],
+    "Yield": [
+      {
+        "name": "Power",
+        "address": 792,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV power"
+      },
+      {
+        "name": "User",
+        "address": 3728,
+        "datatype": "uint32",
+        "unit": "kWh",
+        "description": "User yield. Energy generated by the solarcharger since last user reset"
+      }
+    ],
+    "Load": [
+      {
+        "name": "I",
+        "address": 794,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Load current"
+      }
+    ]
+  }
+}

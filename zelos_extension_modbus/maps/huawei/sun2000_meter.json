@@ -1,0 +1,163 @@
+{
+  "name": "huawei_sun2000_meter",
+  "description": "Huawei SUN2000 solar inverter, meter equipment registers (power meter connected to the inverter) (Modbus TCP/RTU, function code 0x03). Authored from Huawei \"Solar Inverter Modbus Interface Definitions\", Issue 05 (2023-02-16), copy at https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf (sha256 2e465e85a277). Copyright \u00a9 Huawei Technologies Co., Ltd. 2023. All rights reserved. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big"
+  },
+  "events": {
+    "Meter Equipment": [
+      {
+        "name": "Meter_status",
+        "address": 37100,
+        "datatype": "uint16",
+        "values": {
+          "0": "offline",
+          "1": "normal"
+        }
+      },
+      {
+        "name": "Grid_voltage_A_phase",
+        "address": 37101,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "B_phase_voltage",
+        "address": 37103,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "C_phase_voltage",
+        "address": 37105,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Grid_current_A_phase",
+        "address": 37107,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "B_phase_current",
+        "address": 37109,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "C_phase_current",
+        "address": 37111,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "Active_power",
+        "address": 37113,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: export to the grid. Negative: import from the grid."
+      },
+      {
+        "name": "Reactive_power",
+        "address": 37115,
+        "datatype": "int32",
+        "unit": "var"
+      },
+      {
+        "name": "Power_factor",
+        "address": 37117,
+        "datatype": "int16",
+        "scale": 0.001
+      },
+      {
+        "name": "Grid_frequency",
+        "address": 37118,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz"
+      },
+      {
+        "name": "Positive_active_electricity",
+        "address": 37119,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy exported to the grid."
+      },
+      {
+        "name": "Reverse_active_power",
+        "address": 37121,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy imported from the grid."
+      },
+      {
+        "name": "Accumulated_reactive_power",
+        "address": 37123,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "kvarh"
+      },
+      {
+        "name": "Meter_type",
+        "address": 37125,
+        "datatype": "uint16",
+        "values": {
+          "0": "single-phase",
+          "1": "three-phase"
+        }
+      },
+      {
+        "name": "A-B_line_voltage",
+        "address": 37126,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "B-C_line_voltage",
+        "address": 37128,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "CA_line_voltage",
+        "address": 37130,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "A_phase_active_power",
+        "address": 37132,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: export to the grid. Negative: import from the grid."
+      },
+      {
+        "name": "B_phase_active_power",
+        "address": 37134,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: export to the grid. Negative: import from the grid."
+      },
+      {
+        "name": "C_phase_active_power",
+        "address": 37136,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: export to the grid. Negative: import from the grid."
+      }
+    ]
+  }
+}

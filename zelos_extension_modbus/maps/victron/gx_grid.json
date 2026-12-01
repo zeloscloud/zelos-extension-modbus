@@ -1,0 +1,196 @@
+{
+  "name": "victron_gx_grid",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.grid. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Ac": [
+      {
+        "name": "L1_Voltage",
+        "address": 2616,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Grid L1 \u2013 Voltage"
+      },
+      {
+        "name": "L1_Current",
+        "address": 2617,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Grid L1 \u2013 Current"
+      },
+      {
+        "name": "L2_Voltage",
+        "address": 2618,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Grid L2 \u2013 Voltage"
+      },
+      {
+        "name": "L2_Current",
+        "address": 2619,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Grid L2 \u2013 Current"
+      },
+      {
+        "name": "L3_Voltage",
+        "address": 2620,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Grid L3 \u2013 Voltage"
+      },
+      {
+        "name": "L3_Current",
+        "address": 2621,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Grid L3 \u2013 Current"
+      },
+      {
+        "name": "L1_Energy_Forward",
+        "address": 2622,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L1 - Energy from net"
+      },
+      {
+        "name": "L2_Energy_Forward",
+        "address": 2624,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L2 - Energy from net"
+      },
+      {
+        "name": "L3_Energy_Forward",
+        "address": 2626,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L3 - Energy from net"
+      },
+      {
+        "name": "L1_Energy_Reverse",
+        "address": 2628,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L1 - Energy to net"
+      },
+      {
+        "name": "L2_Energy_Reverse",
+        "address": 2630,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L2 - Energy to net"
+      },
+      {
+        "name": "L3_Energy_Reverse",
+        "address": 2632,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Grid L3 - Energy to net"
+      },
+      {
+        "name": "Energy_Forward",
+        "address": 2634,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Total Energy from net. Depending on the energy summation method used by the meter, this may be different to the sum of the individual counters"
+      },
+      {
+        "name": "Energy_Reverse",
+        "address": 2636,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Total Energy to net"
+      },
+      {
+        "name": "L1_Power",
+        "address": 2638,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L1 - Power"
+      },
+      {
+        "name": "L2_Power",
+        "address": 2640,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L2 - Power"
+      },
+      {
+        "name": "L3_Power",
+        "address": 2642,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L3 - Power"
+      },
+      {
+        "name": "Frequency",
+        "address": 2644,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "AC Frequency"
+      },
+      {
+        "name": "L1_PowerFactor",
+        "address": 2645,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L1 Power Factor"
+      },
+      {
+        "name": "L2_PowerFactor",
+        "address": 2646,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L2 Power Factor"
+      },
+      {
+        "name": "L3_PowerFactor",
+        "address": 2647,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L3 Power Factor"
+      },
+      {
+        "name": "PowerFactor",
+        "address": 2648,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "Total Power Factor"
+      }
+    ],
+    "grid": [
+      {
+        "name": "Serial",
+        "address": 2609,
+        "datatype": "string",
+        "length": 7,
+        "description": "Serial. The grid meter serial as string (MSB of first register: first character, LSB of last register: last character)."
+      },
+      {
+        "name": "CustomName",
+        "address": 2650,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

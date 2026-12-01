@@ -1,0 +1,1445 @@
+{
+  "name": "woodward_easygen_3000xt_5016",
+  "description": "Woodward easYgen-3000XT genset control (easYgen-3100XT-P1, 3200XT-P1), Modbus RTU/TCP data protocol 5016 (parameter 3184; 5010 is the default). Generated from Woodward Data_Protocol_5016.xls (no revision printed; published in the documentation folder of manual B37574 revision U, release 2.17-0): https://wss.woodward.com/manuals/PGC/easYgen-3000XT_series/easYgen-3100XT-3200XT-P1/06_Others/Data_Protocol_5016.xls (sha256 499a580c8b74). \u00a9 2025 Woodward GmbH. All rights reserved. Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_read_gap": 125
+  },
+  "events": {
+    "Protocol_5016": [
+      {
+        "name": "Protocoll-ID_always_5016",
+        "address": 50000,
+        "datatype": "int16",
+        "description": "Protocoll-ID, always 5016"
+      }
+    ],
+    "AC_Generator_and_Busbar_values": [
+      {
+        "name": "Generator_frequency",
+        "address": 50009,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Generator frequency. ID 144"
+      },
+      {
+        "name": "Generator_power_factor",
+        "address": 50012,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "Generator power factor. ID 160"
+      },
+      {
+        "name": "Busbar_Frequency",
+        "address": 50022,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Busbar Frequency. ID 209"
+      },
+      {
+        "name": "Total_gen_active_power",
+        "address": 50410,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW",
+        "description": "Total gen. active power. ID 135"
+      },
+      {
+        "name": "Total_gen_reactive_power",
+        "address": 50412,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kvar",
+        "description": "Total gen. reactive power. ID 136"
+      },
+      {
+        "name": "Total_gen_apparent_power",
+        "address": 50414,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kVA",
+        "description": "Total gen. apparent power. ID 137"
+      },
+      {
+        "name": "Average_Gen_Wye-Voltage",
+        "address": 50416,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Average Gen. Wye-Voltage. ID 170"
+      },
+      {
+        "name": "Average_Gen_Delta-Voltage",
+        "address": 50418,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Average Gen. Delta-Voltage. ID 171"
+      },
+      {
+        "name": "Average_Busbar_Delta-Voltage",
+        "address": 50420,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Average Busbar Delta-Voltage. ID 216"
+      },
+      {
+        "name": "Av_Gen_Current",
+        "address": 50422,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Av. Gen. Current. ID 185"
+      },
+      {
+        "name": "Gen_current_L1",
+        "address": 50424,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Gen. current L1. ID 111"
+      },
+      {
+        "name": "Gen_current_L2",
+        "address": 50426,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Gen. current L2. ID 112"
+      },
+      {
+        "name": "Gen_current_L3",
+        "address": 50428,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Gen. current L3. ID 113"
+      },
+      {
+        "name": "Meas_ground_current",
+        "address": 50430,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Meas. ground current. ID 161"
+      },
+      {
+        "name": "Calculated_ground_current",
+        "address": 50432,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Calculated ground current. ID 159"
+      },
+      {
+        "name": "Gen_voltage_L1-L2",
+        "address": 50434,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L1-L2. ID 108"
+      },
+      {
+        "name": "Gen_voltage_L2-L3",
+        "address": 50436,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L2-L3. ID 109"
+      },
+      {
+        "name": "Gen_voltage_L3-L1",
+        "address": 50438,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L3-L1. ID 110"
+      },
+      {
+        "name": "Gen_voltage_L1-N",
+        "address": 50440,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L1-N. ID 114"
+      },
+      {
+        "name": "Gen_voltage_L2-N",
+        "address": 50442,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L2-N. ID 115"
+      },
+      {
+        "name": "Gen_voltage_L3-N",
+        "address": 50444,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Gen. voltage L3-N. ID 116"
+      },
+      {
+        "name": "Gen_active_power_L1",
+        "address": 50446,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW",
+        "description": "Gen. active power L1. ID 125"
+      },
+      {
+        "name": "Gen_active_power_L2",
+        "address": 50448,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW",
+        "description": "Gen. active power L2. ID 126"
+      },
+      {
+        "name": "Gen_active_power_L3",
+        "address": 50450,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW",
+        "description": "Gen. active power L3. ID 127"
+      },
+      {
+        "name": "Busbar_1_voltage_L1-L2",
+        "address": 50452,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Busbar 1: voltage L1-L2. ID 182"
+      },
+      {
+        "name": "Gen_real_energy",
+        "address": 50454,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "MWh",
+        "description": "Gen. real energy. ID 2520"
+      },
+      {
+        "name": "Gen_positive_reactive_energy",
+        "address": 50456,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "Mvarh",
+        "description": "Gen. positive reactive energy. ID 2522"
+      },
+      {
+        "name": "Gen_hours_of_operation",
+        "address": 50458,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "h",
+        "description": "Gen. hours of operation. ID 2568"
+      },
+      {
+        "name": "Average_Busbar_Wye-Voltage",
+        "address": 50464,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Average Busbar Wye-Voltage. ID 234"
+      },
+      {
+        "name": "Gen_negative_reactive_energy",
+        "address": 50470,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "Mvarh",
+        "description": "Gen. negative reactive energy. ID 2526"
+      }
+    ],
+    "AC_Mains_values": [
+      {
+        "name": "Mains_frequency",
+        "address": 50030,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Mains frequency. ID 147"
+      },
+      {
+        "name": "Mains_power_factor",
+        "address": 50033,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "Mains power factor. ID 208"
+      },
+      {
+        "name": "Total_mains_active_power",
+        "address": 50472,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW",
+        "description": "Total mains active power. ID 140"
+      },
+      {
+        "name": "Total_mains_reactive_power",
+        "address": 50474,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kvar",
+        "description": "Total mains reactive power. ID 150"
+      },
+      {
+        "name": "Average_Mains_Wye-Voltage",
+        "address": 50476,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Average Mains Wye-Voltage. ID 173"
+      },
+      {
+        "name": "Av_Mains_Delta-Voltage",
+        "address": 50478,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Av. Mains Delta-Voltage. ID 174"
+      },
+      {
+        "name": "Av_Mains_Current",
+        "address": 50480,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Av. Mains Current. ID 207"
+      },
+      {
+        "name": "Mains_current_L1",
+        "address": 50482,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "description": "Mains current L1. ID 134"
+      },
+      {
+        "name": "Mains_voltage_L1-L2",
+        "address": 50488,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L1-L2. ID 118"
+      },
+      {
+        "name": "Mains_voltage_L2-L3",
+        "address": 50490,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L2-L3. ID 119"
+      },
+      {
+        "name": "Mains_voltage_L3-L1",
+        "address": 50492,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L3-L1. ID 120"
+      },
+      {
+        "name": "Mains_voltage_L1-N",
+        "address": 50494,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L1-N. ID 121"
+      },
+      {
+        "name": "Mains_voltage_L2-N",
+        "address": 50496,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L2-N. ID 122"
+      },
+      {
+        "name": "Mains_voltage_L3-N",
+        "address": 50498,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Mains voltage L3-N. ID 123"
+      }
+    ],
+    "AC_System_values": [
+      {
+        "name": "Nominal_real_power_in_system",
+        "address": 50045,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Nominal real power in system. ID 239"
+      },
+      {
+        "name": "Real_power_in_system",
+        "address": 50046,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Real power in system. ID 240"
+      },
+      {
+        "name": "Reserve_real_power_in_system",
+        "address": 50047,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Reserve real power in system. ID 241"
+      },
+      {
+        "name": "Reserve_real_power_in_system_Int32_Long",
+        "address": 50500,
+        "datatype": "int32",
+        "unit": "kW",
+        "description": "Reserve real power in system. ID 289"
+      },
+      {
+        "name": "Real_power_in_system_Int32_Long",
+        "address": 50502,
+        "datatype": "int32",
+        "unit": "kW",
+        "description": "Real power in system. ID 290"
+      },
+      {
+        "name": "Nominal_real_power_in_system_Int32_Long",
+        "address": 50504,
+        "datatype": "int32",
+        "unit": "kW",
+        "description": "Nominal real power in system. ID 291"
+      }
+    ],
+    "DC_Analogue_Values_Engine_Values": [
+      {
+        "name": "Engine_Pickup_speed",
+        "address": 50051,
+        "datatype": "int16",
+        "unit": "rpm",
+        "description": "Engine Pickup speed. ID 10100"
+      },
+      {
+        "name": "Battery_voltage",
+        "address": 50052,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Battery voltage. ID 10110"
+      },
+      {
+        "name": "AI_Auxiliary_excitation_D",
+        "address": 50053,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "AI Auxiliary excitation D+. ID 10159"
+      },
+      {
+        "name": "Engine_number_of_start_requests",
+        "address": 50054,
+        "datatype": "uint16",
+        "description": "Engine, number of start requests. ID 2540"
+      },
+      {
+        "name": "Hours_until_next_maintenance",
+        "address": 50055,
+        "datatype": "int16",
+        "unit": "h",
+        "description": "Hours until next maintenance. ID 2558"
+      },
+      {
+        "name": "Analog_output_1",
+        "address": 50068,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Analog output 1. ID 10310"
+      },
+      {
+        "name": "Analog_output_2",
+        "address": 50069,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Analog output 2. ID 10311"
+      },
+      {
+        "name": "External_Analog_Output_1",
+        "address": 50090,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "External Analog Output 1. ID 10245"
+      },
+      {
+        "name": "External_Analog_Output_2",
+        "address": 50091,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "External Analog Output 2. ID 10255"
+      },
+      {
+        "name": "External_Analog_Output_3",
+        "address": 50092,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "External Analog Output 3. ID 10265"
+      },
+      {
+        "name": "External_Analog_Output_4",
+        "address": 50093,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "External Analog Output 4. ID 10275"
+      },
+      {
+        "name": "Days_until_next_maintenance",
+        "address": 50094,
+        "datatype": "int16",
+        "unit": "d",
+        "description": "Days until next maintenance. ID 2556"
+      }
+    ],
+    "Control_and_Status": [
+      {
+        "name": "04_03_Operation_Mode_Test",
+        "address": 50099,
+        "bit": 3,
+        "description": "Control mode 8=TEST   - 04.03 Operation Mode Test"
+      },
+      {
+        "name": "04_03_Operation_Mode_Man",
+        "address": 50099,
+        "bit": 2,
+        "description": "Control mode 4=MANUAL - 04.03 Operation Mode Man"
+      },
+      {
+        "name": "04_02_Operation_Mode_Stop",
+        "address": 50099,
+        "bit": 1,
+        "description": "Control mode 2=STOP   - 04.02 Operation Mode Stop"
+      },
+      {
+        "name": "04_01_Operation_Mode_Auto",
+        "address": 50099,
+        "bit": 0,
+        "description": "Control mode 1=AUTO   - 04.01 Operation Mode Auto"
+      },
+      {
+        "name": "Status_message",
+        "address": 50100,
+        "datatype": "int16",
+        "description": "Status message, please refer to chapter Status messages for more information.. ID 10202"
+      }
+    ],
+    "ControlBits1": [
+      {
+        "name": "Idle_mode_OR_Ramp_to_rated_active",
+        "address": 50102,
+        "bit": 15,
+        "description": "Idle mode OR Ramp to rated active. ControlBits1, ID 4153, mask 8000h"
+      },
+      {
+        "name": "04_15_Idle_run_is_active",
+        "address": 50102,
+        "bit": 14,
+        "description": "04.15 Idle run is active. ControlBits1, ID 4153, mask 4000h"
+      },
+      {
+        "name": "04_12_Start_without_closing_GCB",
+        "address": 50102,
+        "bit": 13,
+        "description": "04.12 Start without closing GCB. ControlBits1, ID 4153, mask 2000h"
+      },
+      {
+        "name": "04_64_Key_activation",
+        "address": 50102,
+        "bit": 12,
+        "description": "04.64 Key activation. ControlBits1, ID 4153, mask 1000h"
+      },
+      {
+        "name": "A_manual_START_has_been_requested",
+        "address": 50102,
+        "bit": 11,
+        "description": "A manual START has been requested. ControlBits1, ID 4153, mask 0800h"
+      },
+      {
+        "name": "A_manual_STOP_has_been_requested",
+        "address": 50102,
+        "bit": 10,
+        "description": "A manual STOP has been requested. ControlBits1, ID 4153, mask 0400h"
+      },
+      {
+        "name": "04_10_Cooldown_is_active",
+        "address": 50102,
+        "bit": 9,
+        "description": "04.10 Cooldown is active. ControlBits1, ID 4153, mask 0200h"
+      },
+      {
+        "name": "03_01_Auxiliary_Services_is_active",
+        "address": 50102,
+        "bit": 8,
+        "description": "03.01 Auxiliary Services is active. ControlBits1, ID 4153, mask 0100h"
+      },
+      {
+        "name": "03_07_Engine_monitoring_delay_expired",
+        "address": 50102,
+        "bit": 7,
+        "description": "03.07 Engine monitoring delay expired. ControlBits1, ID 4153, mask 0080h"
+      },
+      {
+        "name": "03_08_Breaker_delay_timer_has_expired",
+        "address": 50102,
+        "bit": 6,
+        "description": "03.08 Breaker delay timer has expired. ControlBits1, ID 4153, mask 0040h"
+      },
+      {
+        "name": "03_25_Engine_shall_run",
+        "address": 50102,
+        "bit": 5,
+        "description": "03.25 Engine shall run. ControlBits1, ID 4153, mask 0020h"
+      },
+      {
+        "name": "04_27_Critical_mode_is_active",
+        "address": 50102,
+        "bit": 4,
+        "description": "04.27 Critical mode is active. ControlBits1, ID 4153, mask 0010h"
+      },
+      {
+        "name": "03_06_Engine_release_is_active",
+        "address": 50102,
+        "bit": 3,
+        "description": "03.06 Engine release is active. ControlBits1, ID 4153, mask 0008h"
+      },
+      {
+        "name": "03_30_Auxiliary_services_prerun_is_active",
+        "address": 50102,
+        "bit": 2,
+        "description": "03.30 Auxiliary services prerun is active. ControlBits1, ID 4153, mask 0004h"
+      },
+      {
+        "name": "03_31_Auxiliary_services_postrun_is_active",
+        "address": 50102,
+        "bit": 1,
+        "description": "03.31 Auxiliary services postrun is active. ControlBits1, ID 4153, mask 0002h"
+      },
+      {
+        "name": "04_61_Lamp_test_request",
+        "address": 50102,
+        "bit": 0,
+        "description": "04.61 Lamp test request. ControlBits1, ID 4153, mask 0001h"
+      }
+    ],
+    "ControlBits2": [
+      {
+        "name": "03_02_Starter_Crank_is_active",
+        "address": 50103,
+        "bit": 15,
+        "description": "03.02 Starter / Crank is active. ControlBits2, ID 4154, mask 8000h"
+      },
+      {
+        "name": "03_28_Operating_Magnet_Gasrelay_is_active",
+        "address": 50103,
+        "bit": 14,
+        "description": "03.28 Operating Magnet / Gasrelay is active. ControlBits2, ID 4154, mask 4000h"
+      },
+      {
+        "name": "03_04_Preglow_or_Ignition_is_active",
+        "address": 50103,
+        "bit": 13,
+        "description": "03.04 Preglow or Ignition is active. ControlBits2, ID 4154, mask 2000h"
+      },
+      {
+        "name": "04_11_Mains_settling",
+        "address": 50103,
+        "bit": 12,
+        "description": "04.11 Mains settling. ControlBits2, ID 4154, mask 1000h"
+      },
+      {
+        "name": "04_09_Emergency_mode_is_currently_active",
+        "address": 50103,
+        "bit": 11,
+        "description": "04.09 Emergency mode is currently active. ControlBits2, ID 4154, mask 0800h"
+      },
+      {
+        "name": "03_40_Remote_Shutdown_ID503_Bit9",
+        "address": 50103,
+        "bit": 10,
+        "description": "03.40 Remote Shutdown (ID503, Bit9). ControlBits2, ID 4154, mask 0400h"
+      },
+      {
+        "name": "03_33_Free_PID_Controller_3_Lower_Command",
+        "address": 50103,
+        "bit": 9,
+        "description": "03.33 Free PID Controller 3: Lower Command. ControlBits2, ID 4154, mask 0200h"
+      },
+      {
+        "name": "03_32_Free_PID_Controller_3_Raise_Command",
+        "address": 50103,
+        "bit": 8,
+        "description": "03.32 Free PID Controller 3: Raise Command. ControlBits2, ID 4154, mask 0100h"
+      },
+      {
+        "name": "03_35_Free_PID_Controller_2_Lower_Command",
+        "address": 50103,
+        "bit": 7,
+        "description": "03.35 Free PID Controller 2: Lower Command. ControlBits2, ID 4154, mask 0080h"
+      },
+      {
+        "name": "03_34_Free_PID_Controller_2_Raise_Command",
+        "address": 50103,
+        "bit": 6,
+        "description": "03.34 Free PID Controller 2: Raise Command. ControlBits2, ID 4154, mask 0040h"
+      },
+      {
+        "name": "03_27_Stop_solenoid_is_active",
+        "address": 50103,
+        "bit": 5,
+        "description": "03.27 Stop solenoid is active. ControlBits2, ID 4154, mask 0020h"
+      },
+      {
+        "name": "The_genset_runs_mains_parallel",
+        "address": 50103,
+        "bit": 3,
+        "description": "The genset runs mains parallel. ControlBits2, ID 4154, mask 0008h"
+      },
+      {
+        "name": "03_37_Free_PID_Controller_1_Lower_Command",
+        "address": 50103,
+        "bit": 2,
+        "description": "03.37 Free PID Controller 1: Lower Command. ControlBits2, ID 4154, mask 0004h"
+      },
+      {
+        "name": "03_36_Free_PID_Controller_1_Raise_Command",
+        "address": 50103,
+        "bit": 1,
+        "description": "03.36 Free PID Controller 1: Raise Command. ControlBits2, ID 4154, mask 0002h"
+      },
+      {
+        "name": "Increment_Engine_Start_Counter",
+        "address": 50103,
+        "bit": 0,
+        "description": "Increment Engine Start Counter. ControlBits2, ID 4154, mask 0001h"
+      }
+    ],
+    "ControlBits3": [
+      {
+        "name": "03_20_3-Pos_Controller_Freq_Power_raise",
+        "address": 50104,
+        "bit": 15,
+        "description": "03.20 3-Pos. Controller Freq./Power raise. ControlBits3, ID 4155, mask 8000h"
+      },
+      {
+        "name": "03_21_3-Pos_Controller_Freq_Power_lower",
+        "address": 50104,
+        "bit": 14,
+        "description": "03.21 3-Pos. Controller Freq./Power lower. ControlBits3, ID 4155, mask 4000h"
+      },
+      {
+        "name": "03_22_3-Pos_Controller_Volt_ReactPow_raise",
+        "address": 50104,
+        "bit": 13,
+        "description": "03.22 3-Pos. Controller Volt./ReactPow raise. ControlBits3, ID 4155, mask 2000h"
+      },
+      {
+        "name": "03_23_3-Pos_Controller_Volt_ReactPow_lower",
+        "address": 50104,
+        "bit": 12,
+        "description": "03.23 3-Pos. Controller Volt./ReactPow lower. ControlBits3, ID 4155, mask 1000h"
+      },
+      {
+        "name": "04_06_GCB_is_closed",
+        "address": 50104,
+        "bit": 11,
+        "description": "04.06 GCB is closed. ControlBits3, ID 4155, mask 0800h"
+      },
+      {
+        "name": "04_07_MCB_is_closed",
+        "address": 50104,
+        "bit": 10,
+        "description": "04.07 MCB is closed. ControlBits3, ID 4155, mask 0400h"
+      },
+      {
+        "name": "05_16_Derating_active_J1939_or_freely",
+        "address": 50104,
+        "bit": 9,
+        "description": "05.16 Derating active (J1939 or freely). ControlBits3, ID 4155, mask 0200h"
+      },
+      {
+        "name": "04_18_Synchronisation_GCB_procedure_is_active",
+        "address": 50104,
+        "bit": 8,
+        "description": "04.18 Synchronisation GCB procedure is active. ControlBits3, ID 4155, mask 0100h"
+      },
+      {
+        "name": "04_19_Opening_GCB_relay_is_active",
+        "address": 50104,
+        "bit": 7,
+        "description": "04.19 Opening GCB relay is active. ControlBits3, ID 4155, mask 0080h"
+      },
+      {
+        "name": "04_20_Close_command_GCB_is_active",
+        "address": 50104,
+        "bit": 6,
+        "description": "04.20 Close command GCB is active. ControlBits3, ID 4155, mask 0040h"
+      },
+      {
+        "name": "04_21_Synchronisation_MCB_procedure_is_active",
+        "address": 50104,
+        "bit": 5,
+        "description": "04.21 Synchronisation MCB procedure is active. ControlBits3, ID 4155, mask 0020h"
+      },
+      {
+        "name": "04_22_Open_command_MCB_is_active",
+        "address": 50104,
+        "bit": 4,
+        "description": "04.22 Open command MCB is active. ControlBits3, ID 4155, mask 0010h"
+      },
+      {
+        "name": "04_23_Close_command_MCB_is_active",
+        "address": 50104,
+        "bit": 3,
+        "description": "04.23 Close command MCB is active. ControlBits3, ID 4155, mask 0008h"
+      },
+      {
+        "name": "04_28_Unloading_generator_is_active",
+        "address": 50104,
+        "bit": 2,
+        "description": "04.28 Unloading generator is active. ControlBits3, ID 4155, mask 0004h"
+      },
+      {
+        "name": "04_29_Unloading_mains_is_active_or_generator_ramps_power_onto_the_busbar_loading_generator",
+        "address": 50104,
+        "bit": 1,
+        "description": "04.29 Unloading mains is active or generator ramps power onto the busbar (loading generator). ControlBits3, ID 4155, mask 0002h"
+      },
+      {
+        "name": "04_30_Power_limited_prerun",
+        "address": 50104,
+        "bit": 0,
+        "description": "04.30 Power limited prerun. ControlBits3, ID 4155, mask 0001h"
+      }
+    ],
+    "Alarm_General": [
+      {
+        "name": "01_11_New_Alarm_triggered",
+        "address": 50114,
+        "bit": 15,
+        "description": "01.11 New Alarm triggered. Alarm General, ID 10131, mask 8000h"
+      },
+      {
+        "name": "01_06_Alarm_class_F_latched",
+        "address": 50114,
+        "bit": 5,
+        "description": "01.06 Alarm class F latched. Alarm General, ID 10131, mask 0020h"
+      },
+      {
+        "name": "01_05_Alarm_class_E_latched",
+        "address": 50114,
+        "bit": 4,
+        "description": "01.05 Alarm class E latched. Alarm General, ID 10131, mask 0010h"
+      },
+      {
+        "name": "01_04_Alarm_class_D_latched",
+        "address": 50114,
+        "bit": 3,
+        "description": "01.04 Alarm class D latched. Alarm General, ID 10131, mask 0008h"
+      },
+      {
+        "name": "01_03_Alarm_class_C_latched",
+        "address": 50114,
+        "bit": 2,
+        "description": "01.03 Alarm class C latched. Alarm General, ID 10131, mask 0004h"
+      },
+      {
+        "name": "01_02_Alarm_class_B_latched",
+        "address": 50114,
+        "bit": 1,
+        "description": "01.02 Alarm class B latched. Alarm General, ID 10131, mask 0002h"
+      },
+      {
+        "name": "01_01_Alarm_class_A_latched",
+        "address": 50114,
+        "bit": 0,
+        "description": "01.01 Alarm class A latched. Alarm General, ID 10131, mask 0001h"
+      }
+    ],
+    "Alarms_2_latched_unacknowledged": [
+      {
+        "name": "08_30_Timeout_Synchronisation_GCB_latched",
+        "address": 50115,
+        "bit": 15,
+        "description": "08.30 Timeout Synchronisation GCB latched. Alarms 2 latched (unacknowledged), ID 10149, mask 8000h"
+      },
+      {
+        "name": "08_31_Timeout_Synchronisation_MCB_latched",
+        "address": 50115,
+        "bit": 14,
+        "description": "08.31 Timeout Synchronisation MCB latched. Alarms 2 latched (unacknowledged), ID 10149, mask 4000h"
+      },
+      {
+        "name": "05_11_Charge_fail_D_functionality_latched",
+        "address": 50115,
+        "bit": 12,
+        "description": "05.11 Charge fail (D+ functionality) latched. Alarms 2 latched (unacknowledged), ID 10149, mask 1000h"
+      },
+      {
+        "name": "Operating_range_failure_12_latched",
+        "address": 50115,
+        "bit": 11,
+        "description": "Operating range failure 12 latched. Alarms 2 latched (unacknowledged), ID 10149, mask 0800h"
+      },
+      {
+        "name": "08_45_CPU_overload_R1_trip_latched",
+        "address": 50115,
+        "bit": 10,
+        "description": "08.45 CPU overload R1 trip latched. Alarms 2 latched (unacknowledged), ID 10149, mask 0400h"
+      },
+      {
+        "name": "08_47_MCB_failure_50BF",
+        "address": 50115,
+        "bit": 9,
+        "description": "08.47 MCB failure 50BF. Alarms 2 latched (unacknowledged), ID 10149, mask 0200h"
+      },
+      {
+        "name": "08_46_GCB_failure_50BF",
+        "address": 50115,
+        "bit": 8,
+        "description": "08.46 GCB failure 50BF. Alarms 2 latched (unacknowledged), ID 10149, mask 0100h"
+      },
+      {
+        "name": "05_22_ECU_Protect_alarm",
+        "address": 50115,
+        "bit": 7,
+        "description": "05.22 ECU Protect alarm. Alarms 2 latched (unacknowledged), ID 10149, mask 0080h"
+      },
+      {
+        "name": "05_23_ECU_Emission_alarm",
+        "address": 50115,
+        "bit": 6,
+        "description": "05.23 ECU Emission alarm. Alarms 2 latched (unacknowledged), ID 10149, mask 0040h"
+      },
+      {
+        "name": "08_19_CANopen_error_at_CAN_Interface_2",
+        "address": 50115,
+        "bit": 5,
+        "description": "08.19 CANopen error at CAN Interface 2. Alarms 2 latched (unacknowledged), ID 10149, mask 0020h"
+      },
+      {
+        "name": "08_16_Parameter_Alignment_LDSS",
+        "address": 50115,
+        "bit": 4,
+        "description": "08.16 Parameter Alignment LDSS. Alarms 2 latched (unacknowledged), ID 10149, mask 0010h"
+      },
+      {
+        "name": "08_17_Missing_members",
+        "address": 50115,
+        "bit": 3,
+        "description": "08.17 Missing members. Alarms 2 latched (unacknowledged), ID 10149, mask 0008h"
+      },
+      {
+        "name": "08_48_MCB_plausibility",
+        "address": 50115,
+        "bit": 2,
+        "description": "08.48 MCB plausibility. Alarms 2 latched (unacknowledged), ID 10149, mask 0004h"
+      },
+      {
+        "name": "05_13_ECU_red_lamp_alarm_latched",
+        "address": 50115,
+        "bit": 1,
+        "description": "05.13 ECU red lamp alarm latched. Alarms 2 latched (unacknowledged), ID 10149, mask 0002h"
+      },
+      {
+        "name": "05_14_ECU_yellow_amber_lamp_alarm_latched",
+        "address": 50115,
+        "bit": 0,
+        "description": "05.14 ECU yellow (amber) lamp alarm latched. Alarms 2 latched (unacknowledged), ID 10149, mask 0001h"
+      }
+    ],
+    "Alarms_1_latched_unacknowledged": [
+      {
+        "name": "05_01_Engine_Over_speed_1_latched",
+        "address": 50120,
+        "bit": 15,
+        "description": "05.01 Engine Over speed 1 latched. Alarms 1 latched (unacknowledged), ID 10133, mask 8000h"
+      },
+      {
+        "name": "05_02_Engine_Over_speed_2_latched",
+        "address": 50120,
+        "bit": 14,
+        "description": "05.02 Engine Over speed 2 latched. Alarms 1 latched (unacknowledged), ID 10133, mask 4000h"
+      },
+      {
+        "name": "05_03_Engine_under_speed_1_latched",
+        "address": 50120,
+        "bit": 13,
+        "description": "05.03 Engine under speed 1 latched. Alarms 1 latched (unacknowledged), ID 10133, mask 2000h"
+      },
+      {
+        "name": "05_04_Engine_under_speed_2_latched",
+        "address": 50120,
+        "bit": 12,
+        "description": "05.04 Engine under speed 2 latched. Alarms 1 latched (unacknowledged), ID 10133, mask 1000h"
+      },
+      {
+        "name": "05_05_Unintended_stop_detected_latched",
+        "address": 50120,
+        "bit": 11,
+        "description": "05.05 Unintended stop detected latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0800h"
+      },
+      {
+        "name": "05_07_Speed_detection_alarm_latched",
+        "address": 50120,
+        "bit": 10,
+        "description": "05.07 Speed detection alarm latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0400h"
+      },
+      {
+        "name": "05_06_Shutdown_malfunction_detected_latched",
+        "address": 50120,
+        "bit": 9,
+        "description": "05.06 Shutdown malfunction detected latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0200h"
+      },
+      {
+        "name": "08_05_GCB_fail_to_close_latched",
+        "address": 50120,
+        "bit": 8,
+        "description": "08.05 GCB fail to close latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0100h"
+      },
+      {
+        "name": "08_06_GCB_fail_to_open_latched",
+        "address": 50120,
+        "bit": 7,
+        "description": "08.06 GCB fail to open latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0080h"
+      },
+      {
+        "name": "08_07_MCB_fail_to_close_latched",
+        "address": 50120,
+        "bit": 6,
+        "description": "08.07 MCB fail to close latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0040h"
+      },
+      {
+        "name": "08_08_MCB_fail_to_open_latched",
+        "address": 50120,
+        "bit": 5,
+        "description": "08.08 MCB fail to open latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0020h"
+      },
+      {
+        "name": "08_10_General_CAN-J1939_fault_latched",
+        "address": 50120,
+        "bit": 4,
+        "description": "08.10 General CAN-J1939 fault latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0010h"
+      },
+      {
+        "name": "05_08_Start_fail_detected_latched",
+        "address": 50120,
+        "bit": 3,
+        "description": "05.08 Start fail detected latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0008h"
+      },
+      {
+        "name": "05_09_Maintenance_days_exceeded_latched",
+        "address": 50120,
+        "bit": 2,
+        "description": "05.09 Maintenance days exceeded latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0004h"
+      },
+      {
+        "name": "05_10_Maintenance_hours_exceeded_latched",
+        "address": 50120,
+        "bit": 1,
+        "description": "05.10 Maintenance hours exceeded latched. Alarms 1 latched (unacknowledged), ID 10133, mask 0002h"
+      },
+      {
+        "name": "08_18_CANopen_error_at_CAN_Interface_1",
+        "address": 50120,
+        "bit": 0,
+        "description": "08.18 CANopen error at CAN Interface 1. Alarms 1 latched (unacknowledged), ID 10133, mask 0001h"
+      }
+    ],
+    "Alarms_AI_1_latched_unacknowledged": [
+      {
+        "name": "05_11_Failure_Charging_Alternator_D",
+        "address": 50122,
+        "bit": 4,
+        "description": "05.11 Failure Charging Alternator (D+). Alarms AI 1 latched (unacknowledged), ID 10136, mask 0010h"
+      },
+      {
+        "name": "08_02_Battery_over_voltage_2_latched",
+        "address": 50122,
+        "bit": 3,
+        "description": "08.02 Battery over voltage 2 latched. Alarms AI 1 latched (unacknowledged), ID 10136, mask 0008h"
+      },
+      {
+        "name": "08_04_Battery_under_voltage_2_latched",
+        "address": 50122,
+        "bit": 2,
+        "description": "08.04 Battery under voltage 2 latched. Alarms AI 1 latched (unacknowledged), ID 10136, mask 0004h"
+      },
+      {
+        "name": "08_01_Battery_over_voltage_1_latched",
+        "address": 50122,
+        "bit": 1,
+        "description": "08.01 Battery over voltage 1 latched. Alarms AI 1 latched (unacknowledged), ID 10136, mask 0002h"
+      },
+      {
+        "name": "08_03_Battery_under_voltage_1_latched",
+        "address": 50122,
+        "bit": 0,
+        "description": "08.03 Battery under voltage 1 latched. Alarms AI 1 latched (unacknowledged), ID 10136, mask 0001h"
+      }
+    ],
+    "Alarms_Gen_latched_unacknowledged": [
+      {
+        "name": "06_01_Generator_over_frequency_1_latched",
+        "address": 50126,
+        "bit": 15,
+        "description": "06.01 Generator over frequency 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 8000h"
+      },
+      {
+        "name": "06_02_Generator_over_frequency_2_latched",
+        "address": 50126,
+        "bit": 14,
+        "description": "06.02 Generator over frequency 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 4000h"
+      },
+      {
+        "name": "06_03_Generator_under_frequency_1_latched",
+        "address": 50126,
+        "bit": 13,
+        "description": "06.03 Generator under frequency 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 2000h"
+      },
+      {
+        "name": "06_04_Generator_under_frequency_2_latched",
+        "address": 50126,
+        "bit": 12,
+        "description": "06.04 Generator under frequency 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 1000h"
+      },
+      {
+        "name": "06_05_Generator_over_voltage_1_latched",
+        "address": 50126,
+        "bit": 11,
+        "description": "06.05 Generator over voltage 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0800h"
+      },
+      {
+        "name": "06_06_Generator_over_voltage_2_latched",
+        "address": 50126,
+        "bit": 10,
+        "description": "06.06 Generator over voltage 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0400h"
+      },
+      {
+        "name": "06_07_Generator_under_voltage_1_latched",
+        "address": 50126,
+        "bit": 9,
+        "description": "06.07 Generator under voltage 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0200h"
+      },
+      {
+        "name": "06_08_Generator_under_voltage_2_latched",
+        "address": 50126,
+        "bit": 8,
+        "description": "06.08 Generator under voltage 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0100h"
+      },
+      {
+        "name": "06_09_Generator_over_current_1_latched",
+        "address": 50126,
+        "bit": 7,
+        "description": "06.09 Generator over current 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0080h"
+      },
+      {
+        "name": "06_10_Generator_over_current_2_latched",
+        "address": 50126,
+        "bit": 6,
+        "description": "06.10 Generator over current 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0040h"
+      },
+      {
+        "name": "06_11_Generator_over_current_3_latched",
+        "address": 50126,
+        "bit": 5,
+        "description": "06.11 Generator over current 3 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0020h"
+      },
+      {
+        "name": "06_12_Reverse_reduced_power_1_latched",
+        "address": 50126,
+        "bit": 4,
+        "description": "06.12 Reverse / reduced power 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0010h"
+      },
+      {
+        "name": "06_13_Reverse_reduced_power_2_latched",
+        "address": 50126,
+        "bit": 3,
+        "description": "06.13 Reverse / reduced power 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0008h"
+      },
+      {
+        "name": "06_14_Generator_overload_IOP_1_latched",
+        "address": 50126,
+        "bit": 2,
+        "description": "06.14 Generator overload IOP 1 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0004h"
+      },
+      {
+        "name": "06_15_Generator_overload_IOP_2_latched",
+        "address": 50126,
+        "bit": 1,
+        "description": "06.15 Generator overload IOP 2 latched. Alarms Gen latched (unacknowledged), ID 10134, mask 0002h"
+      }
+    ],
+    "Alarms_Gen_1_latched_unacknowledged": [
+      {
+        "name": "06_16_Generator_unbalanced_load_1_latched",
+        "address": 50128,
+        "bit": 15,
+        "description": "06.16 Generator unbalanced load 1 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 8000h"
+      },
+      {
+        "name": "06_17_Generator_unbalanced_load_2_latched",
+        "address": 50128,
+        "bit": 14,
+        "description": "06.17 Generator unbalanced load 2 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 4000h"
+      },
+      {
+        "name": "06_18_Generator_voltage_asymmetry_latched",
+        "address": 50128,
+        "bit": 13,
+        "description": "06.18 Generator voltage asymmetry latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 2000h"
+      },
+      {
+        "name": "06_19_Ground_fault_1_latched",
+        "address": 50128,
+        "bit": 12,
+        "description": "06.19 Ground fault 1 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 1000h"
+      },
+      {
+        "name": "06_20_Ground_fault_2_latched",
+        "address": 50128,
+        "bit": 11,
+        "description": "06.20 Ground fault 2 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0800h"
+      },
+      {
+        "name": "06_21_Gen_Phase_Rotation_mismatch_Latched",
+        "address": 50128,
+        "bit": 10,
+        "description": "06.21 Gen. Phase Rotation mismatch Latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0400h"
+      },
+      {
+        "name": "06_29_Gen_active_power_mismatch_Latched",
+        "address": 50128,
+        "bit": 9,
+        "description": "06.29 Gen. active power mismatch Latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0200h"
+      },
+      {
+        "name": "06_30_Generator_unloading_mismatch_Latched",
+        "address": 50128,
+        "bit": 8,
+        "description": "06.30 Generator unloading mismatch Latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0100h"
+      },
+      {
+        "name": "06_22_Inverse_time_over_current_Latched",
+        "address": 50128,
+        "bit": 7,
+        "description": "06.22 Inverse time over current Latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0080h"
+      },
+      {
+        "name": "06_31_Operating_Range_failed_latched",
+        "address": 50128,
+        "bit": 6,
+        "description": "06.31 Operating Range failed latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0040h"
+      },
+      {
+        "name": "06_23_Generator_overload_MOP_1_latched",
+        "address": 50128,
+        "bit": 5,
+        "description": "06.23 Generator overload MOP 1 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0020h"
+      },
+      {
+        "name": "06_24_Generator_overload_MOP_2_latched",
+        "address": 50128,
+        "bit": 4,
+        "description": "06.24 Generator overload MOP 2 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0010h"
+      },
+      {
+        "name": "06_25_Gen_Power_Factor_lagging_1_latched",
+        "address": 50128,
+        "bit": 3,
+        "description": "06.25 Gen.Power Factor lagging 1 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0008h"
+      },
+      {
+        "name": "06_26_Gen_Power_Factor_lagging_2_latched",
+        "address": 50128,
+        "bit": 2,
+        "description": "06.26 Gen.Power Factor lagging 2 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0004h"
+      },
+      {
+        "name": "06_27_Gen_Power_Factor_leading_1_latched",
+        "address": 50128,
+        "bit": 1,
+        "description": "06.27 Gen.Power Factor leading 1 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0002h"
+      },
+      {
+        "name": "06_28_Gen_Power_Factor_leading_2_latched",
+        "address": 50128,
+        "bit": 0,
+        "description": "06.28 Gen.Power Factor leading 2 latched. Alarms Gen 1 latched (unacknowledged), ID 10138, mask 0001h"
+      }
+    ],
+    "Alarms_Mains_latched_unacknowledged": [
+      {
+        "name": "07_06_Mains_over_frequency_1_latched",
+        "address": 50132,
+        "bit": 15,
+        "description": "07.06 Mains over frequency 1 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 8000h"
+      },
+      {
+        "name": "07_07_Mains_over_frequency_2_latched",
+        "address": 50132,
+        "bit": 14,
+        "description": "07.07 Mains over frequency 2 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 4000h"
+      },
+      {
+        "name": "07_08_Mains_under_frequency_1_latched",
+        "address": 50132,
+        "bit": 13,
+        "description": "07.08 Mains under frequency 1 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 2000h"
+      },
+      {
+        "name": "07_09_Mains_under_frequency_2_latched",
+        "address": 50132,
+        "bit": 12,
+        "description": "07.09 Mains under frequency 2 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 1000h"
+      },
+      {
+        "name": "07_10_Mains_over_voltage_1_latched",
+        "address": 50132,
+        "bit": 11,
+        "description": "07.10 Mains over voltage 1 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0800h"
+      },
+      {
+        "name": "07_11_Mains_over_voltage_2_latched",
+        "address": 50132,
+        "bit": 10,
+        "description": "07.11 Mains over voltage 2 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0400h"
+      },
+      {
+        "name": "07_12_Mains_under_voltage_1_latched",
+        "address": 50132,
+        "bit": 9,
+        "description": "07.12 Mains under voltage 1 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0200h"
+      },
+      {
+        "name": "07_13_Mains_under_voltage_2_latched",
+        "address": 50132,
+        "bit": 8,
+        "description": "07.13 Mains under voltage 2 latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0100h"
+      },
+      {
+        "name": "07_14_Mains_Phase_shift_latched",
+        "address": 50132,
+        "bit": 7,
+        "description": "07.14 Mains Phase shift latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0080h"
+      },
+      {
+        "name": "07_25_Mains_decoupling_latched",
+        "address": 50132,
+        "bit": 6,
+        "description": "07.25 Mains decoupling latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0040h"
+      },
+      {
+        "name": "07_32_Mains_AC_Wiring",
+        "address": 50132,
+        "bit": 5,
+        "description": "07.32 Mains AC Wiring. Alarms Mains latched (unacknowledged), ID 10135, mask 0020h"
+      },
+      {
+        "name": "07_05_Mains_Phase_rotation_mismatch_latched",
+        "address": 50132,
+        "bit": 2,
+        "description": "07.05 Mains Phase rotation mismatch latched. Alarms Mains latched (unacknowledged), ID 10135, mask 0004h"
+      }
+    ],
+    "Engine_Management_Values": [
+      {
+        "name": "Engine_Speed_SPN_190",
+        "address": 50201,
+        "datatype": "int16",
+        "unit": "rpm",
+        "description": "Engine Speed (SPN 190). ID 15308"
+      },
+      {
+        "name": "Engine_Coolant_Temperature_SPN_110",
+        "address": 50202,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "description": "Engine Coolant Temperature (SPN 110). ID 15202"
+      },
+      {
+        "name": "Engine_Oil_Temperature_1_SPN_175",
+        "address": 50204,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Engine Oil Temperature 1 (SPN 175). ID 15309"
+      },
+      {
+        "name": "Engine_Oil_Pressure_SPN_100",
+        "address": 50205,
+        "datatype": "int16",
+        "unit": "kPa",
+        "description": "Engine Oil Pressure (SPN 100). ID 15205"
+      },
+      {
+        "name": "Fuel_Rate_SPN_183",
+        "address": 50206,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "L/h",
+        "description": "Fuel Rate (SPN 183). ID 15307"
+      },
+      {
+        "name": "Coolant_Level_SPN_111",
+        "address": 50207,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "Coolant Level (SPN 111). ID 15206"
+      },
+      {
+        "name": "Load_at_current_Speed_SPN_92",
+        "address": 50209,
+        "datatype": "int16",
+        "unit": "%",
+        "description": "Load at current Speed (SPN 92). ID 15208"
+      },
+      {
+        "name": "Boost_pressure_SPN_102",
+        "address": 50211,
+        "datatype": "int16",
+        "unit": "kPa",
+        "description": "Boost pressure (SPN 102). ID 15214"
+      },
+      {
+        "name": "Intake_Manifold_1_Temp_SPN_105",
+        "address": 50212,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "description": "Intake Manifold 1 Temp (SPN 105). ID 15215"
+      },
+      {
+        "name": "Batterie_Potential_SPN0158",
+        "address": 50302,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Batterie Potential (SPN0158). ID 15312"
+      },
+      {
+        "name": "Total_engine_hours_j1939-HOURS_SPN_247",
+        "address": 50532,
+        "datatype": "uint32",
+        "unit": "h",
+        "description": "Total engine hours (j1939-HOURS, SPN 247). ID 15201"
+      }
+    ]
+  }
+}

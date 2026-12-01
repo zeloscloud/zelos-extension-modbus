@@ -1,0 +1,512 @@
+{
+  "name": "victron_gx_inverter",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.inverter. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "inverter": [
+      {
+        "name": "FirmwareVersion",
+        "address": 3125,
+        "datatype": "uint16",
+        "description": "Firmware version"
+      },
+      {
+        "name": "Mode",
+        "address": 3126,
+        "datatype": "uint16",
+        "values": {
+          "1": "Charger only",
+          "2": "Inverter only",
+          "3": "On",
+          "4": "Off",
+          "5": "Low Power/Eco",
+          "251": "Passthrough",
+          "252": "Standby",
+          "253": "Hibernate"
+        },
+        "description": "Inverter on/off/eco"
+      },
+      {
+        "name": "ProductId",
+        "address": 3127,
+        "datatype": "uint16",
+        "description": "Inverter model"
+      },
+      {
+        "name": "State",
+        "address": 3128,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Low power mode (search mode)",
+          "2": "Fault",
+          "9": "Inverting (on)"
+        },
+        "description": "Inverter state"
+      },
+      {
+        "name": "CustomName",
+        "address": 3180,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Ac": [
+      {
+        "name": "Out_L1_I",
+        "address": 3100,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current"
+      },
+      {
+        "name": "Out_L1_V",
+        "address": 3101,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage"
+      },
+      {
+        "name": "Out_L1_P",
+        "address": 3102,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power"
+      }
+    ],
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 3105,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 3106,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery current"
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "HighTemperature",
+        "address": 3110,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "High temperature alarm"
+      },
+      {
+        "name": "HighVoltage",
+        "address": 3111,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "High battery voltage alarm"
+      },
+      {
+        "name": "HighVoltageAcOut",
+        "address": 3112,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "High AC-Out voltage alarm"
+      },
+      {
+        "name": "LowTemperature",
+        "address": 3113,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low temperature alarm"
+      },
+      {
+        "name": "LowVoltage",
+        "address": 3114,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low battery voltage alarm"
+      },
+      {
+        "name": "LowVoltageAcOut",
+        "address": 3115,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low AC-Out voltage alarm"
+      },
+      {
+        "name": "Overload",
+        "address": 3116,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Overload alarm"
+      },
+      {
+        "name": "Ripple",
+        "address": 3117,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Ripple alarm"
+      },
+      {
+        "name": "LowSoc",
+        "address": 3168,
+        "datatype": "uint16",
+        "description": "Low SOC alarm"
+      }
+    ],
+    "Energy": [
+      {
+        "name": "InverterToAcOut",
+        "address": 3130,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from battery to AC-out"
+      },
+      {
+        "name": "OutToInverter",
+        "address": 3132,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-out to battery"
+      },
+      {
+        "name": "SolarToAcOut",
+        "address": 3134,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from solar to AC-out"
+      },
+      {
+        "name": "SolarToBattery",
+        "address": 3136,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from solar to battery"
+      }
+    ],
+    "Pv": [
+      {
+        "name": "V",
+        "address": 3138,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "PV voltage (for single tracker units)"
+      },
+      {
+        "name": "0_V",
+        "address": 3140,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "PV voltage for tracker 0"
+      },
+      {
+        "name": "1_V",
+        "address": 3141,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "PV voltage for tracker 1"
+      },
+      {
+        "name": "2_V",
+        "address": 3142,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "PV voltage for tracker 2"
+      },
+      {
+        "name": "3_V",
+        "address": 3143,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "PV voltage for tracker 3"
+      },
+      {
+        "name": "0_P",
+        "address": 3164,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 0"
+      },
+      {
+        "name": "1_P",
+        "address": 3165,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 1"
+      },
+      {
+        "name": "2_P",
+        "address": 3166,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 2"
+      },
+      {
+        "name": "3_P",
+        "address": 3167,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV power for tracker 3"
+      },
+      {
+        "name": "0_MppOperationMode",
+        "address": 3169,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 1"
+      },
+      {
+        "name": "1_MppOperationMode",
+        "address": 3170,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 2"
+      },
+      {
+        "name": "2_MppOperationMode",
+        "address": 3171,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 3"
+      },
+      {
+        "name": "3_MppOperationMode",
+        "address": 3172,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Voltage/current limited",
+          "2": "MPPT active",
+          "255": "Not available"
+        },
+        "description": "MPP operation mode tracker 4"
+      },
+      {
+        "name": "0_Enabled",
+        "address": 3173,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 1 enabled. Only available on Inverter RS"
+      },
+      {
+        "name": "1_Enabled",
+        "address": 3174,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 2 enabled"
+      },
+      {
+        "name": "2_Enabled",
+        "address": 3175,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 3 enabled"
+      },
+      {
+        "name": "3_Enabled",
+        "address": 3176,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Tracker 4 enabled"
+      }
+    ],
+    "History": [
+      {
+        "name": "Daily_0_Pv_0_Yield",
+        "address": 3148,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for today on tracker 0"
+      },
+      {
+        "name": "Daily_0_Pv_1_Yield",
+        "address": 3149,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for today on tracker 1"
+      },
+      {
+        "name": "Daily_0_Pv_2_Yield",
+        "address": 3150,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for today on tracker 2"
+      },
+      {
+        "name": "Daily_0_Pv_3_Yield",
+        "address": 3151,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for today on tracker 3"
+      },
+      {
+        "name": "Daily_1_Pv_0_Yield",
+        "address": 3152,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for yesterday on tracker 0"
+      },
+      {
+        "name": "Daily_1_Pv_1_Yield",
+        "address": 3153,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for yesterday on tracker 1"
+      },
+      {
+        "name": "Daily_1_Pv_2_Yield",
+        "address": 3154,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for yesterday on tracker 2"
+      },
+      {
+        "name": "Daily_1_Pv_3_Yield",
+        "address": 3155,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Yield today for yesterday on tracker 3"
+      },
+      {
+        "name": "Daily_0_Pv_0_MaxPower",
+        "address": 3156,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for today on tracker 0"
+      },
+      {
+        "name": "Daily_0_Pv_1_MaxPower",
+        "address": 3157,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for today on tracker 1"
+      },
+      {
+        "name": "Daily_0_Pv_2_MaxPower",
+        "address": 3158,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for today on tracker 2"
+      },
+      {
+        "name": "Daily_0_Pv_3_MaxPower",
+        "address": 3159,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for today on tracker 3"
+      },
+      {
+        "name": "Daily_1_Pv_0_MaxPower",
+        "address": 3160,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for yesterday on tracker 0"
+      },
+      {
+        "name": "Daily_1_Pv_1_MaxPower",
+        "address": 3161,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for yesterday on tracker 1"
+      },
+      {
+        "name": "Daily_1_Pv_2_MaxPower",
+        "address": 3162,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for yesterday on tracker 2"
+      },
+      {
+        "name": "Daily_1_Pv_3_MaxPower",
+        "address": 3163,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Maximum power for yesterday on tracker 3"
+      }
+    ]
+  }
+}

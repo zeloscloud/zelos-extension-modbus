@@ -1,0 +1,21 @@
+{
+  "name": "victron_gx_pump",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.pump. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "pump": [
+      {
+        "name": "State",
+        "address": 4700,
+        "datatype": "uint16",
+        "values": {
+          "0": "Stopped",
+          "1": "Running"
+        },
+        "description": "Pump State"
+      }
+    ]
+  }
+}

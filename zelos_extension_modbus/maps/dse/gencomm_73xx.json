@@ -1,0 +1,1708 @@
+{
+  "name": "dse_gencomm_73xx",
+  "description": "Deep Sea Electronics GenComm (Modbus RTU, function 3) as implemented by the DSE 72xx/73xx family: pages 0, 3, 4, 5, 6 and 7 (status, engine, generator and mains instrumentation, counters). Authored from 'DSE7310 GENCOMM', SP-228 REV A, a copy hosted by an OEM: https://www.wincogen.com/wp-content/uploads/PD/Spec_Sheets/Accessories/SP-228_%20DSE7310-GENCOMM.pdf (sha256 ceec7cc3a1d5). Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Communications_Status_Information": [
+      {
+        "name": "Password_status",
+        "address": 6,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "values": {
+          "0": "No valid password has been entered",
+          "1": "A valid read password has been entered",
+          "2": "A valid control password has been entered",
+          "3": "A valid configure password has been entered"
+        },
+        "description": "Password status. Page 0, register offset 6"
+      },
+      {
+        "name": "GenComm_version_number",
+        "address": 9,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "GenComm version number. Page 0, register offset 9. 72xx/73xx modules are identified by the GenComm version of 2"
+      }
+    ],
+    "Generating_Set_Status_Information": [
+      {
+        "name": "Manufacturer_code",
+        "address": 768,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Manufacturer code. Page 3, register offset 0"
+      },
+      {
+        "name": "Model_number",
+        "address": 769,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Model number. Page 3, register offset 1"
+      },
+      {
+        "name": "Serial_number",
+        "address": 770,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Serial number. Page 3, register offset 2-3"
+      },
+      {
+        "name": "Control_mode",
+        "address": 772,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Control mode. Page 3, register offset 4",
+        "values": {
+          "0": "Stop mode",
+          "1": "Auto mode",
+          "2": "Manual mode",
+          "3": "Test on load mode",
+          "4": "Auto with manual restore mode/Prohibit Return",
+          "5": "User configuration mode",
+          "6": "Test off load mode",
+          "7": "Off Mode"
+        }
+      },
+      {
+        "name": "Control_unit_not_configured",
+        "address": 774,
+        "bit": 15,
+        "description": "Control unit not configured. Page 3, register offset 6, bit 16/16"
+      },
+      {
+        "name": "Control_unit_failure",
+        "address": 774,
+        "bit": 13,
+        "description": "Control unit failure. Page 3, register offset 6, bit 14/16"
+      },
+      {
+        "name": "Shutdown_alarm_active",
+        "address": 774,
+        "bit": 12,
+        "description": "Shutdown alarm active. Page 3, register offset 6, bit 13/16"
+      },
+      {
+        "name": "Electrical_trip",
+        "address": 774,
+        "bit": 11,
+        "description": "Electrical trip. Page 3, register offset 6, bit 12/16"
+      },
+      {
+        "name": "Warning_alarm_active",
+        "address": 774,
+        "bit": 10,
+        "description": "Warning alarm active. Page 3, register offset 6, bit 11/16"
+      },
+      {
+        "name": "Telemetry_alarm_flag",
+        "address": 774,
+        "bit": 9,
+        "description": "Telemetry alarm flag. Page 3, register offset 6, bit 10/16"
+      },
+      {
+        "name": "Satellite_telemetry_alarm_flag",
+        "address": 774,
+        "bit": 8,
+        "description": "Satellite telemetry alarm flag. Page 3, register offset 6, bit 9/16"
+      },
+      {
+        "name": "No_font_file",
+        "address": 774,
+        "bit": 7,
+        "description": "No font file. Page 3, register offset 6, bit 8/16"
+      },
+      {
+        "name": "Controlled_shutdown_alarm_active",
+        "address": 774,
+        "bit": 6,
+        "description": "Controlled shutdown alarm active. Page 3, register offset 6, bit 7/16"
+      }
+    ],
+    "Basic_Instrumentation": [
+      {
+        "name": "Oil_pressure",
+        "address": 1024,
+        "datatype": "uint16",
+        "unit": "kPa",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Oil pressure. Page 4, register offset 0"
+      },
+      {
+        "name": "Coolant_temperature",
+        "address": 1025,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Coolant temperature. Page 4, register offset 1"
+      },
+      {
+        "name": "Oil_temperature",
+        "address": 1026,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Oil temperature. Page 4, register offset 2"
+      },
+      {
+        "name": "Fuel_level",
+        "address": 1027,
+        "datatype": "uint16",
+        "unit": "%",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Fuel level. Page 4, register offset 3"
+      },
+      {
+        "name": "Charge_alternator_voltage",
+        "address": 1028,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Charge alternator voltage. Page 4, register offset 4"
+      },
+      {
+        "name": "Engine_Battery_voltage",
+        "address": 1029,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Engine Battery voltage. Page 4, register offset 5"
+      },
+      {
+        "name": "Engine_speed",
+        "address": 1030,
+        "datatype": "uint16",
+        "unit": "rpm",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Engine speed. Page 4, register offset 6"
+      },
+      {
+        "name": "Generator_frequency",
+        "address": 1031,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "Hz",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Generator frequency. Page 4, register offset 7"
+      },
+      {
+        "name": "Generator_L1-N_voltage",
+        "address": 1032,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L1-N voltage. Page 4, register offset 8-9"
+      },
+      {
+        "name": "Generator_L2-N_voltage",
+        "address": 1034,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L2-N voltage. Page 4, register offset 10-11"
+      },
+      {
+        "name": "Generator_L3-N_voltage",
+        "address": 1036,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L3-N voltage. Page 4, register offset 12-13"
+      },
+      {
+        "name": "Generator_L1-L2_voltage",
+        "address": 1038,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L1-L2 voltage. Page 4, register offset 14-15"
+      },
+      {
+        "name": "Generator_L2-L3_voltage",
+        "address": 1040,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L2-L3 voltage. Page 4, register offset 16-17"
+      },
+      {
+        "name": "Generator_L3-L1_voltage",
+        "address": 1042,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L3-L1 voltage. Page 4, register offset 18-19"
+      },
+      {
+        "name": "Generator_L1_current",
+        "address": 1044,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L1 current. Page 4, register offset 20-21"
+      },
+      {
+        "name": "Generator_L2_current",
+        "address": 1046,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L2 current. Page 4, register offset 22-23"
+      },
+      {
+        "name": "Generator_L3_current",
+        "address": 1048,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L3 current. Page 4, register offset 24-25"
+      },
+      {
+        "name": "Generator_earth_current",
+        "address": 1050,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator earth current. Page 4, register offset 26-27"
+      },
+      {
+        "name": "Generator_L1_watts",
+        "address": 1052,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L1 watts. Page 4, register offset 28-29"
+      },
+      {
+        "name": "Generator_L2_watts",
+        "address": 1054,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L2 watts. Page 4, register offset 30-31"
+      },
+      {
+        "name": "Generator_L3_watts",
+        "address": 1056,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L3 watts. Page 4, register offset 32-33"
+      },
+      {
+        "name": "Generator_current_lag_lead",
+        "address": 1058,
+        "datatype": "int16",
+        "unit": "\u00b0",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator current lag/lead. Page 4, register offset 34"
+      },
+      {
+        "name": "Mains_frequency",
+        "address": 1059,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "Hz",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Mains frequency. Page 4, register offset 35"
+      },
+      {
+        "name": "Mains_L1-N_voltage",
+        "address": 1060,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L1-N voltage. Page 4, register offset 36-37"
+      },
+      {
+        "name": "Mains_L2-N_voltage",
+        "address": 1062,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L2-N voltage. Page 4, register offset 38-39"
+      },
+      {
+        "name": "Mains_L3-N_voltage",
+        "address": 1064,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L3-N voltage. Page 4, register offset 40-41"
+      },
+      {
+        "name": "Mains_L1-L2_voltage",
+        "address": 1066,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L1-L2 voltage. Page 4, register offset 42-43"
+      },
+      {
+        "name": "Mains_L2-L3_voltage",
+        "address": 1068,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L2-L3 voltage. Page 4, register offset 44-45"
+      },
+      {
+        "name": "Mains_L3-L1_voltage",
+        "address": 1070,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L3-L1 voltage. Page 4, register offset 46-47"
+      },
+      {
+        "name": "Mains_voltage_phase_lag_lead",
+        "address": 1072,
+        "datatype": "int16",
+        "unit": "\u00b0",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains voltage phase lag/lead. Page 4, register offset 48"
+      },
+      {
+        "name": "Generator_phase_rotation",
+        "address": 1073,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Generator phase rotation. Page 4, register offset 49",
+        "values": {
+          "0": "Indeterminate",
+          "1": "L1 leads L2 which leads L3",
+          "2": "L3 leads L2 which leads L1",
+          "3": "Phase error"
+        }
+      },
+      {
+        "name": "Mains_phase_rotation",
+        "address": 1074,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Mains phase rotation. Page 4, register offset 50",
+        "values": {
+          "0": "Indeterminate",
+          "1": "L1 leads L2 which leads L3",
+          "2": "L3 leads L2 which leads L1",
+          "3": "Phase error"
+        }
+      },
+      {
+        "name": "Mains_current_lag_lead",
+        "address": 1075,
+        "datatype": "int16",
+        "unit": "\u00b0",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains current lag/lead. Page 4, register offset 51"
+      },
+      {
+        "name": "Mains_L1_current",
+        "address": 1076,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L1 current. Page 4, register offset 52-53"
+      },
+      {
+        "name": "Mains_L2_current",
+        "address": 1078,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L2 current. Page 4, register offset 54-55"
+      },
+      {
+        "name": "Mains_L3_current",
+        "address": 1080,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L3 current. Page 4, register offset 56-57"
+      },
+      {
+        "name": "Mains_earth_current",
+        "address": 1082,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains earth current. Page 4, register offset 58-59"
+      },
+      {
+        "name": "Mains_L1_watts",
+        "address": 1084,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L1 watts. Page 4, register offset 60-61"
+      },
+      {
+        "name": "Mains_L2_watts",
+        "address": 1086,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L2 watts. Page 4, register offset 62-63"
+      },
+      {
+        "name": "Mains_L3_watts",
+        "address": 1088,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L3 watts. Page 4, register offset 64-65"
+      }
+    ],
+    "Extended_Instrumentation": [
+      {
+        "name": "Coolant_pressure_1",
+        "address": 1280,
+        "datatype": "uint16",
+        "unit": "kPa",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Coolant pressure 1. Page 5, register offset 0"
+      },
+      {
+        "name": "Fuel_pressure_1",
+        "address": 1282,
+        "datatype": "uint16",
+        "unit": "kPa",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Fuel pressure 1. Page 5, register offset 2"
+      },
+      {
+        "name": "Turbo_pressure_1",
+        "address": 1284,
+        "datatype": "uint16",
+        "unit": "kPa",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Turbo pressure 1. Page 5, register offset 4"
+      },
+      {
+        "name": "Inlet_manifold_temperature_1",
+        "address": 1286,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Inlet manifold temperature 1. Page 5, register offset 6"
+      },
+      {
+        "name": "Exhaust_temperature_1",
+        "address": 1288,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Exhaust temperature 1. Page 5, register offset 8"
+      },
+      {
+        "name": "Fuel_consumption",
+        "address": 1290,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "L/h",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Fuel consumption. Page 5, register offset 10-11"
+      },
+      {
+        "name": "Atmospheric_pressure",
+        "address": 1294,
+        "datatype": "uint16",
+        "unit": "kPa",
+        "invalid": [
+          65528,
+          65529,
+          65530,
+          65531,
+          65532,
+          65533,
+          65534,
+          65535
+        ],
+        "description": "Atmospheric pressure. Page 5, register offset 14"
+      },
+      {
+        "name": "Fuel_temperature",
+        "address": 1295,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Fuel temperature. Page 5, register offset 15"
+      }
+    ],
+    "Derived_Instrumentation": [
+      {
+        "name": "Generator_total_watts",
+        "address": 1536,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator total watts. Page 6, register offset 0-1"
+      },
+      {
+        "name": "Generator_L1_VA",
+        "address": 1538,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L1 VA. Page 6, register offset 2-3"
+      },
+      {
+        "name": "Generator_L2_VA",
+        "address": 1540,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L2 VA. Page 6, register offset 4-5"
+      },
+      {
+        "name": "Generator_L3_VA",
+        "address": 1542,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator L3 VA. Page 6, register offset 6-7"
+      },
+      {
+        "name": "Generator_total_VA",
+        "address": 1544,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator total VA. Page 6, register offset 8-9"
+      },
+      {
+        "name": "Generator_L1_Var",
+        "address": 1546,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L1 Var. Page 6, register offset 10-11"
+      },
+      {
+        "name": "Generator_L2_Var",
+        "address": 1548,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L2 Var. Page 6, register offset 12-13"
+      },
+      {
+        "name": "Generator_L3_Var",
+        "address": 1550,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator L3 Var. Page 6, register offset 14-15"
+      },
+      {
+        "name": "Generator_total_Var",
+        "address": 1552,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Generator total Var. Page 6, register offset 16-17"
+      },
+      {
+        "name": "Generator_power_factor_L1",
+        "address": 1554,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator power factor L1. Page 6, register offset 18"
+      },
+      {
+        "name": "Generator_power_factor_L2",
+        "address": 1555,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator power factor L2. Page 6, register offset 19"
+      },
+      {
+        "name": "Generator_power_factor_L3",
+        "address": 1556,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator power factor L3. Page 6, register offset 20"
+      },
+      {
+        "name": "Generator_average_power_factor",
+        "address": 1557,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator average power factor. Page 6, register offset 21"
+      },
+      {
+        "name": "Generator_percentage_of_full_power",
+        "address": 1558,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator percentage of full power. Page 6, register offset 22"
+      },
+      {
+        "name": "Generator_percentage_of_full_Var",
+        "address": 1559,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Generator percentage of full Var. Page 6, register offset 23"
+      },
+      {
+        "name": "Mains_total_watts",
+        "address": 1560,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains total watts. Page 6, register offset 24-25"
+      },
+      {
+        "name": "Mains_L1_VA",
+        "address": 1562,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L1 VA. Page 6, register offset 26-27"
+      },
+      {
+        "name": "Mains_L2_VA",
+        "address": 1564,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L2 VA. Page 6, register offset 28-29"
+      },
+      {
+        "name": "Mains_L3_VA",
+        "address": 1566,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains L3 VA. Page 6, register offset 30-31"
+      },
+      {
+        "name": "Mains_total_VA",
+        "address": 1568,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains total VA. Page 6, register offset 32-33"
+      },
+      {
+        "name": "Mains_L1_Var",
+        "address": 1570,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L1 Var. Page 6, register offset 34-35"
+      },
+      {
+        "name": "Mains_L2_Var",
+        "address": 1572,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L2 Var. Page 6, register offset 36-37"
+      },
+      {
+        "name": "Mains_L3_Var",
+        "address": 1574,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains L3 Var. Page 6, register offset 38-39"
+      },
+      {
+        "name": "Mains_total_Var",
+        "address": 1576,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Mains total Var. Page 6, register offset 40-41"
+      },
+      {
+        "name": "Mains_power_factor_L1",
+        "address": 1578,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains power factor L1. Page 6, register offset 42"
+      },
+      {
+        "name": "Mains_power_factor_L2",
+        "address": 1579,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains power factor L2. Page 6, register offset 43"
+      },
+      {
+        "name": "Mains_power_factor_L3",
+        "address": 1580,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains power factor L3. Page 6, register offset 44"
+      },
+      {
+        "name": "Mains_average_power_factor",
+        "address": 1581,
+        "datatype": "int16",
+        "scale": 0.01,
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains average power factor. Page 6, register offset 45"
+      },
+      {
+        "name": "Mains_percentage_of_full_power",
+        "address": 1582,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains percentage of full power. Page 6, register offset 46"
+      },
+      {
+        "name": "Mains_percentage_of_full_Var",
+        "address": 1583,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          32760,
+          32761,
+          32762,
+          32763,
+          32764,
+          32765,
+          32766,
+          32767
+        ],
+        "description": "Mains percentage of full Var. Page 6, register offset 47"
+      }
+    ],
+    "Accumulated_Instrumentation": [
+      {
+        "name": "Time_to_next_engine_maintenance",
+        "address": 1794,
+        "datatype": "int32",
+        "unit": "s",
+        "invalid": [
+          2147483640,
+          2147483641,
+          2147483642,
+          2147483643,
+          2147483644,
+          2147483645,
+          2147483646,
+          2147483647
+        ],
+        "description": "Time to next engine maintenance. Page 7, register offset 2-3"
+      },
+      {
+        "name": "Engine_run_time",
+        "address": 1798,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Engine run time. Page 7, register offset 6-7"
+      },
+      {
+        "name": "Generator_positive_KW_hours",
+        "address": 1800,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator positive KW hours. Page 7, register offset 8-9"
+      },
+      {
+        "name": "Generator_negative_KW_hours",
+        "address": 1802,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator negative KW hours. Page 7, register offset 10-11"
+      },
+      {
+        "name": "Generator_KVA_hours",
+        "address": 1804,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kVAh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator KVA hours. Page 7, register offset 12-13"
+      },
+      {
+        "name": "Generator_KVAr_hours",
+        "address": 1806,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kvarh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Generator KVAr hours. Page 7, register offset 14-15"
+      },
+      {
+        "name": "Number_of_starts",
+        "address": 1808,
+        "datatype": "uint32",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Number of starts. Page 7, register offset 16-17"
+      },
+      {
+        "name": "Mains_positive_KW_hours",
+        "address": 1810,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains positive KW hours. Page 7, register offset 18-19"
+      },
+      {
+        "name": "Mains_negative_KW_hours",
+        "address": 1812,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains negative KW hours. Page 7, register offset 20-21"
+      },
+      {
+        "name": "Mains_KVA_hours",
+        "address": 1814,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kVAh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains KVA hours. Page 7, register offset 22-23"
+      },
+      {
+        "name": "Mains_KVAr_hours",
+        "address": 1816,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kvarh",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Mains KVAr hours. Page 7, register offset 24-25"
+      },
+      {
+        "name": "Fuel_used",
+        "address": 1826,
+        "datatype": "uint32",
+        "unit": "L",
+        "invalid": [
+          4294967288,
+          4294967289,
+          4294967290,
+          4294967291,
+          4294967292,
+          4294967293,
+          4294967294,
+          4294967295
+        ],
+        "description": "Fuel used. Page 7, register offset 34-35"
+      }
+    ]
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "name": "sungrow_sg_string",
+  "description": "Sungrow PV grid-connected string inverter (SG33KTL-M to SG125HV, see Device type code), Modbus RTU / Modbus TCP, running information (function code 0x04). Authored from Sungrow \"Communication Protocol of PV Grid-Connected String Inverters\", V1.1.2 (2017-5-13), copy at https://forum.iobroker.net/assets/uploads/files/1622363969370-modbus-rs485-rtu-protocol.pdf (sha256 75bda5e0f770). Read-only.",
+  "device": {
+    "address_base": 1,
+    "byte_order": "big_swap"
+  },
+  "events": {
+    "Device attributes": [
+      {
+        "name": "Protocol_No",
+        "type": "input",
+        "address": 4950,
+        "datatype": "uint32"
+      },
+      {
+        "name": "Protocol_ver",
+        "type": "input",
+        "address": 4952,
+        "datatype": "uint32"
+      },
+      {
+        "name": "SN",
+        "type": "input",
+        "address": 4990,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "Device_type_code",
+        "type": "input",
+        "address": 5000,
+        "datatype": "uint16",
+        "values": {
+          "271": "SG60KTL",
+          "310": "SG60KU",
+          "308": "SG33KTL-M",
+          "116": "SG36KTL-M",
+          "309": "SG40KTL-M",
+          "283": "SG50KTL-M",
+          "305": "SG60KTL-M",
+          "306": "SG60KU-M",
+          "311": "SG49K5J",
+          "319": "SG8KTL-M",
+          "318": "SG10KTL-M",
+          "316": "SG12KTL-M",
+          "312": "SG80KTL",
+          "313": "SG80KTL-M",
+          "314": "SG80HV",
+          "315": "SG125HV"
+        }
+      },
+      {
+        "name": "Nominal_output_power",
+        "type": "input",
+        "address": 5001,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kW"
+      },
+      {
+        "name": "Output_type",
+        "type": "input",
+        "address": 5002,
+        "datatype": "uint16",
+        "values": {
+          "0": "two phase",
+          "1": "3P4L",
+          "2": "3P3L"
+        }
+      },
+      {
+        "name": "Daily_power_yields",
+        "type": "input",
+        "address": 5003,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh"
+      },
+      {
+        "name": "Total_power_yields",
+        "type": "input",
+        "address": 5004,
+        "datatype": "uint32",
+        "unit": "kWh"
+      },
+      {
+        "name": "Total_running_time",
+        "type": "input",
+        "address": 5006,
+        "datatype": "uint32",
+        "unit": "h"
+      },
+      {
+        "name": "Internal_temperature",
+        "type": "input",
+        "address": 5008,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C"
+      },
+      {
+        "name": "DC_Voltage1",
+        "type": "input",
+        "address": 5011,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "DC_current1",
+        "type": "input",
+        "address": 5012,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "DC_Voltage_2",
+        "type": "input",
+        "address": 5013,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "DC_current_2",
+        "type": "input",
+        "address": 5014,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "DC_Voltage_3",
+        "type": "input",
+        "address": 5015,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "DC_current_3",
+        "type": "input",
+        "address": 5016,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Total_DC_power",
+        "type": "input",
+        "address": 5017,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "A-B_line_voltage_phase_A_voltage",
+        "type": "input",
+        "address": 5019,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "B-C_line_Voltage_phase_B_Voltage",
+        "type": "input",
+        "address": 5020,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "C-A_line_Voltage_phase_C_Voltage",
+        "type": "input",
+        "address": 5021,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Phase_A_current",
+        "type": "input",
+        "address": 5022,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Phase_B_current",
+        "type": "input",
+        "address": 5023,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Phase_C_current",
+        "type": "input",
+        "address": 5024,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Total_active_power",
+        "type": "input",
+        "address": 5031,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Reactive_power",
+        "type": "input",
+        "address": 5033,
+        "datatype": "int32",
+        "unit": "var"
+      },
+      {
+        "name": "Power_factor",
+        "type": "input",
+        "address": 5035,
+        "datatype": "int16",
+        "scale": 0.001
+      },
+      {
+        "name": "Grid_frequency",
+        "type": "input",
+        "address": 5036,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "Hz"
+      },
+      {
+        "name": "Work_state_5038",
+        "type": "input",
+        "address": 5038,
+        "datatype": "uint16",
+        "values": {
+          "0": "Run",
+          "4608": "Initial standby",
+          "4864": "Key stop",
+          "5120": "Standby",
+          "5376": "Emergency Stop",
+          "5632": "Starting",
+          "9472": "Communicate fault",
+          "21760": "Fault run",
+          "32768": "Stop",
+          "33024": "Derating run",
+          "33280": "Dispatch run",
+          "37120": "Alarm run"
+        }
+      },
+      {
+        "name": "Fault_Alarm_time_Year",
+        "type": "input",
+        "address": 5039,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_time_Month",
+        "type": "input",
+        "address": 5040,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_time_Day",
+        "type": "input",
+        "address": 5041,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_time_Hour",
+        "type": "input",
+        "address": 5042,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_time_Minute",
+        "type": "input",
+        "address": 5043,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_time_Second",
+        "type": "input",
+        "address": 5044,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Fault_Alarm_code_1",
+        "type": "input",
+        "address": 5045,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Nominal_reactive_output_power",
+        "type": "input",
+        "address": 5049,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kvar"
+      },
+      {
+        "name": "Impedance_to_the_ground_in_parallel_connection",
+        "type": "input",
+        "address": 5071,
+        "datatype": "uint16",
+        "unit": "k\u03a9",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Work_state_5081",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32"
+      },
+      {
+        "name": "Daily_running_time",
+        "type": "input",
+        "address": 5113,
+        "datatype": "uint16",
+        "unit": "min"
+      },
+      {
+        "name": "DC_Voltage_4",
+        "type": "input",
+        "address": 5115,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "DC_current_4",
+        "type": "input",
+        "address": 5116,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Monthly_power_yields",
+        "type": "input",
+        "address": 5128,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh"
+      },
+      {
+        "name": "Negative_voltage_to_the_ground",
+        "type": "input",
+        "address": 5146,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Bus_voltage",
+        "type": "input",
+        "address": 5147,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      }
+    ],
+    "Work State": [
+      {
+        "name": "Run",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 0
+      },
+      {
+        "name": "Stop",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 1
+      },
+      {
+        "name": "Initial_standby",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 2
+      },
+      {
+        "name": "Key_stop",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 3
+      },
+      {
+        "name": "Standby",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 4
+      },
+      {
+        "name": "Emergency_Stop",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 5
+      },
+      {
+        "name": "Starting",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 6
+      },
+      {
+        "name": "Fault_run",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 9
+      },
+      {
+        "name": "Alarm_run",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 10
+      },
+      {
+        "name": "Derating_run",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 11
+      },
+      {
+        "name": "Dispatch_run",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 12
+      },
+      {
+        "name": "Communicate_fault",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 13
+      },
+      {
+        "name": "Total_run_bit",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 17
+      },
+      {
+        "name": "Total_fault_bit",
+        "type": "input",
+        "address": 5081,
+        "datatype": "uint32",
+        "bit": 18
+      }
+    ]
+  }
+}

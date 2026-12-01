@@ -1,0 +1,811 @@
+{
+  "name": "huawei_sun2000",
+  "description": "Huawei SUN2000 solar inverter, inverter equipment registers (Modbus TCP/RTU, function code 0x03). Authored from Huawei \"Solar Inverter Modbus Interface Definitions\", Issue 05 (2023-02-16), copy at https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf (sha256 2e465e85a277). Copyright \u00a9 Huawei Technologies Co., Ltd. 2023. All rights reserved. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big"
+  },
+  "events": {
+    "Inverter Equipment": [
+      {
+        "name": "Model",
+        "address": 30000,
+        "datatype": "string",
+        "length": 15
+      },
+      {
+        "name": "SN",
+        "address": 30015,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "PN",
+        "address": 30025,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "Model_ID",
+        "address": 30070,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Number_of_PV_strings",
+        "address": 30071,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Number_of_MPP_trackers",
+        "address": 30072,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Rated_power_Pn",
+        "address": 30073,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "kW"
+      },
+      {
+        "name": "Maximum_active_power_Pmax",
+        "address": 30075,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "kW"
+      },
+      {
+        "name": "Maximum_apparent_power_Smax",
+        "address": 30077,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "kVA"
+      },
+      {
+        "name": "Maximum_reactive_power_Qmax_fed_to_the_power_grid",
+        "address": 30079,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kvar"
+      },
+      {
+        "name": "Maximum_reactive_power_Qmax_absorbed_from_the_power_grid",
+        "address": 30081,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kvar"
+      },
+      {
+        "name": "Hardware_version",
+        "address": 31000,
+        "datatype": "string",
+        "length": 15
+      },
+      {
+        "name": "Monitoring_board_SN",
+        "address": 31015,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "Monitoring_software_version",
+        "address": 31025,
+        "datatype": "string",
+        "length": 15
+      },
+      {
+        "name": "Master_DSP_version",
+        "address": 31040,
+        "datatype": "string",
+        "length": 15
+      },
+      {
+        "name": "PV1_voltage",
+        "address": 32016,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "PV1_current",
+        "address": 32017,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "PV2_voltage",
+        "address": 32018,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "PV2_current",
+        "address": 32019,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "PV3_voltage",
+        "address": 32020,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "PV3_current",
+        "address": 32021,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "PV4_voltage",
+        "address": 32022,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "PV4_current",
+        "address": 32023,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "A"
+      },
+      {
+        "name": "Input_power",
+        "address": 32064,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW"
+      },
+      {
+        "name": "Power_grid_voltage_Line_voltage_between_phases_A_and_B",
+        "address": 32066,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Line_voltage_between_phases_B_and_C",
+        "address": 32067,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Line_voltage_between_phases_C_and_A",
+        "address": 32068,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Phase_A_voltage",
+        "address": 32069,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Phase_B_voltage",
+        "address": 32070,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Phase_C_voltage",
+        "address": 32071,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Power_grid_current_Phase_A_current",
+        "address": 32072,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A"
+      },
+      {
+        "name": "Phase_B_current",
+        "address": 32074,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A"
+      },
+      {
+        "name": "Phase_C_current",
+        "address": 32076,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A"
+      },
+      {
+        "name": "Peak_active_power_of_current_day",
+        "address": 32078,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW"
+      },
+      {
+        "name": "Active_power",
+        "address": 32080,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kW"
+      },
+      {
+        "name": "Reactive_power",
+        "address": 32082,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "kvar"
+      },
+      {
+        "name": "Power_factor",
+        "address": 32084,
+        "datatype": "int16",
+        "scale": 0.001
+      },
+      {
+        "name": "Grid_frequency",
+        "address": 32085,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz"
+      },
+      {
+        "name": "Efficiency",
+        "address": 32086,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "%"
+      },
+      {
+        "name": "Internal_temperature",
+        "address": 32087,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C"
+      },
+      {
+        "name": "Insulation_resistance",
+        "address": 32088,
+        "datatype": "uint16",
+        "scale": 0.001,
+        "unit": "M\u03a9"
+      },
+      {
+        "name": "Device_status",
+        "address": 32089,
+        "datatype": "uint16",
+        "values": {
+          "0": "Standby: initializing",
+          "1": "Standby: detecting insulation resistance",
+          "2": "Standby: detecting irradiation",
+          "3": "Standby: drid detecting",
+          "256": "Starting",
+          "512": "On-grid (Off-grid mode: running)",
+          "513": "Grid connection: power limited (Off-grid mode: running: power limited)",
+          "514": "Grid connection: self-derating (Off-grid mode: running: self-derating)",
+          "515": "Off-grid Running",
+          "768": "Shutdown: fault",
+          "769": "Shutdown: command",
+          "770": "Shutdown: OVGR",
+          "771": "Shutdown: communication disconnected",
+          "772": "Shutdown: power limited",
+          "773": "Shutdown: manual startup required",
+          "774": "Shutdown: DC switches disconnected",
+          "775": "Shutdown: rapid cutoff",
+          "776": "Shutdown: input underpower",
+          "1025": "Grid scheduling: cos\u03c6-P curve",
+          "1026": "Grid scheduling: Q-U curve",
+          "1027": "Grid scheduling: PF-U curve",
+          "1028": "Grid scheduling: dry contact",
+          "1029": "Grid scheduling: Q-P curve",
+          "1280": "Spot-check ready",
+          "1281": "Spot-checking",
+          "1536": "Inspecting",
+          "1792": "AFCI self check",
+          "2048": "I-V scanning",
+          "2304": "DC input detection",
+          "2560": "Running: off-grid charging",
+          "40960": "Standby: no irradiation"
+        }
+      },
+      {
+        "name": "Fault_code",
+        "address": 32090,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Startup_time",
+        "address": 32091,
+        "datatype": "uint32",
+        "description": "Seconds since 1970-01-01, local time",
+        "unit": "s"
+      },
+      {
+        "name": "Shutdown_time",
+        "address": 32093,
+        "datatype": "uint32",
+        "description": "Seconds since 1970-01-01, local time",
+        "unit": "s"
+      },
+      {
+        "name": "Accumulated_energy_yield",
+        "address": 32106,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Daily_energy_yield",
+        "address": 32114,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      }
+    ],
+    "State 1": [
+      {
+        "name": "standby",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 0
+      },
+      {
+        "name": "grid-connected",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 1
+      },
+      {
+        "name": "grid-connected_normally",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 2
+      },
+      {
+        "name": "grid_connection_with_derating_due_to_power_rationing",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 3
+      },
+      {
+        "name": "grid_connection_with_derating_due_to_internal_causes_of_the_solar_inverter",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 4
+      },
+      {
+        "name": "normal_stop",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 5
+      },
+      {
+        "name": "stop_due_to_faults",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 6
+      },
+      {
+        "name": "stop_due_to_power_rationing",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 7
+      },
+      {
+        "name": "shutdown",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 8
+      },
+      {
+        "name": "spot_check",
+        "address": 32000,
+        "datatype": "uint16",
+        "bit": 9
+      }
+    ],
+    "State 2": [
+      {
+        "name": "locking_status",
+        "address": 32002,
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "0: locked; 1: unlocked"
+      },
+      {
+        "name": "PV_connection_status",
+        "address": 32002,
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "0: disconnected; 1: connected"
+      },
+      {
+        "name": "DSP_data_collection",
+        "address": 32002,
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "0: no; 1: yes"
+      }
+    ],
+    "State 3": [
+      {
+        "name": "off-grid",
+        "address": 32003,
+        "datatype": "uint32",
+        "bit": 0,
+        "description": "0: on-grid; 1: off-grid"
+      },
+      {
+        "name": "off-grid_switch",
+        "address": 32003,
+        "datatype": "uint32",
+        "bit": 1,
+        "description": "0: disable; 1: enable"
+      }
+    ],
+    "Optimizer": [
+      {
+        "name": "Total_number_of_optimizers",
+        "address": 37200,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Number_of_online_optimizers",
+        "address": 37201,
+        "datatype": "uint16"
+      }
+    ],
+    "Alarm 1": [
+      {
+        "name": "High_String_Input_Voltage",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "Alarm ID 2001, Major"
+      },
+      {
+        "name": "DC_Arc_Fault",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "Alarm ID 2002, Major"
+      },
+      {
+        "name": "String_Reverse_Connection",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "Alarm ID 2011, Major"
+      },
+      {
+        "name": "String_Current_Backfeed",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 3,
+        "description": "Alarm ID 2012, Warning"
+      },
+      {
+        "name": "Abnormal_String_Power",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 4,
+        "description": "Alarm ID 2013, Warning"
+      },
+      {
+        "name": "AFCI_Self-Check_Fail",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 5,
+        "description": "Alarm ID 2021, Major"
+      },
+      {
+        "name": "Phase_Wire_Short-Circuited_to_PE",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 6,
+        "description": "Alarm ID 2031, Major"
+      },
+      {
+        "name": "Grid_Loss",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 7,
+        "description": "Alarm ID 2032, Major"
+      },
+      {
+        "name": "Grid_Undervoltage",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 8,
+        "description": "Alarm ID 2033, Major"
+      },
+      {
+        "name": "Grid_Overvoltage",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 9,
+        "description": "Alarm ID 2034, Major"
+      },
+      {
+        "name": "Grid_Volt_Imbalance",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 10,
+        "description": "Alarm ID 2035, Major"
+      },
+      {
+        "name": "Grid_Overfrequency",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 11,
+        "description": "Alarm ID 2036, Major"
+      },
+      {
+        "name": "Grid_Underfrequency",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 12,
+        "description": "Alarm ID 2037, Major"
+      },
+      {
+        "name": "Unstable_Grid_Frequency",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 13,
+        "description": "Alarm ID 2038, Major"
+      },
+      {
+        "name": "Output_Overcurrent",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 14,
+        "description": "Alarm ID 2039, Major"
+      },
+      {
+        "name": "Output_DC_Component_Overhigh",
+        "address": 32008,
+        "datatype": "uint16",
+        "bit": 15,
+        "description": "Alarm ID 2040, Major"
+      }
+    ],
+    "Alarm 2": [
+      {
+        "name": "Abnormal_Residual_Current",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "Alarm ID 2051, Major"
+      },
+      {
+        "name": "Abnormal_Grounding",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "Alarm ID 2061, Major"
+      },
+      {
+        "name": "Low_Insulation_Resistance",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "Alarm ID 2062, Major"
+      },
+      {
+        "name": "Overtemperature",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 3,
+        "description": "Alarm ID 2063, Minor"
+      },
+      {
+        "name": "Device_Fault",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 4,
+        "description": "Alarm ID 2064, Major"
+      },
+      {
+        "name": "Upgrade_Failed_or_Version_Mismatch",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 5,
+        "description": "Alarm ID 2065, Minor"
+      },
+      {
+        "name": "License_Expired",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 6,
+        "description": "Alarm ID 2066, Warning"
+      },
+      {
+        "name": "Faulty_Monitoring_Unit",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 7,
+        "description": "Alarm ID 61440, Minor"
+      },
+      {
+        "name": "Faulty_Power_Collector",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 8,
+        "description": "Alarm ID 2067, Major"
+      },
+      {
+        "name": "Battery_abnormal",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 9,
+        "description": "Alarm ID 2068, Minor"
+      },
+      {
+        "name": "Active_Islanding",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 10,
+        "description": "Alarm ID 2070, Major"
+      },
+      {
+        "name": "Passive_Islanding",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 11,
+        "description": "Alarm ID 2071, Major"
+      },
+      {
+        "name": "Transient_AC_Overvoltage",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 12,
+        "description": "Alarm ID 2072, Major"
+      },
+      {
+        "name": "Peripheral_port_short_circuit",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 13,
+        "description": "Alarm ID 2075, Warning"
+      },
+      {
+        "name": "Churn_output_overload",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 14,
+        "description": "Alarm ID 2077, Major"
+      },
+      {
+        "name": "Abnormal_PV_module_configuration",
+        "address": 32009,
+        "datatype": "uint16",
+        "bit": 15,
+        "description": "Alarm ID 2080, Major"
+      }
+    ],
+    "Alarm 3": [
+      {
+        "name": "Optimizer_fault",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "Alarm ID 2081, Warning"
+      },
+      {
+        "name": "Built-in_PID_operation_abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "Alarm ID 2085, Minor"
+      },
+      {
+        "name": "High_input_string_voltage_to_ground",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "Alarm ID 2014, Major"
+      },
+      {
+        "name": "External_Fan_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 3,
+        "description": "Alarm ID 2086, Major"
+      },
+      {
+        "name": "Battery_Reverse_Connection",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 4,
+        "description": "Alarm ID 2069, Major"
+      },
+      {
+        "name": "On-grid_Off-grid_controller_abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 5,
+        "description": "Alarm ID 2082, Major"
+      },
+      {
+        "name": "PV_String_Loss",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 6,
+        "description": "Alarm ID 2015, Warning"
+      },
+      {
+        "name": "Internal_Fan_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 7,
+        "description": "Alarm ID 2087, Major"
+      },
+      {
+        "name": "DC_Protection_Unit_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 8,
+        "description": "Alarm ID 2088, Major"
+      },
+      {
+        "name": "EL_Unit_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 9,
+        "description": "Alarm ID 2089, Minor"
+      },
+      {
+        "name": "Active_Adjustment_Instruction_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 10,
+        "description": "Alarm ID 2090, Major"
+      },
+      {
+        "name": "Reactive_Adjustment_Instruction_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 11,
+        "description": "Alarm ID 2091, Major"
+      },
+      {
+        "name": "CT_Wiring_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 12,
+        "description": "Alarm ID 2092, Major"
+      },
+      {
+        "name": "DC_Arc_Fault_ADMC_Alarm_to_be_clear_manually",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 13,
+        "description": "Alarm ID 2003, Major"
+      },
+      {
+        "name": "DC_Switch_Abnormal",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 14,
+        "description": "Alarm ID 2093, Minor"
+      },
+      {
+        "name": "Allowable_discharge_capacity_of_the_battery_is_low",
+        "address": 32010,
+        "datatype": "uint16",
+        "bit": 15,
+        "description": "Alarm ID 2094, Warning"
+      }
+    ]
+  }
+}

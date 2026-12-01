@@ -1,0 +1,1378 @@
+{
+  "name": "sma_stps_x_30_50",
+  "description": "SMA Sunny Tripower Storage X 30 (STPS30-20) / Sunny Tripower Storage X 50 (STPS50-20) / Sunny Tripower Storage X 27 US208 (STPS27-US-20) / Sunny Tripower Storage X 60 US480 (STPS60-US-20), SMA Modbus profile (Modbus TCP, unit ID 3). Generated from \"Parameters and Measured Values\", firmware version: 3.02.33.R, https://files.sma.de/downloads/PARAMETER-STPSxx-20_STPSxxUS-20_03-02-33-R.zip (sha256 fd1e91810585). \u00a9 Copyright 2025 - SMA Solar Technology AG. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big",
+    "min_rate": 1
+  },
+  "events": {
+    "Bat": [
+      {
+        "name": "Amp",
+        "type": "input",
+        "address": 30843,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Battery current"
+      },
+      {
+        "name": "ChaStt",
+        "type": "input",
+        "address": 30845,
+        "datatype": "uint32",
+        "unit": "%",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Current battery state of charge"
+      },
+      {
+        "name": "Diag_ActlCapacNom",
+        "type": "input",
+        "address": 30847,
+        "datatype": "uint32",
+        "unit": "%",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Current battery capacity"
+      },
+      {
+        "name": "TmpVal",
+        "type": "input",
+        "address": 30849,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Battery temperature"
+      },
+      {
+        "name": "Vol",
+        "type": "input",
+        "address": 30851,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Battery voltage"
+      },
+      {
+        "name": "OpStt",
+        "type": "input",
+        "address": 30955,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "303": "Off",
+          "2291": "Battery standby",
+          "2292": "Charge battery",
+          "2293": "Discharge battery"
+        },
+        "description": "Battery oper. status"
+      },
+      {
+        "name": "TmpValMax",
+        "type": "input",
+        "address": 32221,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Highest measured battery temperature"
+      },
+      {
+        "name": "TmpValMin",
+        "type": "input",
+        "address": 32227,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Lowest measured battery temperature"
+      },
+      {
+        "name": "ChaVolSptDmd",
+        "type": "input",
+        "address": 32239,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "End-of-charge voltage"
+      },
+      {
+        "name": "DschVolSptDmd",
+        "type": "input",
+        "address": 32245,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "End-of-discharge voltage"
+      },
+      {
+        "name": "ChaAmpSptDmd",
+        "type": "input",
+        "address": 32251,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Maximum charging current"
+      },
+      {
+        "name": "DschAmpSptDmd",
+        "type": "input",
+        "address": 32257,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Maximum discharging current"
+      },
+      {
+        "name": "CelVolSum",
+        "type": "input",
+        "address": 32263,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Sum of cell voltages"
+      },
+      {
+        "name": "CelVolMin",
+        "type": "input",
+        "address": 32269,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Lowest measured cell voltage"
+      },
+      {
+        "name": "CelVolMax",
+        "type": "input",
+        "address": 32275,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Highest measured cell voltage"
+      },
+      {
+        "name": "CapacRtgWh",
+        "type": "input",
+        "address": 40187,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Battery nominal capacity"
+      }
+    ],
+    "BatChrg": [
+      {
+        "name": "CurBatCha",
+        "type": "input",
+        "address": 31393,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Present battery charge"
+      },
+      {
+        "name": "BatChrg",
+        "type": "input",
+        "address": 31397,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Battery charge"
+      }
+    ],
+    "BatConv": [
+      {
+        "name": "WMaxCha",
+        "type": "input",
+        "address": 40189,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Batt. manuf's max. charge capac."
+      },
+      {
+        "name": "WMaxDsch",
+        "type": "input",
+        "address": 40191,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Batt. manuf's max. disch. capac."
+      }
+    ],
+    "BatDsch": [
+      {
+        "name": "CurBatDsch",
+        "type": "input",
+        "address": 31395,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Present battery discharge"
+      },
+      {
+        "name": "BatDsch",
+        "type": "input",
+        "address": 31401,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Battery discharge"
+      }
+    ],
+    "Coolsys": [
+      {
+        "name": "Cab_TmpVal_30953",
+        "type": "input",
+        "address": 30953,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Internal temperature"
+      },
+      {
+        "name": "Cab_TmpVal_34113",
+        "type": "input",
+        "address": 34113,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Internal temperature"
+      }
+    ],
+    "GridGuard": [
+      {
+        "name": "Cntry",
+        "type": "input",
+        "address": 40109,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "5347": "SMA default for 50 Hz grids - stop",
+          "5348": "SMA default for 60 Hz grids - stop",
+          "7508": "[JP] JP50",
+          "7509": "[JP] JP60",
+          "7585": "[DE] VDE-AR-N4105:2018 Storage > 4.6 kVA",
+          "7590": "[EU] EN50549-1:2018 LV",
+          "7591": "[EU] EN50549-2:2018 MV",
+          "7595": "[UK] ENA-EREC-G99/1:2018",
+          "7606": "[BE] Synergrid C10/11:2019 LV Storage int. Decoup. Protection Device",
+          "7607": "[BE] Synergrid C10/11:2019 LV Storage ext. Decoup. Protection Device",
+          "7608": "[BE] Synergrid C10/11:2019 MV Storage int. Decoup. Protection Device",
+          "7609": "[BE] Synergrid C10/11:2019 MV Storage ext. Decoup. Protection Device",
+          "7615": "[AT] TOR Generator Type A V1.0:2019",
+          "7616": "[AT] TOR Generator Type B V1.0:2019 System >250 kW",
+          "7625": "[ES] Orden TED 749:2020 Type A Power generation systems \u2264 100 kW",
+          "7626": "[ES] Orden TED 749:2020 Type B 100 kW > Power generation systems \u2264 5 MW",
+          "7634": "[IT] CEI0-21:2019 Storage >11,08 kW ext. EKS",
+          "7635": "[IT] CEI0-16:2019 Storage",
+          "7637": "[CH] NA/EEA-NE7:2020 battery-storage system \u2264 250 kW",
+          "7639": "[CH] NA/EEA-NE7:2020 battery-storage system > 250 kW",
+          "7648": "[ZA] NRS 097-2-1:2017 categories A1&A2 \u2264100 kVA",
+          "7649": "[ZA] NRS 097-2-1:2017 category A3 > 1000 kVA",
+          "7656": "[CL] NT_Ley20571 systems \u2264 100 kW",
+          "7657": "[BR] ABNT NBR 16149:2013 all systems",
+          "7658": "[PL] PN-EN 50549-1_2019",
+          "7660": "[PL] PN-EN 50549-2_2019",
+          "7665": "[AU] AS/NZS 4777.2:2020 Storage Region A",
+          "7666": "[AU] AS/NZS 4777.2:2020 Storage Region B",
+          "7667": "[AU] AS/NZS 4777.2:2020 Storage Region C",
+          "7668": "[AU] AS/NZS 4777.2:2020 Storage Region NZ",
+          "7677": "[US] UL1741/SB Cat.B-II Storage",
+          "7678": "[US] UL1741/SB Cat B-III Storage",
+          "7683": "[GB] Northern Ireland G99/NI systems > 16 A",
+          "7685": "[DE] VDE-AR-N4110:2018 storage int. decoup. protection device",
+          "7686": "[DE] VDE-AR-N4110:2018 storage ext. decoup. protection device",
+          "7689": "[US] HECO SRD2.0, Cat.B III_Storage",
+          "7690": "[US] CA Rule 21, Cat.B III_Storage",
+          "7699": "[DE] EAAV:2024 <=30 kVA, Sp, int",
+          "7700": "[DE] EAAV:2024 >30-270 kVA, Sp, ext",
+          "7703": "[DE] EAAV:2024 >270-500 kVA t.13, Sp, ext",
+          "7704": "[DE] EAAV:2024 >270-500 kVA t.13a, Sp, ext"
+        },
+        "description": "Country standard set"
+      }
+    ],
+    "GridMs": [
+      {
+        "name": "GriTyp",
+        "type": "input",
+        "address": 30237,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "18007": "400 V/230 V, three line conductors and neutral conductor",
+          "18008": "480 V/277 V, three line conductors and neutral conductor",
+          "18011": "230 V/400 V, three line conductors and neutral conductor",
+          "18012": "380 V/220 V, three line conductors and neutral conductor",
+          "18023": "440 V/254 V, three line conductors and neutral conductor",
+          "18030": "420 V/242 V, three line conductors and neutral conductor",
+          "18033": "208 V/120 V, three line conductors and neutral conductor"
+        },
+        "description": "Grid type"
+      },
+      {
+        "name": "TotW",
+        "type": "input",
+        "address": 30775,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power"
+      },
+      {
+        "name": "W_phsA",
+        "type": "input",
+        "address": 30777,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power L1"
+      },
+      {
+        "name": "W_phsB",
+        "type": "input",
+        "address": 30779,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power L2"
+      },
+      {
+        "name": "W_phsC",
+        "type": "input",
+        "address": 30781,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power L3"
+      },
+      {
+        "name": "PhV_phsA",
+        "type": "input",
+        "address": 30783,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L1"
+      },
+      {
+        "name": "PhV_phsB",
+        "type": "input",
+        "address": 30785,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L2"
+      },
+      {
+        "name": "PhV_phsC",
+        "type": "input",
+        "address": 30787,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L3"
+      },
+      {
+        "name": "PhV_phsA2B",
+        "type": "input",
+        "address": 30789,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L1 against L2"
+      },
+      {
+        "name": "PhV_phsB2C",
+        "type": "input",
+        "address": 30791,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L2 against L3"
+      },
+      {
+        "name": "PhV_phsC2A",
+        "type": "input",
+        "address": 30793,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L3 against L1"
+      },
+      {
+        "name": "TotA",
+        "type": "input",
+        "address": 30795,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid current"
+      },
+      {
+        "name": "A_phsA_30797",
+        "type": "input",
+        "address": 30797,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid current phase L1"
+      },
+      {
+        "name": "A_phsB_30799",
+        "type": "input",
+        "address": 30799,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid current phase L2"
+      },
+      {
+        "name": "A_phsC_30801",
+        "type": "input",
+        "address": 30801,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid current phase L3"
+      },
+      {
+        "name": "Hz",
+        "type": "input",
+        "address": 30803,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "Hz",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid frequency"
+      },
+      {
+        "name": "TotVAr_30805",
+        "type": "input",
+        "address": 30805,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power"
+      },
+      {
+        "name": "VAr_phsA",
+        "type": "input",
+        "address": 30807,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power L1"
+      },
+      {
+        "name": "VAr_phsB",
+        "type": "input",
+        "address": 30809,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power L2"
+      },
+      {
+        "name": "VAr_phsC",
+        "type": "input",
+        "address": 30811,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power L3"
+      },
+      {
+        "name": "TotVA",
+        "type": "input",
+        "address": 30813,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Apparent power"
+      },
+      {
+        "name": "VA_phsA",
+        "type": "input",
+        "address": 30815,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Apparent power L1"
+      },
+      {
+        "name": "VA_phsB",
+        "type": "input",
+        "address": 30817,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Apparent power L2"
+      },
+      {
+        "name": "VA_phsC",
+        "type": "input",
+        "address": 30819,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Apparent power L3"
+      },
+      {
+        "name": "TotPFExt",
+        "type": "input",
+        "address": 30823,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "1041": "Overexcited",
+          "1042": "Underexcited"
+        },
+        "description": "Excitation type of cos \u03c6"
+      },
+      {
+        "name": "TotPFPrc",
+        "type": "input",
+        "address": 30949,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Displacement power factor"
+      },
+      {
+        "name": "A_phsA_30977",
+        "type": "input",
+        "address": 30977,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L1"
+      },
+      {
+        "name": "A_phsB_30979",
+        "type": "input",
+        "address": 30979,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L2"
+      },
+      {
+        "name": "A_phsC_30981",
+        "type": "input",
+        "address": 30981,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L3"
+      },
+      {
+        "name": "TotPFEEI",
+        "type": "input",
+        "address": 31221,
+        "datatype": "int32",
+        "scale": 0.001,
+        "invalid": [
+          2147483648
+        ],
+        "description": "EEI displacement power factor"
+      },
+      {
+        "name": "TotVAr_31497",
+        "type": "input",
+        "address": 31497,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power"
+      }
+    ],
+    "Inverter": [
+      {
+        "name": "WLim",
+        "type": "input",
+        "address": 30231,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated active power WMaxOutRtg"
+      },
+      {
+        "name": "WMax",
+        "type": "input",
+        "address": 30233,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Set active power limit"
+      },
+      {
+        "name": "DclVol",
+        "type": "input",
+        "address": 30975,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Intermediate circuit voltage"
+      },
+      {
+        "name": "WMaxInRtg",
+        "type": "input",
+        "address": 33019,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Rated active power WMaxInRtg"
+      },
+      {
+        "name": "VAMaxOutRtg",
+        "type": "input",
+        "address": 33025,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated apparent power VAMaxOutRtg"
+      },
+      {
+        "name": "VAMaxInRtg",
+        "type": "input",
+        "address": 33027,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated apparent power VAMaxInRtg"
+      },
+      {
+        "name": "VArMaxQ1Rtg",
+        "type": "input",
+        "address": 33029,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Rated reactive power VArMaxQ1Rtg"
+      },
+      {
+        "name": "VArMaxQ2Rtg",
+        "type": "input",
+        "address": 33031,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Rated reactive power VArMaxQ2Rtg"
+      },
+      {
+        "name": "VArMaxQ3Rtg",
+        "type": "input",
+        "address": 33033,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Rated reactive power VArMaxQ3Rtg"
+      },
+      {
+        "name": "VArMaxQ4Rtg",
+        "type": "input",
+        "address": 33035,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Rated reactive power VArMaxQ4Rtg"
+      },
+      {
+        "name": "PFMinQ1Rtg",
+        "type": "input",
+        "address": 33037,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated cos \u03c6 PFMinQ1Rtg"
+      },
+      {
+        "name": "PFMinQ2Rtg",
+        "type": "input",
+        "address": 33039,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated cos \u03c6 PFMinQ2Rtg"
+      },
+      {
+        "name": "PFMinQ3Rtg",
+        "type": "input",
+        "address": 33041,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated cos \u03c6 PFMinQ3Rtg"
+      },
+      {
+        "name": "PFMinQ4Rtg",
+        "type": "input",
+        "address": 33043,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Rated cos \u03c6 PFMinQ4Rtg"
+      }
+    ],
+    "Isolation": [
+      {
+        "name": "LeakRis",
+        "type": "input",
+        "address": 30225,
+        "datatype": "uint32",
+        "unit": "\u03a9",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Insulation resistance"
+      },
+      {
+        "name": "FltA",
+        "type": "input",
+        "address": 31247,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Residual current"
+      }
+    ],
+    "Metering": [
+      {
+        "name": "TotWhOut",
+        "type": "input",
+        "address": 30513,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Total yield"
+      },
+      {
+        "name": "TotOpTms",
+        "type": "input",
+        "address": 30521,
+        "datatype": "uint64",
+        "unit": "s",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Operating time"
+      },
+      {
+        "name": "TotFeedTms",
+        "type": "input",
+        "address": 30525,
+        "datatype": "uint64",
+        "unit": "s",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Feed-in time"
+      },
+      {
+        "name": "TotWhIn",
+        "type": "input",
+        "address": 32387,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Absorbed energy"
+      }
+    ],
+    "Nameplate": [
+      {
+        "name": "MainModel",
+        "type": "input",
+        "address": 30051,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "8007": "Battery Inverter"
+        },
+        "description": "Device class"
+      },
+      {
+        "name": "Model",
+        "type": "input",
+        "address": 30053,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "19035": "Sunny Tripower Storage 50",
+          "19036": "Sunny Tripower Storage 30",
+          "19037": "Sunny Tripower Storage 60 US480",
+          "19038": "Sunny Tripower Storage 40 US480",
+          "19039": "Sunny Tripower Storage 27 US208"
+        },
+        "description": "Device type"
+      },
+      {
+        "name": "Vendor",
+        "type": "input",
+        "address": 30055,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "461": "SMA"
+        },
+        "description": "Manufacturer"
+      },
+      {
+        "name": "SerNum_30057",
+        "type": "input",
+        "address": 30057,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Serial number"
+      },
+      {
+        "name": "PkgRev",
+        "type": "input",
+        "address": 30059,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Firmware version. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "CmpBMS_SwRev",
+        "type": "input",
+        "address": 31389,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "BMS firmware version. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "CmpMain_SwRev",
+        "type": "input",
+        "address": 40063,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Firmware version of the main processor. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "CmpSigProc_SwRev",
+        "type": "input",
+        "address": 40065,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Firmware version of the logic component. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "SerNum_40067",
+        "type": "input",
+        "address": 40067,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Serial number"
+      },
+      {
+        "name": "ARtg",
+        "type": "input",
+        "address": 40480,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal current of all phases"
+      }
+    ],
+    "Operation": [
+      {
+        "name": "Health",
+        "type": "input",
+        "address": 30201,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "35": "Fault",
+          "303": "Off",
+          "307": "Ok",
+          "455": "Warning"
+        },
+        "description": "Condition"
+      },
+      {
+        "name": "HealthStt_Ok_30203",
+        "type": "input",
+        "address": 30203,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Ok Mode"
+      },
+      {
+        "name": "HealthStt_Wrn",
+        "type": "input",
+        "address": 30205,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Warning Mode"
+      },
+      {
+        "name": "HealthStt_Alm",
+        "type": "input",
+        "address": 30207,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Fault Mode"
+      },
+      {
+        "name": "Evt_Msg",
+        "type": "input",
+        "address": 30213,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "302": "-------"
+        },
+        "description": "Message"
+      },
+      {
+        "name": "Evt_Dsc",
+        "type": "input",
+        "address": 30215,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "302": "-------"
+        },
+        "description": "Fault correction measure"
+      },
+      {
+        "name": "GriSwStt",
+        "type": "input",
+        "address": 30217,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "51": "Closed",
+          "311": "Open"
+        },
+        "description": "Grid relay/contactor"
+      },
+      {
+        "name": "DrtStt",
+        "type": "input",
+        "address": 30219,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "302": "-------",
+          "557": "Overtemperature",
+          "1704": "Derating due to max. power",
+          "1705": "Frequency deviation",
+          "1706": "Derating due to PV current",
+          "3520": "Voltage deviation"
+        },
+        "description": "Reason for derating"
+      },
+      {
+        "name": "BckStt",
+        "type": "input",
+        "address": 30235,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "1440": "Grid mode",
+          "1441": "Offgrid operation"
+        },
+        "description": "Backup mode status"
+      },
+      {
+        "name": "RstrLokStt",
+        "type": "input",
+        "address": 30251,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "257": "Frequency not permitted",
+          "1690": "Fast shut-down",
+          "2386": "Overvoltage",
+          "2387": "Undervoltage",
+          "2388": "Overfrequency",
+          "2389": "Underfrequency",
+          "2390": "Passive islanding detection",
+          "2490": "Phase loss",
+          "3165": "PLL error",
+          "3166": "Phase loss on low voltage side",
+          "3167": "Active islanding detection"
+        },
+        "description": "Block status"
+      },
+      {
+        "name": "GriSwCnt",
+        "type": "input",
+        "address": 30599,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Number of grid connections"
+      },
+      {
+        "name": "PvGriConn",
+        "type": "input",
+        "address": 30881,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "1779": "Separated",
+          "1780": "Public electricity mains",
+          "1781": "Island mains"
+        },
+        "description": "Plant mains connection"
+      },
+      {
+        "name": "HealthStt_Ok_31085",
+        "type": "input",
+        "address": 31085,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Ok Mode"
+      },
+      {
+        "name": "Bat_Health",
+        "type": "input",
+        "address": 31391,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "35": "Fault",
+          "303": "Off",
+          "307": "Ok",
+          "455": "Warning"
+        },
+        "description": "Battery status"
+      },
+      {
+        "name": "StandbyStt",
+        "type": "input",
+        "address": 33001,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "description": "Standby status"
+      },
+      {
+        "name": "RunStt",
+        "type": "input",
+        "address": 33003,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "description": "Operating status"
+      },
+      {
+        "name": "VArCtl_VArModAct",
+        "type": "input",
+        "address": 33007,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "4396": "Reactive power mode in case of active power output",
+          "4397": "Reactive power mode in case of active power draw",
+          "4398": "Reactive power mode in case of zero power output"
+        },
+        "description": "Active reactive power range"
+      },
+      {
+        "name": "CmpBMS_OpStt",
+        "type": "input",
+        "address": 34659,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "71": "Interference device",
+          "303": "Off",
+          "388": "Operation status",
+          "1295": "Standby"
+        },
+        "description": "Operating status"
+      },
+      {
+        "name": "EvtCntUsr",
+        "type": "input",
+        "address": 35377,
+        "datatype": "uint64",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Number of events for user"
+      },
+      {
+        "name": "EvtCntIstl",
+        "type": "input",
+        "address": 35381,
+        "datatype": "uint64",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Number of events for installer"
+      },
+      {
+        "name": "OpStt",
+        "type": "input",
+        "address": 40029,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "303": "Off",
+          "569": "Activated",
+          "1295": "Standby",
+          "1795": "Bolted"
+        },
+        "description": "General operating status"
+      }
+    ]
+  }
+}
