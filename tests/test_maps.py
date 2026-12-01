@@ -169,6 +169,16 @@ def test_a_silent_unit_is_left_after_one_read():
     assert link.requests == 1
 
 
+def test_a_reply_shorter_than_the_register_is_no_match():
+    class Short(_Device):
+        async def request(self, *args, **kwargs):
+            return Reply(values=[8007])  # one word, whatever was asked
+
+    loop = asyncio.new_event_loop()
+    assert loop.run_until_complete(detect_maps(Short(), 255, {})) == []
+    loop.close()
+
+
 def test_discovery_and_scan_report_the_device_map():
     """The call sites, against a server: Auto-configure's search names the map, and
     Scan Device names it and still drafts."""
