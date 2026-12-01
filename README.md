@@ -8,7 +8,7 @@ A Zelos extension for the Modbus protocol. Read, write, and monitor registers fr
 - 📊 **All register types**: Holding, input, coils, and discrete inputs
 - 📄 **Register map files**: Define your device layout in a simple JSON file
 - ☀️ **SunSpec discovery**: Inverters, meters and batteries map themselves at connect ([SUNSPEC.md](SUNSPEC.md))
-- 📚 **Device library**: Bundled read-only maps for known devices ([list](#device-library))
+- 📚 **Device library**: Bundled read-only maps for known devices, set by Auto-configure where the device identifies itself ([list](#device-library))
 - 🔍 **Auto-scan**: A device without a map finds its registers at start and streams them
 - ✏️ **Read & write actions**: Interactive register access from the Zelos App
 
@@ -225,6 +225,8 @@ Set a device's Register Map to `library` and pick its Device Map. The maps are b
 | KEBA | `keba/kecontact_p30` | KeContact P30 (unit ID 255) |
 | Alfen | `alfen/eve_station`, `alfen/eve_socket` | Eve charging station (unit 200) and its sockets (units 1, 2) |
 
+Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, Woodward easYgen-3000XT, DEIF AGC 150, SMA, Huawei SUN2000, Sungrow, Schneider iEM3150/iEM3155, KEBA KeContact P30 and Alfen Eve (unit 200). It reads the identity the vendor documents (a protocol number, a device type code, a product code) from each device that answered. Where two maps fit the same device type, it names both and you pick one.
+
 To adapt a bundled map, save a copy with `save_map` and use it as a Register Map File.
 
 ## Find and scan
@@ -247,7 +249,7 @@ With the extension stopped, the same runs as actions:
 
 | Action | Description |
 |--------|-------------|
-| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, SunSpec where detected |
+| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, with SunSpec or a bundled device map where detected |
 | `scan_device` | Full scan of a host or serial port; slow |
 | `verify_map` | Check a map file against the device register by register |
 | `list_serial_ports` | Serial ports on the agent's machine |

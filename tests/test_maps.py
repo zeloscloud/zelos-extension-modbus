@@ -1,12 +1,16 @@
-"""Bundled device maps: each loads read-only, and vendor test vectors decode."""
+"""Bundled device maps: each loads read-only, vendor test vectors decode, and each
+fingerprint matches its own device only."""
 
+import asyncio
 import struct
 
 import pytest
 
 from zelos_extension_modbus.cli.app import _map_source
-from zelos_extension_modbus.client import decode_register
+from zelos_extension_modbus.client import READ_METHODS, decode_register
+from zelos_extension_modbus.fingerprint import FINGERPRINTS, LISTED, _by_path, detect_maps
 from zelos_extension_modbus.register_map import library_maps, load_library_map
+from zelos_extension_modbus.scan import BUDGETS, Reply
 
 
 def test_every_bundled_map_loads_read_only():
@@ -49,3 +53,86 @@ def test_library_map_source():
     assert _map_source(device)["register_map"].name == "victron_gx_system"
     with pytest.raises(SystemExit):
         _map_source(device | {"device_map": "victron/gx_sistem"})
+
+
+class _Device:
+    """A link to one device: wire words per (table, address); ``fill`` answers the rest."""
+
+    def __init__(self, image=None, transport="tcp", fill=None):
+        self.endpoint, self.image, self.fill, self.requests = (
+            {"transport": transport},
+            image,
+            fill,
+            0,
+        )
+
+    async def request(self, method, unit, address, count):
+        self.requests += 1
+        table = next(t for t, m in READ_METHODS.items() if m == method)
+        words = [
+            (self.image or {}).get((table, a), self.fill) for a in range(address, address + count)
+        ]
+        return Reply(exc=2) if None in words else Reply(values=words)
+
+
+def _text(table, address, text, count):
+    words = struct.unpack(f">{count}H", text.encode().ljust(2 * count, b"\0"))
+    return {(table, address + i): w for i, w in enumerate(words)}
+
+
+def _u32(table, address, value):
+    return {(table, address): value >> 16, (table, address + 1): value & 0xFFFF}
+
+
+SCHNEIDER = {"VendorName": "Schneider Electric", "ProductCode": "A9MEM3255"}
+
+
+@pytest.mark.parametrize(
+    ("maps", "unit", "transport", "image", "device_id"),
+    [
+        # Identity values as the vendor documents print them, at wire addresses.
+        (["woodward/easygen_3000xt_5010"], 1, "rtu", {("holding", 50000): 5010}, {}),
+        (["woodward/easygen_3000xt_5016"], 1, "tcp", {("holding", 50000): 5016}, {}),
+        (["sungrow/sg_string"], 1, "rtu", {("input", 4999): 0x010F}, {}),
+        (["sungrow/sh_hybrid"], 1, "tcp", {("input", 4999): 0x0E03}, {}),
+        (["deif/agc_150"], 3, "rtu", _text("input", 770, "AGC150GEN", 6), {}),
+        (
+            ["sma/stp_x_12_25"],
+            3,
+            "tcp",
+            _u32("input", 30051, 8001) | _u32("input", 30053, 9488),
+            {},
+        ),
+        (["victron/evcs"], 1, "tcp", {("holding", 5000): 0xC024}, {}),
+        (["alfen/eve_station"], 200, "tcp", _text("holding", 117, "Alfen B.V.", 5), {}),
+        (["victron/gx_system"], 100, "tcp", _text("holding", 800, "a1b2c3e4f5a6", 6), {}),
+        (["keba/kecontact_p30"], 255, "tcp", _u32("holding", 1016, 304111), {}),
+        (["huawei/sun2000"], 1, "tcp", {}, {"VendorName": "HUAWEI", "ProductCode": "SUN2000"}),
+        (["schneider/iem3155"], 1, "rtu", {}, SCHNEIDER),
+        # Two firmware lists name the same type: both are offered, neither is set.
+        (
+            ["sma/sbs3_7_6_0_10", "sma/sbs3_7_6_0_10_gg10"],
+            3,
+            "tcp",
+            _u32("holding", 30051, 8007) | _u32("holding", 30053, 9356),
+            {},
+        ),
+        # Not the device: another unit ID, an unlisted type, a device answering anything.
+        ([], 1, "tcp", _u32("holding", 1016, 304111), {}),
+        ([], 1, "tcp", {("input", 4999): 0x0FFF}, {}),
+        ([], 3, "tcp", _u32("holding", 30051, 8001) | _u32("holding", 30053, 9488), {}),
+        *(([], unit, "tcp", fill, {}) for unit in (1, 100, 255) for fill in (0, 0x8000, 0xFFFF)),
+    ],
+)
+def test_fingerprint_matches_its_device_only(maps, unit, transport, image, device_id):
+    fill = image if isinstance(image, int) else None
+    link = _Device(None if fill is not None else image, transport, fill)
+    found = asyncio.run(detect_maps(link, unit, {"device_id": device_id}))
+    assert found == maps
+    assert link.requests <= BUDGETS["fingerprint"][0]
+
+
+def test_fingerprints_name_registers_of_their_maps():
+    for fp in FINGERPRINTS:
+        for path, want in fp.registers.items():
+            assert want is not LISTED or _by_path(fp.map)[path].values, (fp.map, path)

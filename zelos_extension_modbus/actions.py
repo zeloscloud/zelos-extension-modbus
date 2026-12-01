@@ -1056,9 +1056,10 @@ DEFAULT_HOST = ("127.0.0.1", 502)
     "requests and bytes back per port and setting, `not_covered` what a finished sweep "
     "leaves, and `next` holds the inputs of the next deeper call (after a miss, only for "
     "ports that were named: name the ports in `coverage` to sweep them). Found devices "
-    "are identified (FC 43/14, FC 17, SunSpec marker) and added to the returned config: "
-    "review, then save and start. Reads only. Run with the extension stopped. For a "
-    "register map use Scan Device.",
+    "are identified (FC 43/14, FC 17, SunSpec marker, then the identity registers of the "
+    "bundled device maps) and added to the returned config, with SunSpec or the one "
+    "matching device map set: review, then save and start. Reads only. Run with the "
+    "extension stopped. For a register map use Scan Device.",
     timeout=900.0,
     standalone=True,
     hidden=True,
@@ -1492,6 +1493,7 @@ def _merge(connections: list[dict[str, Any]], found: list[dict[str, Any]]) -> li
 
     Returns a sentence per endpoint. Existing devices are kept; where the SunSpec
     marker was found, register_map is set to sunspec unless a map file is set.
+    A device that matched one bundled map gets it unless a map is already chosen.
     """
     said = []
     for at in dict.fromkeys(f["at"] for f in found):
@@ -1528,6 +1530,16 @@ def _merge(connections: list[dict[str, Any]], found: list[dict[str, Any]]) -> li
                 else:
                     device["register_map"] = "sunspec"
                     notes.append("register_map set to sunspec")
+            maps = f.get("device_maps") or []
+            if maps and device.get("device_map") not in maps:
+                names = " or ".join(maps)
+                if device.get("register_map_file") or device.get("register_map", "file") != "file":
+                    notes.append(f"{names} detected, register map kept")
+                elif len(maps) > 1:
+                    notes.append(f"choose device map {names}")
+                else:
+                    device |= {"register_map": "library", "device_map": names}
+                    notes.append(f"device map set to {names}")
             units.append((unit, notes))
         conn["devices"] = devices
         said.append(_found(at, units, added) + ".")
