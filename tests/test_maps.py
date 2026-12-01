@@ -127,7 +127,9 @@ SCHNEIDER = {"VendorName": "Schneider Electric", "ProductCode": "A9MEM3255"}
 def test_fingerprint_matches_its_device_only(maps, unit, transport, image, device_id):
     fill = image if isinstance(image, int) else None
     link = _Device(None if fill is not None else image, transport, fill)
-    found = asyncio.run(detect_maps(link, unit, {"device_id": device_id}))
+    loop = asyncio.new_event_loop()  # asyncio.run would drop the loop later tests share
+    found = loop.run_until_complete(detect_maps(link, unit, {"device_id": device_id}))
+    loop.close()
     assert found == maps
     assert link.requests <= BUDGETS["fingerprint"][0]
 
