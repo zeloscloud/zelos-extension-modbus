@@ -2953,3 +2953,43 @@ class TestRegisterCatalogRows:
             actions.list_writable_registers(device="c/raw"),
         ):
             assert result == {"registers": [], "count": 0, "map_name": None, "success": True}
+
+
+def test_acknowledged_write_is_traced_at_once():
+    """The device's reply confirms a write: no poll is needed to see it, mapped or raw."""
+
+    class Event:
+        def __init__(self) -> None:
+            self.rows: list[dict] = []
+
+        def log(self, **fields: object) -> None:
+            self.rows.append(fields)
+
+    class Source:
+        name = "s"
+
+        def __init__(self) -> None:
+            self.events: dict[str, Event] = {}
+
+        def add_event(self, path: str, fields: list) -> Event:
+            return self.events.setdefault(path, Event())
+
+    registers = [
+        {"name": "setpoint", "address": 1, "writable": True, "rate": 0},
+        {"name": "mode", "address": 2, "rate": 0},
+    ]
+    reg_map = RegisterMap.from_dict({"events": {"control": registers}})
+    dev = ModbusDevice(ModbusConnection(name="c"), register_map=reg_map)
+    # Unpolled but writable: it gets a field; the unpolled read-only one does not.
+    assert [r.name for r in dev.traced_events["control"]] == ["setpoint"]
+    source = Source()
+    dev.init_trace(source, "c/unit1")
+    dev.record_write(reg_map.events["control"][0], 5)
+    dev.trace_raw("holding", 9, [7])
+    assert source.events["c/unit1/control"].rows == [{"setpoint": 5}]
+    assert source.events["c/unit1/holding_registers/10"].rows == [{"hr_10": 7}]
+    assert dev.last_values["control/setpoint"][0] == 5
+    # A raw write to a mapped register updates that register, not a second raw signal.
+    dev.record_raw_write("holding", 0, [6])
+    assert source.events["c/unit1/control"].rows[-1] == {"setpoint": 6}
+    assert "c/unit1/holding_registers/1" not in source.events

@@ -113,10 +113,10 @@ For a 2-wire RS485 bus that already has a master. With Listen Only on, the conne
 
 - A device is a unit ID and, optionally, a register map file. Mapped registers decode as usual; any other address the master touches traces as a [raw register](#raw-registers). A register only partly covered by one of the master's requests is not decoded.
 - Values arrive at the master's pace. Rate, timeout and the other polling settings do not apply, and SunSpec discovery and auto-scan are not available.
-- Reads (FC 1-4, 23) and multiple writes (FC 15, 16, 23) are traced. A single write (FC 5, 6) is not: its echo is byte for byte the master sending it again, so the new value shows at the master's next read. For the same reason a reply to a read of 17 to 24 coils or discrete inputs is skipped when it could be read as a request.
-- A reply that starts more than 0.5 s after its request is not decoded (logged once per unit). A short reply followed by a stray zero byte on the line can read as a request and is then skipped.
+- Reads (FC 1-4, 23) and writes (FC 5, 6, 15, 16, 23) are traced as the device confirms them. A single write's echo (FC 5, 6) is byte for byte the master sending it again: it counts as the confirmation when it follows within 0.1 s, as a retry otherwise. The same timing settles a coil reply that could be read as a request.
+- A reply that starts more than 0.5 s after its request is not decoded (logged once per unit). A master that sends its next frame less than 0.1 s after an unanswered request can have that frame taken for the reply.
 - Actions that send a request are refused on these devices, and Scan Device, Verify Map and Auto-configure leave the port alone; `get_snapshot` returns the last values heard.
-- Event `<connection>/listen_only` logs `requests`, `replies` and `other_bytes` heard every 10 s. Requests without replies: the device is off, at another unit ID or miswired (or the master only sends single writes, whose echoes count as requests). Only other bytes: wrong baudrate, data format or A/B polarity, or function codes that are not decoded. All zero: nothing reaches the adapter.
+- Event `<connection>/listen_only` logs `requests`, `replies` and `other_bytes` heard every 10 s. Requests without replies: the device is off, at another unit ID or miswired. Only other bytes: wrong baudrate, data format or A/B polarity, or function codes that are not decoded. All zero: nothing reaches the adapter.
 
 ## Register Map
 
@@ -243,7 +243,7 @@ Actions are available from the Zelos App and to app extensions as `Modbus/<actio
 | `list_writable_registers` | Same catalog, writable registers only |
 | `save_map` | Write the device's current map (loaded or auto-scanned) to a JSON file |
 
-Raw writes need `allow_raw_writes` and never touch an address the map marks read-only. Every write returns `outcome`: `ok`, `refused` (not written), or `unknown` (no response: the write may have landed, read back before retrying).
+A write the device acknowledges is traced at once: its reply is the confirmation, so a writable register shows the value even when it is not polled. Raw writes need `allow_raw_writes` and never touch an address the map marks read-only. Every write returns `outcome`: `ok`, `refused` (not written), or `unknown` (no response: the write may have landed, read back before retrying).
 
 ## Development
 

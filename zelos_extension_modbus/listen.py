@@ -31,8 +31,9 @@ from zelos_extension_modbus.sniffer import REPLY_WINDOW_NS, Seen, Sniffer
 
 logger = logging.getLogger(__name__)
 
-#: Seconds a read waits for bytes; also how soon a stop is seen.
-READ_TIMEOUT = 0.1
+#: Seconds a read waits for bytes: how soon a stop is seen, and how closely the
+#: sniffer can time what it hears (well under its ECHO_WINDOW_NS).
+READ_TIMEOUT = 0.02
 #: Seconds between traffic reports (the STATUS_EVENT row, and a log line when the state changed).
 STATUS_PERIOD = 10.0
 #: The connection's traffic event; not a device name on a listen-only connection.
@@ -79,6 +80,7 @@ class ListenConnection:
         self._reported = (0, 0, 0)
         self._periods: deque[tuple[int, int, int]] = deque(maxlen=READING_PERIODS)
         self._late: set[int] = set()  # units already reported as answering too late
+        self._since_ns = 0  # clock: the next read's bytes arrived no earlier than this
         self._status_event: Any = None
 
     @property
@@ -103,6 +105,9 @@ class ListenConnection:
         # pyserial raises both at open unless told not to; an adapter that keys its
         # driver from RTS would then hold the bus.
         port.rts = port.dtr = False
+        # Whatever the first read returns arrived after this: the OS buffers the bus
+        # from the open on, however long the first read takes to come.
+        self._since_ns = time.monotonic_ns()
         port.open()
         self._port = port
 
@@ -143,9 +148,11 @@ class ListenConnection:
         self._running = False
         logger.info(f"{self._connection_str} stopped")
 
-    def _read(self) -> tuple[bytes, int, int]:
+    def _read(self) -> tuple[bytes, int, int, int]:
+        """(bytes, wall time, clock, clock when this read began)."""
+        began = time.monotonic_ns()
         data = self._port.read(self._port.in_waiting or 1)
-        return data, time.time_ns(), time.monotonic_ns()
+        return data, time.time_ns(), time.monotonic_ns(), began
 
     async def run_async(self) -> None:
         """Read the port until stopped, reopening it when it goes away."""
@@ -168,13 +175,17 @@ class ListenConnection:
                     continue
                 reading = asyncio.ensure_future(asyncio.to_thread(self._read))
                 try:
-                    data, time_ns, clock_ns = await asyncio.shield(reading)
+                    data, time_ns, clock_ns, began_ns = await asyncio.shield(reading)
                 except OSError as e:  # the adapter went away
                     logger.warning(f"{self._connection_str}: port lost: {e}")
                     await self.disconnect()
                     continue
                 backoff, logged = RECONNECT_INITIAL, 0.0
-                for seen in self.sniffer.feed(data, time_ns, clock_ns):
+                # Bytes this read returned arrived after the read before it began: true
+                # even if this process was stopped for a while in between.
+                heard = self.sniffer.feed(data, time_ns, clock_ns, self._since_ns)
+                self._since_ns = began_ns
+                for seen in heard:
                     if device := by_unit.get(seen.unit):
                         try:
                             device.seen(seen)
@@ -248,7 +259,7 @@ class ListenDevice(ModbusDevice):
         self._heard: set[int] = set()  # id(register) of every mapped register decoded
 
     @property
-    def polled_events(self) -> dict[str, list[Register]]:
+    def traced_events(self) -> dict[str, list[Register]]:
         """Every event: the master decides what is read."""
         return {event: regs for event, regs in self.events.items() if regs}
 

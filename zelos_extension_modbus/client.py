@@ -1009,8 +1009,10 @@ class ModbusDevice:
         self._backoff = 0.0
         self._retry_at = 0.0
 
-        # Trace events by map event name, and where they live ("Modbus/conn/unit1").
+        # Trace events by map event name, and where they live ("Modbus/conn/unit1");
+        # id(register) of every register with a field there.
         self._events: dict[str, Any] = {}
+        self._traced: set[int] = set()
         self.trace_path: str | None = None
 
         # Last decoded value per qualified register path ("event/name") ->
@@ -1085,6 +1087,17 @@ class ModbusDevice:
             polled = [r for r in regs if self.rate_of(r)]
             if polled:
                 result[event_name] = polled
+        return result
+
+    @property
+    def traced_events(self) -> dict[str, list[Register]]:
+        """Events mapped to the registers that can get a value: the polled ones, and the
+        writable ones (a write the device acknowledges is traced at once)."""
+        result: dict[str, list[Register]] = {}
+        for event_name, regs in self.events.items():
+            traced = [r for r in regs if self.rate_of(r) or r.writable]
+            if traced:
+                result[event_name] = traced
         return result
 
     def rate_status(self) -> dict[str, Any]:
@@ -1164,6 +1177,11 @@ class ModbusDevice:
         values = await self._read_range(reg_type, address, count)
         first = address + self.address_base
         logger.debug(f"[{self.path}] read {reg_type} {first} x{count}: {values}")
+        self.trace_raw(reg_type, address, values)
+        return values
+
+    def trace_raw(self, reg_type: str, address: int, values: list[int] | list[bool]) -> None:
+        """Trace and cache raw values from wire ``address``: read, or written and acknowledged."""
         ms = int(time.time() * 1000)
         for i, value in enumerate(values):
             names = self._raw_event(reg_type, address + i)
@@ -1173,7 +1191,6 @@ class ModbusDevice:
             if trace_event := self._events.get(event):
                 trace_event.log(**{field_name: value})
             self._last_values[f"{event}/{field_name}"] = (value, ms)
-        return values
 
     async def _discover(self, now: float) -> None:
         """One auto-scan read; each valid register it proves joins polling at once.
@@ -1300,15 +1317,16 @@ class ModbusDevice:
         if self.map_pending:
             return
 
-        # Create events from user-defined event names. polled_events already
-        # drops unpolled registers and all-unpolled events (no dead leaves in
-        # the signal tree). Field names are the register's precomputed
-        # trace-safe name; from_dict guarantees they don't collide per event.
+        # Create events from user-defined event names. traced_events already
+        # drops registers that can never get a value, and events of only those
+        # (no dead leaves in the signal tree). Field names are the register's
+        # precomputed trace-safe name; from_dict guarantees they don't collide per event.
         # Exponent registers are read but not traced; an event of only those is skipped.
-        for event_name, polled in self.polled_events.items():
-            regs = [r for r in polled if not r.is_exponent]
+        for event_name, traced in self.traced_events.items():
+            regs = [r for r in traced if not r.is_exponent]
             if not regs:
                 continue
+            self._traced.update(map(id, regs))
             fields = [
                 zelos_sdk.TraceEventFieldMetadata(
                     reg.field_name,
@@ -1351,6 +1369,32 @@ class ModbusDevice:
             if event is None:
                 return
         self._last_values[f"{event}/{register.name}"] = (value, int(time.time() * 1000))
+
+    def record_write(self, register: Register, value: Any, event: str | None = None) -> None:
+        """A write the device acknowledged: its reply is the confirmation, so the value
+        is cached and traced now rather than at the register's next poll (if it has one)."""
+        event = event or self._event_for(register)
+        self.record_value(register, value, event)
+        if id(register) in self._traced and (trace_event := self._events.get(event)):
+            trace_event.log(**{register.field_name: value})
+
+    def record_raw_write(self, reg_type: str, address: int, values: list[int] | list[bool]) -> None:
+        """A write by wire ``address`` the device acknowledged: a mapped register it
+        covers whole takes its value, addresses outside the map trace raw."""
+        end, mapped = address + len(values), set()
+        # The map's registers only: an auto-scanned one is a raw register already.
+        for event, regs in (self.register_map.events if self.register_map else {}).items():
+            for reg in regs:
+                first, last = reg.address, reg.address + reg.address_span
+                if reg.type != reg_type or last <= address or first >= end:
+                    continue
+                mapped.update(range(first, last))
+                if address <= first and last <= end and reg.bit is None and not reg.ref:
+                    value = decode_register(reg, values[first - address : last - address])
+                    self.record_write(reg, value, event)
+        for at, value in zip(range(address, end), values, strict=True):
+            if at not in mapped:
+                self.trace_raw(reg_type, at, [value])
 
     def _event_for(self, register: Register) -> str | None:
         """Event owning ``register`` in this device's map (identity match)."""

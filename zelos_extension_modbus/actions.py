@@ -484,6 +484,7 @@ def write_single_register(device: str | None = None, *, address: int, value: int
     _, err = _run_coro(dev.write_register(wire, word), dev, write=True)
     if err:
         return err
+    dev.record_raw_write(RegisterType.HOLDING, wire, [word])
     return {
         "address": address,
         "value": word,
@@ -524,6 +525,7 @@ def write_registers(device: str | None = None, *, address: int, values: str) -> 
     _, err = _run_coro(dev.write_registers(wire, int_values), dev, write=True)
     if err:
         return err
+    dev.record_raw_write(RegisterType.HOLDING, wire, int_values)
     return {
         "address": address,
         "values": int_values,
@@ -601,9 +603,9 @@ def write_named_register(device: str | None = None, *, name: str, value: float) 
     _, err = _run_coro(dev.write_register_value(reg, value), dev, write=True)
     if err:
         return err
-    # A written setpoint is the freshest thing we know about it; without this
-    # an unpolled register would read stale in snapshots forever.
-    dev.record_value(reg, written, event=event)
+    # The device's reply confirms the write: cache and trace it now. An unpolled
+    # register would otherwise never show it.
+    dev.record_write(reg, written, event=event)
     return {
         "name": name,
         "address": reg.map_address,
@@ -643,6 +645,7 @@ def write_coil(device: str | None = None, *, address: int, value: str) -> dict[s
     _, err = _run_coro(dev.write_coil(wire, bool_value), dev, write=True)
     if err:
         return err
+    dev.record_raw_write(RegisterType.COIL, wire, [bool_value])
     return {
         "address": address,
         "value": bool_value,

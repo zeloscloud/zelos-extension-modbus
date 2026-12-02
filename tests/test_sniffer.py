@@ -3,7 +3,13 @@
 from __future__ import annotations
 
 from zelos_extension_modbus.constants import RegisterType
-from zelos_extension_modbus.sniffer import IDLE_NS, REPLY_WINDOW_NS, Seen, Sniffer
+from zelos_extension_modbus.sniffer import (
+    ECHO_WINDOW_NS,
+    IDLE_NS,
+    REPLY_WINDOW_NS,
+    Seen,
+    Sniffer,
+)
 
 MS = 1_000_000
 
@@ -112,21 +118,62 @@ def test_unanswered_request_does_not_pair_with_a_later_reply():
     assert sniffer.requests == 2
 
 
-def test_single_write_is_never_confirmed():
-    """Its echo is byte for byte the master sending it again (FC 5 and 6)."""
-    for write in (frame("01 06 0001 0003"), frame("01 05 0007 ff00")):
-        seen, sniffer = heard(READ, REPLY, write, write, READ, REPLY)
-        assert len(seen) == 2 and (sniffer.requests, sniffer.replies) == (4, 2)
+WRITE = frame("01 06 0001 0003")
 
 
-def test_bytes_that_read_as_a_request_are_never_decoded_as_a_reply():
+def test_single_write_is_confirmed_by_an_echo_that_follows_at_once():
+    """The echo is byte for byte the master sending it again: only timing tells them apart."""
+    seen, sniffer = heard(WRITE, WRITE)
+    assert values(seen) == [(1, RegisterType.HOLDING, 1, (3,))]
+    assert (sniffer.requests, sniffer.replies) == (1, 1)
+    seen, _ = heard(frame("01 05 0007 ff00"), frame("01 05 0007 ff00"))
+    assert values(seen) == [(1, RegisterType.COIL, 7, (True,))]
+
+
+def test_single_write_sent_again_after_a_timeout_is_a_retry():
+    sniffer = Sniffer()
+    assert sniffer.feed(WRITE, 0) == []
+    sniffer.feed(b"", ECHO_WINDOW_NS)  # the reader keeps reading: nothing came
+    assert sniffer.feed(WRITE, ECHO_WINDOW_NS + 10 * MS) == []
+    assert (sniffer.requests, sniffer.replies) == (2, 0)
+    assert len(sniffer.feed(WRITE, ECHO_WINDOW_NS + 30 * MS)) == 1  # now the device's echo
+
+
+def test_reader_that_was_away_cannot_time_an_echo():
+    # A write and what follows it, read in one go after a second away: echo or retry?
+    sniffer = Sniffer()
+    sniffer.feed(b"", 0)
+    assert sniffer.feed(WRITE + WRITE, 1000 * MS) == []
+    assert (sniffer.requests, sniffer.replies) == (2, 0)
+
+
+def test_reader_stopped_mid_read_cannot_time_an_echo():
+    # The read in flight returns late with the first byte; the rest follows at once.
+    # What bounds the gap is when the read before each one began, not when it returned.
+    sniffer = Sniffer()
+    assert sniffer.feed(WRITE[:1], 1000 * MS, since_ns=0) == []
+    assert sniffer.feed(WRITE[1:] + WRITE, 1001 * MS, since_ns=0) == []
+    assert (sniffer.requests, sniffer.replies) == (2, 0)
+
+
+def test_reply_equal_to_the_start_of_its_request_still_decodes():
+    # Holding wire 512 reading 0: the reply's first 5 bytes are the request's.
+    seen, _ = heard(frame("01 03 0200 0001"), frame("01 03 02 0000"))
+    assert values(seen) == [(1, RegisterType.HOLDING, 512, (0,))]
+
+
+def test_coil_reply_shaped_like_a_request_is_settled_by_timing():
     # 24 coils answered with 3 data bytes: 8 bytes, and a valid read-coils request as well.
     request, lookalike = frame("01 01 0300 0018"), frame("01 01 03 00 03 00")
-    seen, sniffer = heard(READ, REPLY, request, lookalike)
-    assert len(seen) == 1 and sniffer.requests == 3
-    # With no coil of 8-23 set the reply is no request (quantity 0), so it decodes.
-    seen, _ = heard(request, frame("01 01 03 05 00 00"))
-    assert values(seen) == [(1, RegisterType.COIL, 0x300, (True, False, True) + (False,) * 21)]
+    coils = (False,) * 8 + (True, True) + (False,) * 14
+    seen, _ = heard(request, lookalike)
+    assert values(seen) == [(1, RegisterType.COIL, 0x300, coils)]
+    sniffer = Sniffer()
+    sniffer.feed(request, 0)
+    assert sniffer.feed(lookalike, 200 * MS) == [] and sniffer.requests == 2
+    # The read itself, repeated byte for byte, is the master's retry however soon.
+    seen, sniffer = heard(request, request)
+    assert seen == [] and sniffer.requests == 2
 
 
 def test_request_whose_first_bytes_pass_as_a_reply():
