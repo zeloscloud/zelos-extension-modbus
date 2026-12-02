@@ -45,6 +45,7 @@ A connection is a TCP endpoint or a serial port. Its devices share the link and 
 | Host / Port | `127.0.0.1` / `502` | TCP only |
 | Serial Port | | RTU only (`/dev/ttyUSB0`, `COM3`) |
 | Baudrate / Parity / Stop Bits / Data Bits | `9600` / `N` / `1` / `8` | RTU only; must match the devices |
+| Listen Only | off | RTU only; see [Listen only](#listen-only) |
 | Devices | | One or more, below |
 
 ### Devices
@@ -105,6 +106,17 @@ A device without a register map file discovers its registers at start (reads onl
 ### Raw registers
 
 Unmapped registers trace one event per register: holding register 123 is `holding_registers/123`, field `hr_123` (likewise `input_registers/` `ir_`, `coils/` `coil_`, `discrete_inputs/` `di_`), as raw uint16 or bool.
+
+### Listen only
+
+For a 2-wire RS485 bus that already has a master. With Listen Only on, the connection only reads the port: it traces the registers that master reads and writes, as each device confirms them. Wire A, B and ground only, no termination. No other connection may use the same port.
+
+- A device is a unit ID and, optionally, a register map file. Mapped registers decode as usual; any other address the master touches traces as a [raw register](#raw-registers). A register only partly covered by one of the master's requests is not decoded.
+- Values arrive at the master's pace. Rate, timeout and the other polling settings do not apply, and SunSpec discovery and auto-scan are not available.
+- Reads (FC 1-4, 23) and multiple writes (FC 15, 16, 23) are traced. A single write (FC 5, 6) is not: its echo is byte for byte the master sending it again, so the new value shows at the master's next read. For the same reason a reply to a read of 17 to 24 coils or discrete inputs is skipped when it could be read as a request.
+- A reply that starts more than 0.5 s after its request is not decoded (logged once per unit). A short reply followed by a stray zero byte on the line can read as a request and is then skipped.
+- Actions that send a request are refused on these devices, and Scan Device, Verify Map and Auto-configure leave the port alone; `get_snapshot` returns the last values heard.
+- Event `<connection>/listen_only` logs `requests`, `replies` and `other_bytes` heard every 10 s. Requests without replies: the device is off, at another unit ID or miswired (or the master only sends single writes, whose echoes count as requests). Only other bytes: wrong baudrate, data format or A/B polarity, or function codes that are not decoded. All zero: nothing reaches the adapter.
 
 ## Register Map
 

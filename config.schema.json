@@ -234,6 +234,12 @@
                       8
                     ],
                     "default": 8
+                  },
+                  "listen_only": {
+                    "type": "boolean",
+                    "title": "Listen Only",
+                    "description": "Never transmit: trace what another master on this bus reads and writes. Leave off when Zelos polls the devices itself.",
+                    "default": false
                   }
                 },
                 "required": [
