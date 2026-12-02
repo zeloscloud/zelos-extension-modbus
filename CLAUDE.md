@@ -22,6 +22,8 @@ just sim          # Power-meter simulator on 127.0.0.1:5020
 
 - `main.py` - extension entry; the CLI (app mode, trace, scan, verify, sims) is `zelos_extension_modbus/cli/main.py`
 - `zelos_extension_modbus/client.py` - `ModbusConnection` (one link, serialized requests, per-connection scheduler: fastest-rate blocks + one slower block per tick) and `ModbusDevice` (unit ID + map + trace events, rate tiers, demotion, refused-block deactivation)
+- `zelos_extension_modbus/listen.py` - `ListenConnection` and `ListenDevice`: a `listen_only` RTU connection, read with pyserial alone (no pymodbus client, no request path)
+- `zelos_extension_modbus/sniffer.py` - RTU frames out of a heard byte stream (function-code length + CRC, request/reply pairing); no I/O
 - `zelos_extension_modbus/constants.py` - `trace_layout` (the one trace-naming rule), `raw_names` (per-register raw events) and `name_error`
 - `zelos_extension_modbus/scan.py` - Read-only scan and verify; `Discovery` drives its range finder one read per tick for auto-scan (`ModbusDevice._discover`)
 - `zelos_extension_modbus/actions.py` - SDK actions, `Modbus/<action>` with a `<connection>/<device>` selector

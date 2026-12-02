@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import concurrent.futures
 import functools
+import json
 import logging
 import os
 import sys
@@ -35,6 +36,8 @@ from zelos_extension_modbus.constants import (
     PROBE_TIMEOUT,
     RegisterType,
     Transport,
+    listens,
+    port_node,
 )
 from zelos_extension_modbus.registry import (
     all_devices,
@@ -235,9 +238,22 @@ def _device_field() -> Any:
     return zelos_sdk.action.select("device", choices=all_devices, title="Device", required=False)
 
 
-def _get_device_or_error(device: str | None) -> tuple[Any | None, dict | None]:
-    """Look up a device by path (unset: the only one), returning an error dict on failure."""
+#: Action result for a request to a device on a listen-only connection.
+LISTEN_ONLY = {
+    "error": "Listen-only connection: nothing is sent on it. Get Snapshot has the last "
+    "values heard.",
+    "success": False,
+}
+
+
+def _get_device_or_error(device: str | None, io: bool = False) -> tuple[Any | None, dict | None]:
+    """Look up a device by path (unset: the only one), returning an error dict on failure.
+
+    ``io``: the action sends a request, which a listen-only device refuses before any other check.
+    """
     dev = get_device(device)
+    if dev and io and dev.listen_only:
+        return None, LISTEN_ONLY
     if dev:
         return dev, None
     if device:
@@ -262,6 +278,7 @@ def _status_row(dev: Any) -> dict[str, Any]:
         "map_pending": dev.map_pending,
         "auto_scan": dev.auto_scan_status(),
         **dev.rate_status(),
+        **({"listen_only": True, "traffic": dev.listen_status()} if dev.listen_only else {}),
     }
 
 
@@ -335,6 +352,7 @@ def list_devices() -> dict[str, Any]:
                 "write_mode": dev.write_mode,
                 "raw_writes": dev.allow_raw_writes,
                 **dev.rate_status(),
+                **({"listen_only": True} if dev.listen_only else {}),
             }
         )
     return {"devices": devices, "count": len(devices), "success": True}
@@ -418,7 +436,7 @@ def read_register(
     device: str | None = None, *, address: int, reg_type: str, count: int
 ) -> dict[str, Any]:
     """Read register(s) by address."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
     wire, err = _wire(dev, address, count)
@@ -450,7 +468,7 @@ def read_register(
 @_write_action
 def write_single_register(device: str | None = None, *, address: int, value: int) -> dict[str, Any]:
     """Write a single register using FC 6."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
     wire, err = _wire(dev, address)
@@ -485,7 +503,7 @@ def write_single_register(device: str | None = None, *, address: int, value: int
 @_write_action
 def write_registers(device: str | None = None, *, address: int, values: str) -> dict[str, Any]:
     """Write registers using FC 16."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
     try:
@@ -522,7 +540,7 @@ def write_registers(device: str | None = None, *, address: int, values: str) -> 
 @zelos_sdk.action.select("name", choices=device_registers, depends_on="device", title="Register")
 def read_named_register(device: str | None = None, *, name: str) -> dict[str, Any]:
     """Read a register by event/name path from the register map."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
 
@@ -562,7 +580,7 @@ def read_named_register(device: str | None = None, *, name: str) -> dict[str, An
 @_write_action
 def write_named_register(device: str | None = None, *, name: str, value: float) -> dict[str, Any]:
     """Write a value to a register by event/name path from the register map."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
 
@@ -609,7 +627,7 @@ def write_named_register(device: str | None = None, *, name: str, value: float) 
 @_write_action
 def write_coil(device: str | None = None, *, address: int, value: str) -> dict[str, Any]:
     """Write a coil by address."""
-    dev, err = _get_device_or_error(device)
+    dev, err = _get_device_or_error(device, io=True)
     if err:
         return err
     try:
@@ -753,22 +771,46 @@ def _configured_connections() -> list[dict[str, Any]]:
         return []
 
 
+def _listen_only_ports(connections: list[dict[str, Any]]) -> dict[str, str]:
+    """Device node -> configured spelling of each listen-only connection's serial port."""
+    ports = [c.get("serial_port") for c in connections if listens(c)]
+    return {port_node(p): p for p in ports if p and isinstance(p, str)}
+
+
+def _saved_listen_only_ports() -> dict[str, str]:
+    """``_listen_only_ports`` of the saved config, read raw: a config that does not
+    validate must not open its listen-only ports to a search."""
+    try:
+        saved = json.loads(Path(os.environ.get("ZELOS_CONFIG_PATH") or "config.json").read_text())
+        connections = saved.get("connections") or []
+        return _listen_only_ports([c for c in connections if isinstance(c, dict)])
+    except (OSError, ValueError, AttributeError, TypeError):  # no file, or not a config
+        return {}
+
+
 def _endpoint(
     target: str, transport: str, port: float, baudrate: float, parity: str, stopbits: float
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """(link kwargs, configured connection or {}) for an action's target.
 
     An empty target means the first configured connection.
+
+    Raises:
+        ValueError: nothing to target, or the port belongs to a listen-only connection.
     """
     from zelos_extension_modbus.cli.app import link_kwargs
     from zelos_extension_modbus.scan import endpoint
 
     if target.strip():
-        return endpoint(target.strip(), transport, port, baudrate, parity, stopbits), {}
-    connections = _configured_connections()
-    if not connections:
+        link, conn = endpoint(target.strip(), transport, port, baudrate, parity, stopbits), {}
+    elif connections := _configured_connections():
+        link, conn = link_kwargs(connections[0]), connections[0]
+    else:
         raise ValueError("No target given and no connection configured.")
-    return link_kwargs(connections[0]), connections[0]
+    serial_port = link.get("serial_port")
+    if serial_port and port_node(serial_port) in _saved_listen_only_ports():
+        raise ValueError(f"{serial_port} is on a listen-only connection: nothing is sent there.")
+    return link, conn
 
 
 def _link_fields(fn: Any) -> Any:
@@ -1199,21 +1241,39 @@ def find_devices(
     if bad := [b for b in bauds if not b.isdigit() or not int(b)]:
         raise ValueError(f"bad baudrate {bad[0]!r}: use e.g. 9600 or 9600,19200")
     ports = [p.strip() for p in serial_ports.split(",") if p.strip()]
+    # A listen-only connection's port is never searched, named or not; `connections` keeps it.
+    quiet = _listen_only_ports(connections) | _saved_listen_only_ports()
+    if listening := [p for p in ports if port_node(p) in quiet]:
+        return {
+            "status": "error",
+            "message": f"{', '.join(listening)}: a listen-only connection, nothing is sent there.",
+        }
+    searched = [c for c in connections if not listens(c)]
+    if connections and not searched and not ports and not hosts.strip():
+        # Not an empty form: searching every other port would be nobody's request.
+        return {
+            "status": "error",
+            "message": "Every connection is listen-only: nothing to search. Name a serial "
+            "port or a host to look elsewhere.",
+        }
     chosen = ports or [
         c["serial_port"]
-        for c in connections
-        if c.get("transport") == Transport.RTU and c.get("serial_port")
+        for c in searched
+        if c.get("transport") == Transport.RTU
+        and c.get("serial_port")
+        and port_node(c["serial_port"]) not in quiet
     ]
     if sweep and not chosen:  # minutes of requests go only where someone pointed
         return {"status": "error", "message": "Nothing to sweep: name a serial port."}
     ports = chosen if sweep else ports
     targets, skipped = _targets(
-        connections,
+        searched,
         transport,
         ports,
         _parse_hosts(hosts),
         [int(b) for b in bauds],
         parse_formats(formats),
+        quiet,
     )
     if not targets:
         left = f" ({', '.join(skipped)} left alone: name a port to search it)" if skipped else ""
@@ -1223,9 +1283,7 @@ def find_devices(
             "serial port or a host.",
         }
     serial = [t for t in targets if t["transport"] == Transport.RTU]
-    rtu = transport == Transport.RTU or any(
-        c.get("transport") == Transport.RTU for c in connections
-    )
+    rtu = transport == Transport.RTU or any(c.get("transport") == Transport.RTU for c in searched)
     unit_list = parse_units(units) or None
     knobs = {"baudrates": baudrates, "formats": formats, "units": units}
     probe = {"probe_type": probe_type, "probe_address": probe_address}
@@ -1258,6 +1316,8 @@ def find_devices(
         )
     )
     result["skipped"] = skipped
+    if quiet:
+        result["listen_only_ports"] = sorted(quiet.values())  # left alone
     found = result["found"]
     if found:
         result.pop("sweep", None)  # the search ended at a device
@@ -1357,6 +1417,7 @@ def _connection_at(connections: list[dict[str, Any]], e: dict[str, Any]) -> dict
     """The connection an endpoint is for: its port or host, else a serial one with no port."""
     if e["transport"] == Transport.RTU:
         mine = [c for c in connections if c.get("transport") == Transport.RTU]
+        mine = [c for c in mine if not listens(c)]  # never searched, never filled in
         conn = next((c for c in mine if _same_port(c.get("serial_port"), e["serial_port"])), None)
         return conn or next((c for c in mine if not c.get("serial_port")), None)
     mine = [c for c in connections if c.get("transport", Transport.TCP) == Transport.TCP]
@@ -1375,8 +1436,11 @@ def _targets(
     hosts: list[tuple[str, int]],
     baudrates: list[int],
     formats: list[tuple[str, int]],
+    quiet: dict[str, str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """(``discover`` targets, serial ports left alone).
+
+    ``quiet``: ``_listen_only_ports`` of the config: never a target.
 
     Named ``ports`` and ``hosts`` are the only endpoints searched. Otherwise the
     connections' own; a serial connection with no port chosen, or nothing
@@ -1402,6 +1466,7 @@ def _targets(
             if not hosts and (not connections or transport == Transport.TCP):
                 hosts = [DEFAULT_HOST]
     targets = []
+    ports = [p for p in ports if port_node(p) not in (quiet or {})]
     by_node = {os.path.realpath(p): p for p in reversed(ports)}
     for port in reversed(by_node.values()):
         e = endpoint(port, Transport.RTU)

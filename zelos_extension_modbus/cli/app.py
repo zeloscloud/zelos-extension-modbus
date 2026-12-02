@@ -27,8 +27,11 @@ from zelos_extension_modbus.constants import (
     LOG_SOURCE_NAME,
     RESERVED_CONNECTION_NAMES,
     Transport,
+    listens,
     name_error,
+    port_node,
 )
+from zelos_extension_modbus.listen import STATUS_EVENT, ListenConnection, ListenDevice
 from zelos_extension_modbus.register_map import RegisterMap, load_configured_map
 from zelos_extension_modbus.sunspec import build_register_map
 
@@ -217,7 +220,34 @@ def _map_source(dev_config: dict[str, Any]) -> dict[str, Any]:
     return {"register_map": _load_register_map(dev_config.get("register_map_file"))}
 
 
-def _create_connections(config: dict[str, Any], advanced: dict[str, Any]) -> list[ModbusConnection]:
+def _listen_connection(conn_config: dict[str, Any], name: str) -> ListenConnection:
+    """A `listen_only` connection; a device there is a unit ID and, optionally, a map file."""
+    link = link_kwargs(conn_config)
+    del link["transport"]
+    return ListenConnection(name=name or None, **link)
+
+
+def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str) -> ListenDevice:
+    if dev_config.get("register_map", "file") != "file":
+        _exit_on(
+            f"Connection '{conn.name}' is listen-only: a device there takes a register map "
+            "file or none (SunSpec discovery needs to send requests)."
+        )
+    if name == STATUS_EVENT:
+        _exit_on(f"Invalid device Name {name!r} on listen-only connection '{conn.name}'.")
+    if not dev_config.get("unit_id", 1):
+        _exit_on(f"Connection '{conn.name}' is listen-only: unit ID 0 (broadcast) never answers.")
+    return ListenDevice(
+        conn,
+        unit_id=dev_config.get("unit_id", 1),
+        register_map=_load_register_map(dev_config.get("register_map_file")),
+        name=name or None,
+    )
+
+
+def _create_connections(
+    config: dict[str, Any], advanced: dict[str, Any]
+) -> list[ModbusConnection | ListenConnection]:
     """Build each configured connection with its devices.
 
     Tuning precedence per key: map `device` block > `advanced` > constructor
@@ -232,16 +262,19 @@ def _create_connections(config: dict[str, Any], advanced: dict[str, Any]) -> lis
         logger.error("No connections configured. Add at least one connection.")
         sys.exit(1)
 
-    connections: list[ModbusConnection] = []
+    connections: list[ModbusConnection | ListenConnection] = []
     named: list[bool] = []
     for conn_config in configs:
         name = (conn_config.get("name") or "").strip()
         _exit_on(name_error(name, "connection Name", RESERVED_CONNECTION_NAMES))
-        conn = ModbusConnection(
-            name=name or None,
-            **link_kwargs(conn_config),
-            **{k: advanced[k] for k in CONNECTION_KEYS if k in advanced},
-        )
+        if listens(conn_config):
+            conn = _listen_connection(conn_config, name)
+        else:
+            conn = ModbusConnection(
+                name=name or None,
+                **link_kwargs(conn_config),
+                **{k: advanced[k] for k in CONNECTION_KEYS if k in advanced},
+            )
         connections.append(conn)
         named.append(bool(name))
     defaults = [c.name for c, n in zip(connections, named, strict=True) if not n]
@@ -252,28 +285,44 @@ def _create_connections(config: dict[str, Any], advanced: dict[str, Any]) -> lis
     for i, (conn, conn_config) in enumerate(zip(connections, configs, strict=True)):
         if any(c.name == conn.name for c in connections[:i]):
             _exit_on(f"Duplicate connection name '{conn.name}'; set Name on one of them.")
+        if isinstance(conn, ListenConnection):
+            shared = [
+                c.name
+                for c in connections
+                if c is not conn
+                and c.transport == Transport.RTU
+                and port_node(c.serial_port) == port_node(conn.serial_port)
+            ]
+            if shared:
+                _exit_on(
+                    f"Connection '{conn.name}' is listen-only: '{shared[0]}' cannot use "
+                    f"{conn.serial_port} too."
+                )
         if not conn_config["devices"]:
             _exit_on(f"Connection '{conn.name}' has no devices; add one (unit ID) or remove it.")
         for dev_config in conn_config["devices"]:
             dev_name = (dev_config.get("name") or "").strip()
             _exit_on(name_error(dev_name, "device Name"))
-            map_source = _map_source(dev_config)
-            register_map = map_source.get("register_map")
-            auto_scan = dev_config.get("auto_scan", True) and not (
-                register_map or "map_loader" in map_source
-            )
-            rate = advanced.get("default_rate", TRANSPORT_RATE[conn.transport])
-            dev = ModbusDevice(
-                conn,
-                **map_source,
-                name=dev_name or None,
-                unit_id=dev_config.get("unit_id", 1),
-                rate=dev_config.get("rate", rate),
-                auto_scan=auto_scan,
-                # App config only: a map must not grant itself raw writes.
-                allow_raw_writes=advanced.get("allow_raw_writes", False),
-                **device_settings(register_map, advanced),
-            )
+            if isinstance(conn, ListenConnection):
+                dev = _listen_device(conn, dev_config, dev_name)
+            else:
+                map_source = _map_source(dev_config)
+                register_map = map_source.get("register_map")
+                auto_scan = dev_config.get("auto_scan", True) and not (
+                    register_map or "map_loader" in map_source
+                )
+                rate = advanced.get("default_rate", TRANSPORT_RATE[conn.transport])
+                dev = ModbusDevice(
+                    conn,
+                    **map_source,
+                    name=dev_name or None,
+                    unit_id=dev_config.get("unit_id", 1),
+                    rate=dev_config.get("rate", rate),
+                    auto_scan=auto_scan,
+                    # App config only: a map must not grant itself raw writes.
+                    allow_raw_writes=advanced.get("allow_raw_writes", False),
+                    **device_settings(register_map, advanced),
+                )
             for other in conn.devices[:-1]:
                 if dev.unit_id == other.unit_id:
                     _exit_on(f"Duplicate unit ID {dev.unit_id} on connection '{conn.name}'.")
@@ -301,7 +350,7 @@ def init_sdk(prefix: str) -> zelos_sdk.TraceSource | None:
 
 
 async def run_connections(
-    connections: list[ModbusConnection], retry_unreachable: bool = False
+    connections: list[ModbusConnection | ListenConnection], retry_unreachable: bool = False
 ) -> None:
     """Run every connection's poll loop until SIGTERM/SIGINT.
 
@@ -361,7 +410,7 @@ async def run_connections(
         raise SystemExit(1)
 
 
-def _flush_traces(connections: list[ModbusConnection]) -> bool:
+def _flush_traces(connections: list[ModbusConnection | ListenConnection]) -> bool:
     """Flush every trace source, waiting at most FORCED_FLUSH_TIMEOUT; True if it finished.
 
     Runs in a daemon thread: a flush has no timeout and must not hold up the exit.

@@ -902,6 +902,9 @@ def _with_refs(
 class ModbusDevice:
     """One unit id on a connection: its register map, poll schedule and trace events."""
 
+    #: A device on a listen-only connection (``listen.ListenDevice``): nothing is sent to it.
+    listen_only = False
+
     def __init__(
         self,
         connection: ModbusConnection,

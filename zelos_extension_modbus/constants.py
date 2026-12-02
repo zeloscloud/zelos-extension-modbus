@@ -1,5 +1,6 @@
 """Shared constants for the Modbus extension."""
 
+import os
 import re
 from enum import StrEnum
 
@@ -66,6 +67,22 @@ def name_error(value: str, label: str, reserved: tuple[str, ...] = ()) -> str | 
 class Transport(StrEnum):
     TCP = "tcp"
     RTU = "rtu"
+
+
+def port_node(port: str) -> str:
+    """A serial port's device node, the same however it was spelled.
+
+    Follows aliases, ignores case and the ``\\\\.\\`` prefix on Windows, and takes macOS's
+    ``tty.*`` twin of a ``cu.*`` port for the same port.
+    """
+    node = os.path.normcase(os.path.realpath(port.removeprefix("\\\\.\\")))
+    return "/dev/cu." + node.removeprefix("/dev/tty.") if node.startswith("/dev/tty.") else node
+
+
+def listens(connection: dict) -> bool:
+    """Whether a configured connection is listen-only: the key counts on RTU only
+    (a form can leave it behind on a connection switched to TCP)."""
+    return bool(connection.get("listen_only")) and connection.get("transport") == Transport.RTU
 
 
 class RegisterType(StrEnum):
