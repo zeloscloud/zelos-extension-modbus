@@ -4,15 +4,18 @@ No I/O. Frames are found by content (function-code length, field limits and CRC)
 not by the 3.5-character silence: a host cannot time it, and real masters break it.
 A reply carries no address, so it is decoded against the request heard just before it.
 
-When in doubt a value is dropped, not guessed. Bytes that read as a request are a
-request, even where they also read as a reply: the echo of a single write (FC 5, 6)
-is byte for byte the master sending it again, so single writes are never confirmed
-here, and a reply that reads as a request (some coil reads; a short reply with a
-stray zero byte after it) is not decoded.
+Some bytes read as both a request and the reply being waited for: the echo of a
+single write (FC 5, 6) is byte for byte the master sending it again, and a few coil
+replies are shaped like read requests. Timing settles those: a device answers at
+once, a master moves on only after its timeout. Such bytes are the reply if they
+start within ECHO_WINDOW_NS of the request, else a request. Where the reader cannot
+vouch for the timing (it was away longer than the window), they are a request, so a
+value is dropped rather than guessed.
 
-What content cannot rule out: a request that goes wholly unheard while the previous
-request of the same shape to that unit is still awaiting its reply (REPLY_WINDOW_NS).
-The reply is then decoded against the earlier request.
+What content and timing cannot rule out: a master whose timeout is shorter than
+ECHO_WINDOW_NS, and a request that goes wholly unheard while the previous request of
+the same shape to that unit is still awaiting its reply (REPLY_WINDOW_NS). In both a
+value is decoded against the wrong request.
 """
 
 from __future__ import annotations
@@ -36,6 +39,9 @@ from zelos_extension_modbus.constants import (
 #: against the wrong address if another request went unheard in between.
 REPLY_WINDOW_NS = 500_000_000
 MAX_STRAYS = 2
+#: Bytes that read as a request too are the reply only if they start within this long
+#: of the request (ns): above a device's turnaround, below a master's timeout.
+ECHO_WINDOW_NS = 100_000_000
 #: A started frame with no byte for this long is abandoned (ns): one stray byte
 #: must not hold up a slow bus.
 IDLE_NS = 100_000_000
@@ -49,7 +55,6 @@ READ_TABLES = {
     4: RegisterType.INPUT,
 }
 _BIT_READS, _WORD_READS = (1, 2), (3, 4)
-#: Function codes framed; replies are decoded for all but the single writes (5, 6).
 FUNCTION_CODES = (*READ_TABLES, 5, 6, 15, 16, 23)
 #: Most coils FC 15 writes and most registers FC 23 writes (application protocol 6.11, 6.17).
 _MAX_COIL_WRITE, _MAX_RW_WRITE = 1968, 121
@@ -71,8 +76,13 @@ class Seen:
 
 @dataclass(frozen=True)
 class _Request:
-    clock_ns: int
-    frame: bytes  # unit, function code, data (no CRC)
+    since_ns: int  # clock: it ended no earlier than this
+    raw: bytes  # the frame, CRC included
+
+    @property
+    def frame(self) -> bytes:
+        """Unit, function code, data (no CRC)."""
+        return self.raw[:-2]
 
     @property
     def unit(self) -> int:
@@ -135,12 +145,14 @@ def _reply_length(head: bytes) -> int | None:
         return 0
     if fc & 0x80:
         return 5 if fc & 0x7F in FUNCTION_CODES else 0
+    if fc in (5, 6):  # the echo: a request too
+        return _request_length(head)
     if fc in (15, 16):
         if len(head) < 6:
             return None
         most = _MAX_COIL_WRITE if fc == 15 else MODBUS_MAX_WRITE_COUNT
         return 8 if 1 <= _word(head, 4) <= most else 0
-    if fc not in (*READ_TABLES, 23):  # a single write's echo reads as the request it is
+    if fc not in FUNCTION_CODES:
         return 0
     if len(head) < 3:
         return None
@@ -173,7 +185,7 @@ def _answers(request: _Request, reply: bytes) -> bool:
         return reply[2] == (count + 7) // 8
     if fc in _WORD_READS or fc == 23:
         return reply[2] == 2 * count
-    return reply[:6] == request.frame[:6]  # FC 15, 16: address and quantity
+    return reply[:6] == request.frame[:6]  # FC 5, 6: the echo; FC 15, 16: address, quantity
 
 
 def _confirmed(request: _Request, reply: bytes, time_ns: int) -> list[Seen]:
@@ -184,6 +196,10 @@ def _confirmed(request: _Request, reply: bytes, time_ns: int) -> list[Seen]:
         return [Seen(time_ns, unit, READ_TABLES[fc], address, _bits(reply[3:], count))]
     if fc in _WORD_READS:
         return [Seen(time_ns, unit, READ_TABLES[fc], address, _words(reply[3:]))]
+    if fc == 5:
+        return [Seen(time_ns, unit, RegisterType.COIL, address, (count == 0xFF00,))]
+    if fc == 6:
+        return [Seen(time_ns, unit, RegisterType.HOLDING, address, (count,))]
     if fc == 15:
         return [Seen(time_ns, unit, RegisterType.COIL, address, _bits(data[5:], count))]
     if fc == 16:
@@ -201,10 +217,12 @@ class Sniffer:
     def __init__(self) -> None:
         self._buffer = bytearray()
         self._ends: list[int] = []  # bytes buffered once each chunk had arrived
-        self._stamps: list[tuple[int, int]] = []  # each chunk's (time_ns, clock_ns)
+        # Each chunk's (time_ns, clock_ns, clock its bytes arrived no earlier than).
+        self._stamps: list[tuple[int, int, int]] = []
+        self._fed: int | None = None  # clock of the last feed
         self._pending: _Request | None = None
         self._strays = 0  # bytes dropped since the pending request
-        self.requests = 0  # valid requests heard (a single write's echo counts as one)
+        self.requests = 0  # valid requests heard
         self.replies = 0  # valid replies heard (exceptions included)
         self.other_bytes = 0  # bytes that were part of no frame decoded here
         self.units: set[int] = set()  # units that replied
@@ -213,23 +231,36 @@ class Sniffer:
     def reset(self) -> None:
         """Forget the bytes and the request held (the port was reopened); counts stay."""
         self._buffer.clear()
-        self._ends, self._stamps, self._pending, self._strays = [], [], None, 0
+        self._ends, self._stamps, self._pending, self._strays, self._fed = [], [], None, 0, None
 
-    def feed(self, data: bytes, time_ns: int, clock_ns: int | None = None) -> list[Seen]:
+    def feed(
+        self,
+        data: bytes,
+        time_ns: int,
+        clock_ns: int | None = None,
+        since_ns: int | None = None,
+    ) -> list[Seen]:
         """Take ``data`` received at ``time_ns`` (empty: only the clocks moved).
 
         ``clock_ns``: a monotonic clock for the intervals; default ``time_ns``.
+        ``since_ns``: that clock when ``data`` cannot yet have arrived (the read before
+        this one began); default the feed before this one. It bounds how long ago a
+        request ended even if the reader was stopped in between.
         """
         clock_ns = time_ns if clock_ns is None else clock_ns
+        if since_ns is None:
+            since_ns = clock_ns if self._fed is None else self._fed
         if data:
             self._buffer += data
             self._ends.append(len(self._buffer))
-            self._stamps.append((time_ns, clock_ns))
+            self._stamps.append((time_ns, clock_ns, since_ns))
+        self._fed = clock_ns
         seen: list[Seen] = []
         at = 0
         while at < len(self._buffer):
             idle = clock_ns - self._stamps[-1][1] >= IDLE_NS
-            frame, is_reply, waiting = self._next(at, idle)
+            started = self._stamps[bisect_right(self._ends, at)][1]
+            frame, is_reply, waiting = self._next(at, started, idle)
             if frame is None:
                 if waiting and not idle:
                     break
@@ -239,13 +270,12 @@ class Sniffer:
                 if self._strays > MAX_STRAYS:
                     self._pending = None
                 continue
-            started = self._stamps[bisect_right(self._ends, at)][1]
             ended = self._stamps[bisect_right(self._ends, at + len(frame) - 1)]
             at += len(frame)
             if is_reply:
-                seen += self._reply(frame[:-2], started, ended[0])
+                seen += self._reply(frame, started, ended[0])
             else:
-                self._request(frame[:-2], ended[1])
+                self._request(frame, ended[2])
         if at:
             del self._buffer[:at]
             keep = bisect_right(self._ends, at)
@@ -253,38 +283,56 @@ class Sniffer:
             self._stamps = self._stamps[keep:]
         return seen
 
-    def _next(self, at: int, idle: bool) -> tuple[bytes | None, bool, bool]:
+    def _next(self, at: int, started_ns: int, idle: bool) -> tuple[bytes | None, bool, bool]:
         """(frame at ``at`` or None, it is a reply, more bytes could complete one).
 
-        A whole request is taken at once, even where the bytes read as a reply too. A
-        whole reply waits while its bytes could still turn out to start a request.
+        A whole request is taken at once, never held back for a longer reply. A whole
+        reply waits while its bytes could still turn out to start a request.
         """
         head = bytes(self._buffer[at : at + MAX_FRAME])
         if len(head) < 2:
             return None, False, True
         request, more = _candidate(head, False)
+        reply, more_reply = _candidate(head, True)
+        if request and reply and self._is_reply(request[:-2], reply[:-2], started_ns):
+            return reply, True, False
         if request:
             return request, False, False
-        reply, more_reply = _candidate(head, True)
         if reply and (idle or not more):
             return reply, True, False
         return None, False, more or more_reply
 
-    def _request(self, frame: bytes, clock_ns: int) -> None:
+    def _is_reply(self, request: bytes, reply: bytes, started_ns: int) -> bool:
+        """Bytes that read as ``request`` and as ``reply``: the pending request's reply?
+
+        ``started_ns - since_ns`` is the longest the gap can have been: a reader that
+        was away makes it long, and the bytes a request.
+        """
+        pending = self._pending
+        return (
+            pending is not None
+            and _answers(pending, reply)
+            and started_ns - pending.since_ns <= ECHO_WINDOW_NS
+            # A read repeated byte for byte is the master's retry.
+            and (pending.fc in (5, 6) or request != pending.frame)
+        )
+
+    def _request(self, raw: bytes, since_ns: int) -> None:
         self.requests += 1
         # A broadcast (unit 0) is never answered.
-        self._pending, self._strays = (_Request(clock_ns, frame) if frame[0] else None), 0
+        self._pending, self._strays = (_Request(since_ns, raw) if raw[0] else None), 0
 
-    def _reply(self, frame: bytes, started_ns: int, time_ns: int) -> list[Seen]:
-        """``frame`` (no CRC) heard from ``started_ns`` (clock); its last byte at ``time_ns``."""
+    def _reply(self, raw: bytes, started_ns: int, time_ns: int) -> list[Seen]:
+        """``raw`` (with CRC) heard from ``started_ns`` (clock); its last byte at ``time_ns``."""
         pending, self._pending = self._pending, None
+        frame = raw[:-2]
         self.replies += 1
         self.units.add(frame[0])
         if pending is None or frame[1] & 0x80 or not _answers(pending, frame):
             return []
-        if pending.fc not in (15, 16) and pending.frame.startswith(frame):
-            return []  # the request again, cut short (a write's ack is its start by design)
-        if started_ns - pending.clock_ns > REPLY_WINDOW_NS:
+        if pending.fc not in (5, 6) and pending.raw.startswith(raw):
+            return []  # the request again, cut short: CRC and all, it is the request's start
+        if started_ns - pending.since_ns > REPLY_WINDOW_NS:
             self.late.add(frame[0])
             return []
         return _confirmed(pending, frame, time_ns)

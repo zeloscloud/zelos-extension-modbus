@@ -170,6 +170,36 @@ def test_config_builds_listen_only_connections_and_refuses_sunspec(caplog):
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a pty is the serial port")
+def test_bytes_buffered_before_the_first_read_are_not_timed_as_one_instant():
+    """A write and its retry 150 ms apart, both waiting in the OS when the loop starts."""
+    master, slave = os.openpty()
+    conn = ListenConnection(serial_port=os.ttyname(slave), name="bus")
+    ListenDevice(conn, 1)
+    write = bytes.fromhex("010600100001") + b"\x49\xcf"
+
+    async def run() -> None:
+        assert await conn.ensure_connected()
+        os.write(master, write)
+        await asyncio.sleep(0.15)
+        os.write(master, write)
+        await asyncio.sleep(0.05)
+        conn._running = True
+        task = asyncio.create_task(conn.run_async())
+        await asyncio.sleep(0.3)
+        conn.stop()
+        await task
+
+    loop = asyncio.new_event_loop()
+    try:
+        loop.run_until_complete(run())
+        assert (conn.sniffer.requests, conn.sniffer.replies) == (2, 0)
+    finally:
+        loop.close()
+        os.close(master)
+        os.close(slave)
+
+
+@pytest.mark.skipif(os.name == "nt", reason="a pty is the serial port")
 def test_port_is_read_and_never_written():
     master, slave = os.openpty()
     os.set_blocking(master, False)
