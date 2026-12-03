@@ -8,14 +8,14 @@ Some bytes read as both a request and the reply being waited for: the echo of a
 single write (FC 5, 6) is byte for byte the master sending it again, and a few coil
 replies are shaped like read requests. Timing settles those: a device answers at
 once, a master moves on only after its timeout. Such bytes are the reply if they
-start within ECHO_WINDOW_NS of the request, else a request. Where the reader cannot
+start within the echo window of the request, else a request. Where the reader cannot
 vouch for the timing (it was away longer than the window), they are a request, so a
 value is dropped rather than guessed.
 
-What content and timing cannot rule out: a master whose timeout is shorter than
-ECHO_WINDOW_NS, and a request that goes wholly unheard while the previous request of
-the same shape to that unit is still awaiting its reply (REPLY_WINDOW_NS). In both a
-value is decoded against the wrong request.
+What content and timing cannot rule out: a master whose timeout is shorter than the
+echo window, and a request that goes unheard while the previous request of the same
+shape to that unit is still awaiting its reply (the reply window). In both a value is
+decoded against the wrong request.
 """
 
 from __future__ import annotations
@@ -42,7 +42,6 @@ MAX_STRAYS = 2
 #: Bytes that read as a request too are the reply only if they start within this long
 #: of the request (ns): above a device's turnaround, below a master's timeout.
 ECHO_WINDOW_NS = 100_000_000
-# Both windows are the defaults of ``Sniffer``'s settings.
 #: A started frame with no byte for this long is abandoned (ns): one stray byte
 #: must not hold up a slow bus.
 IDLE_NS = 100_000_000
@@ -221,9 +220,11 @@ class Sniffer:
         echo_window_ns: int = ECHO_WINDOW_NS,
         single_writes: bool = True,
     ) -> None:
-        """``single_writes`` off: an FC 5/6 echo is never taken for a confirmation."""
+        """The windows default to REPLY_WINDOW_NS and ECHO_WINDOW_NS; the echo window is
+        never longer than the reply window. ``single_writes`` off: an FC 5/6 echo is
+        never taken for a confirmation."""
         self.reply_window_ns = reply_window_ns
-        self.echo_window_ns = echo_window_ns
+        self.echo_window_ns = min(echo_window_ns, reply_window_ns)
         self.single_writes = single_writes
         self._buffer = bytearray()
         self._ends: list[int] = []  # bytes buffered once each chunk had arrived

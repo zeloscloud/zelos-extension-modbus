@@ -398,7 +398,7 @@
         "listen_reply_window": {
           "type": "number",
           "title": "Listen Only: Reply Window (seconds)",
-          "description": "Listen-only connections: a reply is decoded only if it starts within this long of its request. Later replies are not decoded (logged once per unit): past this, a reply could belong to a request that went unheard.",
+          "description": "Listen-only connections: a reply is decoded only if it starts within this long of its request. Later replies are not decoded (logged once per unit). Longer is not safer: if a request goes unheard, its reply is decoded against the request before it for this long.",
           "default": 0.5,
           "minimum": 0.1,
           "maximum": 30.0
@@ -406,7 +406,7 @@
         "listen_echo_window": {
           "type": "number",
           "title": "Listen Only: Echo Window (seconds)",
-          "description": "Listen-only connections: a single write's echo (FC 5, 6) is byte for byte the master sending the write again. It counts as the device's confirmation only if it starts within this long of the write, as a retry otherwise. Keep it above the devices' response time and below the master's timeout.",
+          "description": "Listen-only connections: a single write's echo (FC 5, 6) is byte for byte the master sending the write again. It counts as the device's confirmation only if it starts within this long of the write, as a retry otherwise. The same window settles a coil reply shaped like a read request. Keep it above the devices' response time and below the master's timeout. Never longer than the Reply Window.",
           "default": 0.1,
           "minimum": 0.05,
           "maximum": 5.0
