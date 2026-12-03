@@ -158,8 +158,12 @@ def test_auto_configure_leaves_a_listen_only_connection_as_it_is():
 
 def test_config_builds_listen_only_connections_and_refuses_sunspec(caplog):
     conn = {**LISTENING, "devices": [{"unit_id": 3}]}
-    (built,) = _create_connections({"connections": [conn]}, {})
+    advanced = {"listen_reply_window": 2, "listen_echo_window": 0.2, "listen_single_writes": False}
+    (built,) = _create_connections({"connections": [conn]}, advanced)
     assert isinstance(built, ListenConnection) and isinstance(built.devices[0], ListenDevice)
+    sniffer = built.sniffer
+    tuned = (sniffer.reply_window_ns, sniffer.echo_window_ns, sniffer.single_writes)
+    assert tuned == (2_000_000_000, 200_000_000, False)
     assert not hasattr(built, "request")
     polling = {"transport": "rtu", "serial_port": "/dev/ttyLISTEN", "name": "plc", "devices": [{}]}
     with pytest.raises(SystemExit):  # one port, a listener and a master

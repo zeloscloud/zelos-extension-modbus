@@ -83,6 +83,9 @@ Applies to every connection and device; a register map `device` block overrides 
 | `max_read_gap` | `0` | Max unmapped registers bridged within a block |
 | `write_mode` | `auto` | `auto` (FC 6 single / FC 16 multi) or `fc16` |
 | `allow_raw_writes` | off | Enable the raw write actions; read-only map addresses stay refused |
+| `listen_reply_window` | `0.5` | [Listen only](#listen-only): seconds within which a reply must start after its request |
+| `listen_echo_window` | `0.1` | Listen only: seconds within which a single write's echo counts as its confirmation |
+| `listen_single_writes` | on | Listen only: trace single writes (FC 5, 6) confirmed by their echo |
 
 Serial/USB troubleshooting: [DEBUG.md](DEBUG.md); settings and wiring checks: [Linux RTU](howto/debug/linux-rtu.md).
 
@@ -113,8 +116,8 @@ For a 2-wire RS485 bus that already has a master. With Listen Only on, the conne
 
 - A device is a unit ID and, optionally, a register map file. Mapped registers decode as usual; any other address the master touches traces as a [raw register](#raw-registers). A register only partly covered by one of the master's requests is not decoded.
 - Values arrive at the master's pace. Rate, timeout and the other polling settings do not apply, and SunSpec discovery and auto-scan are not available.
-- Reads (FC 1-4, 23) and writes (FC 5, 6, 15, 16, 23) are traced as the device confirms them. A single write's echo (FC 5, 6) is byte for byte the master sending it again: it counts as the confirmation when it follows within 0.1 s, as a retry otherwise. The same timing settles a coil reply that could be read as a request.
-- A reply that starts more than 0.5 s after its request is not decoded (logged once per unit). A master that sends its next frame less than 0.1 s after an unanswered request can have that frame taken for the reply.
+- Reads (FC 1-4, 23) and writes (FC 5, 6, 15, 16, 23) are traced as the device confirms them. A single write's echo (FC 5, 6) is byte for byte the master sending it again: it counts as the confirmation when it follows within `listen_echo_window` (0.1 s), as a retry otherwise. Keep that window above the devices' response time and below the master's timeout, or turn `listen_single_writes` off. The same timing settles a coil reply that could be read as a request.
+- A reply that starts more than `listen_reply_window` (0.5 s) after its request is not decoded (logged once per unit).
 - Actions that send a request are refused on these devices, and Scan Device, Verify Map and Auto-configure leave the port alone; `get_snapshot` returns the last values heard.
 - Event `<connection>/listen_only` logs `requests`, `replies` and `other_bytes` heard every 10 s. Requests without replies: the device is off, at another unit ID or miswired. Only other bytes: wrong baudrate, data format or A/B polarity, or function codes that are not decoded. All zero: nothing reaches the adapter.
 

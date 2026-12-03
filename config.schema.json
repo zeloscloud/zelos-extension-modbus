@@ -394,6 +394,29 @@
           "description": "Let Write Single Register, Write Registers and Write Coil write any address, bypassing the register map. Off: only registers a map marks writable can be written (by name). On: addresses the map marks read-only are still refused.",
           "default": false,
           "ui:widget": "toggle"
+        },
+        "listen_reply_window": {
+          "type": "number",
+          "title": "Listen Only: Reply Window (seconds)",
+          "description": "Listen-only connections: a reply is decoded only if it starts within this long of its request. Later replies are not decoded (logged once per unit): past this, a reply could belong to a request that went unheard.",
+          "default": 0.5,
+          "minimum": 0.1,
+          "maximum": 30.0
+        },
+        "listen_echo_window": {
+          "type": "number",
+          "title": "Listen Only: Echo Window (seconds)",
+          "description": "Listen-only connections: a single write's echo (FC 5, 6) is byte for byte the master sending the write again. It counts as the device's confirmation only if it starts within this long of the write, as a retry otherwise. Keep it above the devices' response time and below the master's timeout.",
+          "default": 0.1,
+          "minimum": 0.05,
+          "maximum": 5.0
+        },
+        "listen_single_writes": {
+          "type": "boolean",
+          "title": "Listen Only: Trace Single Writes",
+          "description": "Listen-only connections: trace a single write (FC 5, 6) when its echo follows within the Echo Window. Off: single writes are never traced; the value shows when the master next reads the register.",
+          "default": true,
+          "ui:widget": "toggle"
         }
       },
       "additionalProperties": false,
