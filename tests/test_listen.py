@@ -171,6 +171,9 @@ def test_config_builds_listen_only_connections_and_refuses_sunspec(caplog):
     conn["devices"] = [{"register_map": "sunspec"}]
     with pytest.raises(SystemExit):
         _create_connections({"connections": [conn]}, {})
+    conn["devices"] = [{"register_map": "library", "device_map": "victron/gx_system"}]
+    (built,) = _create_connections({"connections": [conn]}, {})
+    assert built.devices[0].register_map.events  # a bundled map needs no request
 
 
 @pytest.mark.skipif(os.name == "nt", reason="a pty is the serial port")
