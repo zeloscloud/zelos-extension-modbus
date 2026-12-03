@@ -1,0 +1,998 @@
+{
+  "name": "victron_gx_battery",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.battery. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Dc": [
+      {
+        "name": "0_Power",
+        "address": 256,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Battery power"
+      },
+      {
+        "name": "0_Voltage",
+        "address": 259,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "1_Voltage",
+        "address": 260,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Starter battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 261,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Current. Postive: battery begin charged. Negative: battery being discharged"
+      },
+      {
+        "name": "0_Temperature",
+        "address": 262,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Battery temperature. In degrees Celsius"
+      },
+      {
+        "name": "0_MidVoltage",
+        "address": 263,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Mid-point voltage of the battery bank"
+      },
+      {
+        "name": "0_MidVoltageDeviation",
+        "address": 264,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Mid-point deviation of the battery bank"
+      }
+    ],
+    "battery": [
+      {
+        "name": "Soc",
+        "address": 266,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "State of charge"
+      },
+      {
+        "name": "TimeToGo",
+        "address": 303,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "s",
+        "description": "Time to go. Special value: 0 = charging. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "Soh",
+        "address": 304,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "State of health. Not supported by all Victron products. Supported by third-party CAN.Bus batteries and Lynx NG."
+      },
+      {
+        "name": "Capacity",
+        "address": 309,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "Ah",
+        "description": "Capacity"
+      },
+      {
+        "name": "ConsumedAmphours",
+        "address": 330,
+        "datatype": "uint32",
+        "scale": -1.0,
+        "unit": "Ah",
+        "description": "Consumed Amphours. 32-bit compliment to register 265."
+      },
+      {
+        "name": "State",
+        "address": 1282,
+        "datatype": "uint16",
+        "values": {
+          "0": "Initializing (Wait start)",
+          "1": "Initializing (before boot)",
+          "2": "Initializing (Before boot delay)",
+          "3": "Initializing (Wait boot)",
+          "4": "Initializing",
+          "5": "Initializing (Measure battery voltage)",
+          "6": "Initializing (Calculate battery voltage)",
+          "7": "Initializing (Wait bus voltage)",
+          "8": "Initializing (Wait for lynx shunt)",
+          "9": "Running",
+          "10": "Error",
+          "11": "Unused",
+          "12": "Shutdown",
+          "13": "Slave updating",
+          "14": "Standby",
+          "15": "Going to run",
+          "16": "Per-charging",
+          "17": "Contactor check"
+        },
+        "description": "State"
+      },
+      {
+        "name": "ErrorCode",
+        "address": 1283,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery initialization error",
+          "2": "No batteries connected",
+          "3": "Unknown battery connected",
+          "4": "Different battery type",
+          "5": "Number of batteries incorrect",
+          "6": "Lynx Shunt not found",
+          "7": "Battery measure error",
+          "8": "Internal calculation error",
+          "9": "Batteries in series not ok",
+          "10": "Number of batteries incorrect",
+          "11": "Hardware error",
+          "12": "Watchdog error",
+          "13": "Over voltage",
+          "14": "Under voltage",
+          "15": "Over temperature",
+          "16": "Under temperature",
+          "17": "Hardware fault",
+          "18": "Standby shutdown",
+          "19": "Pre-charge charge error",
+          "20": "Safety contactor check error",
+          "21": "Pre-charge discharge error",
+          "22": "ADC error",
+          "23": "Slave error",
+          "24": "Slave warning",
+          "25": "Pre-charge error",
+          "26": "Safety contactor error",
+          "27": "Over current",
+          "28": "Slave update failed",
+          "29": "Slave update unavailable"
+        },
+        "description": "Error"
+      },
+      {
+        "name": "SystemSwitch",
+        "address": 1284,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "System-switch"
+      },
+      {
+        "name": "Balancing",
+        "address": 1285,
+        "datatype": "uint16",
+        "values": {
+          "0": "Inactive",
+          "1": "Active"
+        },
+        "description": "Balancing"
+      },
+      {
+        "name": "Mode",
+        "address": 1322,
+        "datatype": "uint16",
+        "values": {
+          "3": "On",
+          "252": "Standby"
+        },
+        "description": "Mode"
+      },
+      {
+        "name": "ConnectionInformation",
+        "address": 1328,
+        "datatype": "string",
+        "length": 8,
+        "description": "Connection information. Information from a managed battery about alternate connection information, such as a URL or IP address."
+      },
+      {
+        "name": "CustomName",
+        "address": 1336,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Info": [
+      {
+        "name": "MaxChargeVoltage",
+        "address": 305,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Max charge voltage. Not supported by all Victron products. Supported by third-party CAN.Bus batteries and Lynx NG."
+      },
+      {
+        "name": "BatteryLowVoltage",
+        "address": 306,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Min discharge voltage. Not supported by all Victron products. Supported by third-party CAN.Bus batteries and Lynx NG."
+      },
+      {
+        "name": "MaxChargeCurrent",
+        "address": 307,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Max charge current. Not supported by all Victron products. Supported by third-party CAN.Bus batteries and Lynx NG."
+      },
+      {
+        "name": "MaxDischargeCurrent",
+        "address": 308,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Max discharge current. Not supported by all Victron products. Supported by third-party CAN.Bus batteries and Lynx NG."
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "LowVoltage",
+        "address": 268,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low voltage alarm"
+      },
+      {
+        "name": "HighVoltage",
+        "address": 269,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High voltage alarm"
+      },
+      {
+        "name": "LowStarterVoltage",
+        "address": 270,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low starter-voltage alarm"
+      },
+      {
+        "name": "HighStarterVoltage",
+        "address": 271,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High starter-voltage alarm"
+      },
+      {
+        "name": "LowSoc",
+        "address": 272,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low State-of-charge alarm"
+      },
+      {
+        "name": "LowTemperature",
+        "address": 273,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low temperature alarm"
+      },
+      {
+        "name": "HighTemperature",
+        "address": 274,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High temperature alarm"
+      },
+      {
+        "name": "MidVoltage",
+        "address": 275,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Mid-voltage alarm"
+      },
+      {
+        "name": "FuseBlown",
+        "address": 278,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Fuse blown alarm"
+      },
+      {
+        "name": "HighInternalTemperature",
+        "address": 279,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High internal-temperature alarm"
+      },
+      {
+        "name": "HighChargeCurrent",
+        "address": 320,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High charge current alarm"
+      },
+      {
+        "name": "HighDischargeCurrent",
+        "address": 321,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High discharge current alarm"
+      },
+      {
+        "name": "CellImbalance",
+        "address": 322,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Cell imbalance alarm"
+      },
+      {
+        "name": "InternalFailure",
+        "address": 323,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Internal failure alarm"
+      },
+      {
+        "name": "HighChargeTemperature",
+        "address": 324,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High charge temperature alarm"
+      },
+      {
+        "name": "LowChargeTemperature",
+        "address": 325,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low charge temperature alarm"
+      },
+      {
+        "name": "LowCellVoltage",
+        "address": 326,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Almost discharged",
+          "2": "Alarm"
+        },
+        "description": "Low cell voltage alarm"
+      },
+      {
+        "name": "BmsCable",
+        "address": 327,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "BMS Cable alarm. Supported only by Lynx BMS"
+      },
+      {
+        "name": "Contactor",
+        "address": 328,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "BMS contactor resistance alarm. Supported only by Lynx BMS"
+      },
+      {
+        "name": "HighCurrent",
+        "address": 329,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "BMS High current alarm. Supported only by Lynx BMS"
+      }
+    ],
+    "Relay": [
+      {
+        "name": "0_State",
+        "address": 280,
+        "datatype": "uint16",
+        "values": {
+          "0": "Open",
+          "1": "Closed"
+        },
+        "description": "Relay status. Not supported by CAN.Bus BMS batteries."
+      }
+    ],
+    "History": [
+      {
+        "name": "DeepestDischarge",
+        "address": 281,
+        "datatype": "uint16",
+        "scale": -0.1,
+        "unit": "Ah",
+        "description": "Deepest discharge. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "LastDischarge",
+        "address": 282,
+        "datatype": "uint16",
+        "scale": -0.1,
+        "unit": "Ah",
+        "description": "Last discharge. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "AverageDischarge",
+        "address": 283,
+        "datatype": "uint16",
+        "scale": -0.1,
+        "unit": "Ah",
+        "description": "Average discharge. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "ChargeCycles",
+        "address": 284,
+        "datatype": "uint16",
+        "description": "Charge cycles. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "FullDischarges",
+        "address": 285,
+        "datatype": "uint16",
+        "description": "Full discharges. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "TotalAhDrawn",
+        "address": 286,
+        "datatype": "uint16",
+        "scale": -0.1,
+        "unit": "Ah",
+        "description": "Total Ah drawn. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "MinimumVoltage",
+        "address": 287,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Minimum voltage. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "MaximumVoltage",
+        "address": 288,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Maximum voltage. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "TimeSinceLastFullCharge",
+        "address": 289,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "s",
+        "description": "Time since last full charge. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "AutomaticSyncs",
+        "address": 290,
+        "datatype": "uint16",
+        "description": "Automatic syncs. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "LowVoltageAlarms",
+        "address": 291,
+        "datatype": "uint16",
+        "description": "Low voltage alarms. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "HighVoltageAlarms",
+        "address": 292,
+        "datatype": "uint16",
+        "description": "High voltage alarms. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "LowStarterVoltageAlarms",
+        "address": 293,
+        "datatype": "uint16",
+        "description": "Low starter voltage alarms. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "HighStarterVoltageAlarms",
+        "address": 294,
+        "datatype": "uint16",
+        "description": "High starter voltage alarms. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "MinimumStarterVoltage",
+        "address": 295,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Minimum starter voltage. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "MaximumStarterVoltage",
+        "address": 296,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Maximum starter voltage. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "DischargedEnergy",
+        "address": 301,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Discharged Energy. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "ChargedEnergy",
+        "address": 302,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Charged Energy. Not supported by CAN.Bus BMS batteries."
+      },
+      {
+        "name": "MinimumCellVoltage",
+        "address": 1300,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "History; Min cell-voltage"
+      },
+      {
+        "name": "MaximumCellVoltage",
+        "address": 1301,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "History; Max cell-voltage"
+      }
+    ],
+    "System": [
+      {
+        "name": "MinCellTemperature",
+        "address": 318,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Minimum cell temperature"
+      },
+      {
+        "name": "MaxCellTemperature",
+        "address": 319,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Maximum cell temperature"
+      },
+      {
+        "name": "NrOfBatteries",
+        "address": 1286,
+        "datatype": "uint16",
+        "description": "System; number of batteries"
+      },
+      {
+        "name": "BatteriesParallel",
+        "address": 1287,
+        "datatype": "uint16",
+        "description": "System; batteries parallel"
+      },
+      {
+        "name": "BatteriesSeries",
+        "address": 1288,
+        "datatype": "uint16",
+        "description": "System; batteries series"
+      },
+      {
+        "name": "NrOfCellsPerBattery",
+        "address": 1289,
+        "datatype": "uint16",
+        "description": "System; number of cells per battery"
+      },
+      {
+        "name": "MinCellVoltage",
+        "address": 1290,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "System; minimum cell voltage"
+      },
+      {
+        "name": "MaxCellVoltage",
+        "address": 1291,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "System; maximum cell voltage"
+      },
+      {
+        "name": "NrOfModulesOffline",
+        "address": 1302,
+        "datatype": "uint16",
+        "description": "System; number of modules offline"
+      },
+      {
+        "name": "NrOfModulesOnline",
+        "address": 1303,
+        "datatype": "uint16",
+        "description": "System; number of modules online"
+      },
+      {
+        "name": "NrOfModulesBlockingCharge",
+        "address": 1304,
+        "datatype": "uint16",
+        "description": "System; number of modules blocking charge"
+      },
+      {
+        "name": "NrOfModulesBlockingDischarge",
+        "address": 1305,
+        "datatype": "uint16",
+        "description": "System; number of modules blocking discharge"
+      },
+      {
+        "name": "MinVoltageCellId",
+        "address": 1306,
+        "datatype": "string",
+        "length": 4,
+        "description": "System; ID of module with lowest cell voltage"
+      },
+      {
+        "name": "MaxVoltageCellId",
+        "address": 1310,
+        "datatype": "string",
+        "length": 4,
+        "description": "System; ID of module with highest cell voltage"
+      },
+      {
+        "name": "MinTemperatureCellId",
+        "address": 1314,
+        "datatype": "string",
+        "length": 4,
+        "description": "System; ID of module with lowest cell temperature"
+      },
+      {
+        "name": "MaxTemperatureCellId",
+        "address": 1318,
+        "datatype": "string",
+        "length": 4,
+        "description": "System; ID of module with highest cell temperature"
+      }
+    ],
+    "Diagnostics": [
+      {
+        "name": "LastErrors_1_Time",
+        "address": 310,
+        "datatype": "int32",
+        "description": "Diagnostics; 1st last error timestamp"
+      },
+      {
+        "name": "LastErrors_2_Time",
+        "address": 312,
+        "datatype": "int32",
+        "description": "Diagnostics; 2nd last error timestamp"
+      },
+      {
+        "name": "LastErrors_3_Time",
+        "address": 314,
+        "datatype": "int32",
+        "description": "Diagnostics; 3rd last error timestamp"
+      },
+      {
+        "name": "LastErrors_4_Time",
+        "address": 316,
+        "datatype": "int32",
+        "description": "Diagnostics; 4th last error timestamp"
+      },
+      {
+        "name": "ShutDownsDueError",
+        "address": 1292,
+        "datatype": "uint16",
+        "description": "Diagnostics; shutdowns due to error"
+      },
+      {
+        "name": "LastErrors_1_Error",
+        "address": 1293,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery initialization error",
+          "2": "No batteries connected",
+          "3": "Unknown battery connected",
+          "4": "Different battery type",
+          "5": "Number of batteries incorrect",
+          "6": "Lynx Shunt not found",
+          "7": "Battery measure error",
+          "8": "Internal calculation error",
+          "9": "Batteries in series not ok",
+          "10": "Number of batteries incorrect",
+          "11": "Hardware error",
+          "12": "Watchdog error",
+          "13": "Over voltage",
+          "14": "Under voltage",
+          "15": "Over temperature",
+          "16": "Under temperature",
+          "17": "Hardware fault",
+          "18": "Standby shutdown",
+          "19": "Pre-charge charge error",
+          "20": "Safety contactor check error",
+          "21": "Pre-charge discharge error",
+          "22": "ADC error",
+          "23": "Slave error",
+          "24": "Slave warning",
+          "25": "Pre-charge error",
+          "26": "Safety contactor error",
+          "27": "Over current",
+          "28": "Slave update failed",
+          "29": "Slave update unavailable"
+        },
+        "description": "Diagnostics; 1st last error"
+      },
+      {
+        "name": "LastErrors_2_Error",
+        "address": 1294,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery initialization error",
+          "2": "No batteries connected",
+          "3": "Unknown battery connected",
+          "4": "Different battery type",
+          "5": "Number of batteries incorrect",
+          "6": "Lynx Shunt not found",
+          "7": "Battery measure error",
+          "8": "Internal calculation error",
+          "9": "Batteries in series not ok",
+          "10": "Number of batteries incorrect",
+          "11": "Hardware error",
+          "12": "Watchdog error",
+          "13": "Over voltage",
+          "14": "Under voltage",
+          "15": "Over temperature",
+          "16": "Under temperature",
+          "17": "Hardware fault",
+          "18": "Standby shutdown",
+          "19": "Pre-charge charge error",
+          "20": "Safety contactor check error",
+          "21": "Pre-charge discharge error",
+          "22": "ADC error",
+          "23": "Slave error",
+          "24": "Slave warning",
+          "25": "Pre-charge error",
+          "26": "Safety contactor error",
+          "27": "Over current",
+          "28": "Slave update failed",
+          "29": "Slave update unavailable"
+        },
+        "description": "Diagnostics; 2nd last error"
+      },
+      {
+        "name": "LastErrors_3_Error",
+        "address": 1295,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery initialization error",
+          "2": "No batteries connected",
+          "3": "Unknown battery connected",
+          "4": "Different battery type",
+          "5": "Number of batteries incorrect",
+          "6": "Lynx Shunt not found",
+          "7": "Battery measure error",
+          "8": "Internal calculation error",
+          "9": "Batteries in series not ok",
+          "10": "Number of batteries incorrect",
+          "11": "Hardware error",
+          "12": "Watchdog error",
+          "13": "Over voltage",
+          "14": "Under voltage",
+          "15": "Over temperature",
+          "16": "Under temperature",
+          "17": "Hardware fault",
+          "18": "Standby shutdown",
+          "19": "Pre-charge charge error",
+          "20": "Safety contactor check error",
+          "21": "Pre-charge discharge error",
+          "22": "ADC error",
+          "23": "Slave error",
+          "24": "Slave warning",
+          "25": "Pre-charge error",
+          "26": "Safety contactor error",
+          "27": "Over current",
+          "28": "Slave update failed",
+          "29": "Slave update unavailable"
+        },
+        "description": "Diagnostics; 3rd last error"
+      },
+      {
+        "name": "LastErrors_4_Error",
+        "address": 1296,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "Battery initialization error",
+          "2": "No batteries connected",
+          "3": "Unknown battery connected",
+          "4": "Different battery type",
+          "5": "Number of batteries incorrect",
+          "6": "Lynx Shunt not found",
+          "7": "Battery measure error",
+          "8": "Internal calculation error",
+          "9": "Batteries in series not ok",
+          "10": "Number of batteries incorrect",
+          "11": "Hardware error",
+          "12": "Watchdog error",
+          "13": "Over voltage",
+          "14": "Under voltage",
+          "15": "Over temperature",
+          "16": "Under temperature",
+          "17": "Hardware fault",
+          "18": "Standby shutdown",
+          "19": "Pre-charge charge error",
+          "20": "Safety contactor check error",
+          "21": "Pre-charge discharge error",
+          "22": "ADC error",
+          "23": "Slave error",
+          "24": "Slave warning",
+          "25": "Pre-charge error",
+          "26": "Safety contactor error",
+          "27": "Over current",
+          "28": "Slave update failed",
+          "29": "Slave update unavailable"
+        },
+        "description": "Diagnostics; 4th last error"
+      }
+    ],
+    "Io": [
+      {
+        "name": "AllowToCharge",
+        "address": 1297,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "IO; allow to charge"
+      },
+      {
+        "name": "AllowToDischarge",
+        "address": 1298,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "IO; allow to discharge"
+      },
+      {
+        "name": "ExternalRelay",
+        "address": 1299,
+        "datatype": "uint16",
+        "values": {
+          "0": "Inactive",
+          "1": "Active"
+        },
+        "description": "IO; external relay"
+      }
+    ],
+    "Balancer": [
+      {
+        "name": "Status",
+        "address": 1323,
+        "datatype": "uint16",
+        "values": {
+          "0": "Unknown",
+          "1": "Balanced",
+          "2": "Balancing",
+          "3": "Cell imbalance"
+        },
+        "description": "Balancer status"
+      }
+    ],
+    "Errors": [
+      {
+        "name": "SmartLithium_Communication",
+        "address": 1324,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Error"
+        },
+        "description": "SmartLithium error flag: Communication"
+      },
+      {
+        "name": "SmartLithium_Voltage",
+        "address": 1325,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Error"
+        },
+        "description": "SmartLithium error flag: Voltage"
+      },
+      {
+        "name": "SmartLithium_NrOfBatteries",
+        "address": 1326,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Error"
+        },
+        "description": "SmartLithium error flag: Battery number"
+      },
+      {
+        "name": "SmartLithium_InvalidConfiguration",
+        "address": 1327,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Error"
+        },
+        "description": "SmartLithium error flag: Invalid configuration"
+      }
+    ]
+  }
+}

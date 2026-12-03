@@ -1,0 +1,972 @@
+{
+  "name": "schneider_pm8000",
+  "description": "Schneider Electric PowerLogic PM8000 series power meter (Modbus TCP/RTU, default Modbus map). Generated from PM8000_Modbus_Map.xlsx (Release 1 FW (release tag TBD)), https://download.schneider-electric.com/files?p_Doc_Ref=PM8000_Modbus_Map (sha256 cf7c3de36856). Word order and reserved-register values from 'PowerLogic PM8000 series User manual', 7EN02-0336-12, 03/2026, https://download.schneider-electric.com/files?p_Doc_Ref=7EN02-0336 (sha256 d964738c58a2). 'This guide and its content are protected under applicable copyright laws and furnished for informational use only.' (Schneider Electric). Read-only.",
+  "device": {
+    "address_base": 1,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Config": [
+      {
+        "name": "Meter_Name",
+        "address": 30,
+        "datatype": "string",
+        "length": 20,
+        "description": "Meter Name (DeviceName)"
+      },
+      {
+        "name": "Meter_Model",
+        "address": 50,
+        "datatype": "string",
+        "length": 20,
+        "description": "Meter Model (DeviceType)"
+      },
+      {
+        "name": "Current_Version",
+        "address": 1717,
+        "datatype": "string",
+        "length": 6,
+        "description": "Current Version (Revision)"
+      }
+    ],
+    "Measurements": [
+      {
+        "name": "Current_A",
+        "address": 3000,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current A (I a)"
+      },
+      {
+        "name": "Current_B",
+        "address": 3002,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current B (I b)"
+      },
+      {
+        "name": "Current_C",
+        "address": 3004,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current C (I c)"
+      },
+      {
+        "name": "Current_N",
+        "address": 3006,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current N (I 4)"
+      },
+      {
+        "name": "Current_G",
+        "address": 3008,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current G (I 5)"
+      },
+      {
+        "name": "Current_Avg",
+        "address": 3010,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current Avg (I avg)"
+      },
+      {
+        "name": "Current_Unbalance_Worst",
+        "address": 3018,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Current Unbalance Worst (I unbal)"
+      },
+      {
+        "name": "Voltage_A-B",
+        "address": 3020,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage A-B (Vll ab)"
+      },
+      {
+        "name": "Voltage_B-C",
+        "address": 3022,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage B-C (Vll bc)"
+      },
+      {
+        "name": "Voltage_C-A",
+        "address": 3024,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage C-A (Vll ca)"
+      },
+      {
+        "name": "Voltage_L-L_Avg",
+        "address": 3026,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage L-L Avg (Vll avg)"
+      },
+      {
+        "name": "Voltage_A-N",
+        "address": 3028,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage A-N (Vln a)"
+      },
+      {
+        "name": "Voltage_B-N",
+        "address": 3030,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage B-N (Vln b)"
+      },
+      {
+        "name": "Voltage_C-N",
+        "address": 3032,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage C-N (Vln c)"
+      },
+      {
+        "name": "Voltage_L-N_Avg",
+        "address": 3036,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "V",
+        "description": "Voltage L-N Avg (Vln avg)"
+      },
+      {
+        "name": "Voltage_Unbalance_L-N_Worst",
+        "address": 3052,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Voltage Unbalance L-N Worst (V unbal)"
+      },
+      {
+        "name": "Active_Power_A",
+        "address": 3054,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power A (kW a)"
+      },
+      {
+        "name": "Active_Power_B",
+        "address": 3056,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power B (kW b)"
+      },
+      {
+        "name": "Active_Power_C",
+        "address": 3058,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power C (kW c)"
+      },
+      {
+        "name": "Active_Power_Total",
+        "address": 3060,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power Total (kW tot)"
+      },
+      {
+        "name": "Reactive_Power_A",
+        "address": 3062,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power A (kVAR a)"
+      },
+      {
+        "name": "Reactive_Power_B",
+        "address": 3064,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power B (kVAR b)"
+      },
+      {
+        "name": "Reactive_Power_C",
+        "address": 3066,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power C (kVAR c)"
+      },
+      {
+        "name": "Reactive_Power_Total",
+        "address": 3068,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power Total (kVAR tot)"
+      },
+      {
+        "name": "Apparent_Power_A",
+        "address": 3070,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power A (kVA a)"
+      },
+      {
+        "name": "Apparent_Power_B",
+        "address": 3072,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power B (kVA b)"
+      },
+      {
+        "name": "Apparent_Power_C",
+        "address": 3074,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power C (kVA c)"
+      },
+      {
+        "name": "Apparent_Power_Total",
+        "address": 3076,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power Total (kVA tot)"
+      },
+      {
+        "name": "Frequency",
+        "address": 3110,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "Hz",
+        "description": "Frequency (Freq)"
+      },
+      {
+        "name": "Current_Capacity_A",
+        "address": 3136,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Current Capacity A (I a capacity)"
+      },
+      {
+        "name": "Current_Capacity_B",
+        "address": 3138,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Current Capacity B (I b capacity)"
+      },
+      {
+        "name": "Current_Capacity_C",
+        "address": 3140,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Current Capacity C (I c capacity)"
+      },
+      {
+        "name": "Current_Capacity_avg",
+        "address": 3142,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Current Capacity avg (I avg capacity)"
+      },
+      {
+        "name": "Power_Factor_A",
+        "address": 3144,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor A (PF sign a)"
+      },
+      {
+        "name": "Power_Factor_B",
+        "address": 3146,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor B (PF sign b)"
+      },
+      {
+        "name": "Power_Factor_C",
+        "address": 3148,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor C (PF sign c)"
+      },
+      {
+        "name": "Power_Factor_Total",
+        "address": 3150,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor Total (PF sign tot)"
+      },
+      {
+        "name": "Displacement_Power_Factor_A",
+        "address": 3152,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Displacement Power Factor A (Dsplcmnt PF 1)"
+      },
+      {
+        "name": "Displacement_Power_Factor_B",
+        "address": 3154,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Displacement Power Factor B (Dsplcmnt PF 2)"
+      },
+      {
+        "name": "Displacement_Power_Factor_C",
+        "address": 3156,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Displacement Power Factor C (Dsplcmnt PF 3)"
+      },
+      {
+        "name": "Displacement_Power_Factor_Total",
+        "address": 3158,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Displacement Power Factor Total (Dsplcmnt PF tot)"
+      },
+      {
+        "name": "Power_Factor_A_Lagging",
+        "address": 3160,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor A Lagging (PF lag a)"
+      },
+      {
+        "name": "Power_Factor_A_Leading",
+        "address": 3162,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor A Leading (PF lead a)"
+      },
+      {
+        "name": "Power_Factor_B_Lagging",
+        "address": 3164,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor B Lagging (PF lag b)"
+      },
+      {
+        "name": "Power_Factor_B_Leading",
+        "address": 3166,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor B Leading (PF lead b)"
+      },
+      {
+        "name": "Power_Factor_C_Lagging",
+        "address": 3168,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor C Lagging (PF lag c)"
+      },
+      {
+        "name": "Power_Factor_C_Leading",
+        "address": 3170,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor C Leading (PF lead c)"
+      },
+      {
+        "name": "Power_Factor_Lagging",
+        "address": 3172,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor Lagging (PF lag tot)"
+      },
+      {
+        "name": "Power_Factor_Leading",
+        "address": 3174,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Power Factor Leading (PF lead tot)"
+      }
+    ],
+    "Energy": [
+      {
+        "name": "Active_Energy_Delivered_Into_Load",
+        "address": 3204,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "Wh",
+        "description": "Active Energy Delivered (Into Load) (kWh del)"
+      },
+      {
+        "name": "Active_Energy_Received_Out_of_Load",
+        "address": 3208,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "Wh",
+        "description": "Active Energy Received (Out of Load) (kWh rec)"
+      },
+      {
+        "name": "Active_Energy_Delivered_plus_Received",
+        "address": 3212,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "Wh",
+        "description": "Active Energy Delivered + Received (kWh del+rec)"
+      },
+      {
+        "name": "Active_Energy_Delivered-_Received",
+        "address": 3216,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "Wh",
+        "description": "Active Energy Delivered- Received (kWh del-rec)"
+      },
+      {
+        "name": "Reactive_Energy_Delivered",
+        "address": 3220,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "varh",
+        "description": "Reactive Energy Delivered (kVARh del)"
+      },
+      {
+        "name": "Reactive_Energy_Received",
+        "address": 3224,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "varh",
+        "description": "Reactive Energy Received (kVARh rec)"
+      },
+      {
+        "name": "Reactive_Energy_Delivered_plus_Received",
+        "address": 3228,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "varh",
+        "description": "Reactive Energy Delivered + Received (kVARh del+rec)"
+      },
+      {
+        "name": "Reactive_Energy_Delivered_-_Received",
+        "address": 3232,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "varh",
+        "description": "Reactive Energy Delivered - Received (kVARh del-rec)"
+      },
+      {
+        "name": "Apparent_Energy_Delivered",
+        "address": 3236,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "VAh",
+        "description": "Apparent Energy Delivered (kVAh del)"
+      },
+      {
+        "name": "Apparent_Energy_Received",
+        "address": 3240,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "VAh",
+        "description": "Apparent Energy Received (kVAh rec)"
+      },
+      {
+        "name": "Apparent_Energy_Delivered_plus_Received",
+        "address": 3244,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "VAh",
+        "description": "Apparent Energy Delivered + Received (kVAh del+rec)"
+      },
+      {
+        "name": "Apparent_Energy_Delivered_-_Received",
+        "address": 3248,
+        "datatype": "int64",
+        "invalid": [
+          9223372036854775808
+        ],
+        "unit": "VAh",
+        "description": "Apparent Energy Delivered - Received (kVAh del-rec)"
+      }
+    ],
+    "Demand": [
+      {
+        "name": "Current_A_Last_Demand",
+        "address": 29884,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current A Last Demand (I a sd)"
+      },
+      {
+        "name": "Current_B_Last_Demand",
+        "address": 29898,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current B Last Demand (I b sd)"
+      },
+      {
+        "name": "Current_C_Last_Demand",
+        "address": 29912,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current C Last Demand (I c sd)"
+      },
+      {
+        "name": "Current_4_Last_Demand",
+        "address": 29926,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current 4 Last Demand (I 4 sd)"
+      },
+      {
+        "name": "Current_Avg_Last_Demand",
+        "address": 29940,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "A",
+        "description": "Current Avg Last Demand (I avg sd)"
+      },
+      {
+        "name": "Active_Power_Last_Demand",
+        "address": 29954,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power Last Demand (kW sd del-rec)"
+      },
+      {
+        "name": "Active_Power_Del_Last_Demand",
+        "address": 29968,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power Del Last Demand (kW sd del)"
+      },
+      {
+        "name": "Active_Power_Rec_Last_Demand",
+        "address": 29982,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power Rec Last Demand (kW sd rec)"
+      },
+      {
+        "name": "Active_Power_Total_Last_Demand",
+        "address": 29996,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "W",
+        "description": "Active Power Total Last Demand (kW sd del+rec)"
+      },
+      {
+        "name": "Reactive_Power_Last_Demand",
+        "address": 30010,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power Last Demand (kVAR sd del-rec)"
+      },
+      {
+        "name": "Reactive_Power_Del_Last_Demand",
+        "address": 30024,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power Del Last Demand (kVAR sd del)"
+      },
+      {
+        "name": "Reactive_Power_Rec_Last_Demand",
+        "address": 30038,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power Rec Last Demand (kVAR sd rec)"
+      },
+      {
+        "name": "Reactive_Power_Total_Last_Demand",
+        "address": 30052,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "var",
+        "description": "Reactive Power Total Last Demand (kVAR sd del+rec)"
+      },
+      {
+        "name": "Apparent_Power_Last_Demand",
+        "address": 30066,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power Last Demand (kVA sd del-rec)"
+      },
+      {
+        "name": "Apparent_Power_Del_Last_Demand",
+        "address": 30080,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power Del Last Demand (kVA sd del)"
+      },
+      {
+        "name": "Apparent_Power_Rec_Last_Demand",
+        "address": 30094,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power Rec Last Demand (kVA sd rec)"
+      },
+      {
+        "name": "Apparent_Power_Total_Last_Demand",
+        "address": 30108,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "unit": "VA",
+        "description": "Apparent Power Total Last Demand (kVA sd del+rec)"
+      }
+    ],
+    "Power_Quality": [
+      {
+        "name": "Current_Disturbance",
+        "address": 13598,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Current Disturbance (I Sg/Sw Count)"
+      },
+      {
+        "name": "Voltage_Disturbance",
+        "address": 13600,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Voltage Disturbance (V Sg/Sw Count)"
+      },
+      {
+        "name": "THD_Current_A",
+        "address": 21300,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Current A (I1 THD 3s)"
+      },
+      {
+        "name": "THD_Current_B",
+        "address": 21302,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Current B (I2 THD 3s)"
+      },
+      {
+        "name": "THD_Current_C",
+        "address": 21304,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Current C (I3 THD 3s)"
+      },
+      {
+        "name": "THD_Current_N",
+        "address": 21306,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Current N (I4 THD 3s)"
+      },
+      {
+        "name": "THD_Voltage_A-N",
+        "address": 21330,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Voltage A-N (V1 THD 3s)"
+      },
+      {
+        "name": "THD_Voltage_B-N",
+        "address": 21332,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Voltage B-N (V2 THD 3s)"
+      },
+      {
+        "name": "THD_Voltage_C-N",
+        "address": 21334,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "THD Voltage C-N (V3 THD 3s)"
+      },
+      {
+        "name": "K-Factor_A",
+        "address": 21358,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "K-Factor A (I1 K Factor)"
+      },
+      {
+        "name": "K-Factor_B",
+        "address": 21360,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "K-Factor B (I2 K Factor)"
+      },
+      {
+        "name": "K-Factor_C",
+        "address": 21362,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "K-Factor C (I3 K Factor)"
+      },
+      {
+        "name": "Crest_Factor_A",
+        "address": 21364,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Crest Factor A (I1 Crest Factor)"
+      },
+      {
+        "name": "Crest_Factor_B",
+        "address": 21366,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Crest Factor B (I2 Crest Factor)"
+      },
+      {
+        "name": "Crest_Factor_C",
+        "address": 21368,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Crest Factor C (I3 Crest Factor)"
+      },
+      {
+        "name": "Crest_Factor_N",
+        "address": 21370,
+        "datatype": "float32",
+        "invalid": [
+          4290772992
+        ],
+        "description": "Crest Factor N (I4 Crest Factor)"
+      }
+    ],
+    "IO": [
+      {
+        "name": "Digital_Input_S1_Count",
+        "address": 8915,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Digital Input S1 Count (S1 Count)"
+      },
+      {
+        "name": "Digital_Input_S2_Count",
+        "address": 8919,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Digital Input S2 Count (S2 Count)"
+      },
+      {
+        "name": "Digital_Input_S3_Count",
+        "address": 8923,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Digital Input S3 Count (S3 Count)"
+      }
+    ]
+  }
+}

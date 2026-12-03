@@ -1,0 +1,62 @@
+{
+  "name": "victron_gx_motordrive",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.motordrive. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Motor": [
+      {
+        "name": "RPM",
+        "address": 2048,
+        "datatype": "int16",
+        "unit": "RPM",
+        "description": "Motor RPM"
+      },
+      {
+        "name": "Temperature",
+        "address": 2049,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Motor temperature"
+      }
+    ],
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 2050,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Controller DC Voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 2051,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Controller DC Current"
+      },
+      {
+        "name": "0_Power",
+        "address": 2052,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "W",
+        "description": "Controller DC Power. Positive = being powered from battery, Negative is charging battery (regeneration)"
+      }
+    ],
+    "Controller": [
+      {
+        "name": "Temperature",
+        "address": 2053,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Controller Temperature"
+      }
+    ]
+  }
+}

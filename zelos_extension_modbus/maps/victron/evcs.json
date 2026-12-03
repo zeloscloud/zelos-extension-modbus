@@ -1,0 +1,328 @@
+{
+  "name": "victron_evcs",
+  "description": "Victron Energy EV Charging Station (EVCS), direct Modbus TCP, unit ID 1, holding registers. Generated from EVCS-Modbus-TCP-register-list-v3.9.xlsx (v3.9), https://www.victronenergy.com/upload/documents/EVCS-Modbus-TCP-register-list-v3.9.xlsx (sha256 7ec6fd16d654). Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Holding_registers": [
+      {
+        "name": "Product_ID",
+        "address": 5000,
+        "datatype": "uint16",
+        "description": "0xc024 or 0xc025 or 0xc026 - const"
+      },
+      {
+        "name": "FW_version",
+        "address": 5007,
+        "datatype": "uint32",
+        "description": "HH: major number (8bit) / MM: minor number(8bit), LL: revision number(8bit)"
+      },
+      {
+        "name": "Charge_mode",
+        "address": 5009,
+        "datatype": "uint16",
+        "values": {
+          "0": "manual",
+          "1": "auto",
+          "2": "scheduled"
+        },
+        "description": "0 - manual, 1 - auto, 2 - scheduled"
+      },
+      {
+        "name": "Start_stop_charging",
+        "address": 5010,
+        "datatype": "uint16",
+        "values": {
+          "0": "stop",
+          "1": "start"
+        },
+        "description": "0 - stop, 1 - start"
+      },
+      {
+        "name": "L1_power_used",
+        "address": 5011,
+        "datatype": "uint16",
+        "unit": "W"
+      },
+      {
+        "name": "L2_power_used",
+        "address": 5012,
+        "datatype": "uint16",
+        "unit": "W"
+      },
+      {
+        "name": "L3_power_used",
+        "address": 5013,
+        "datatype": "uint16",
+        "unit": "W"
+      },
+      {
+        "name": "Total_power",
+        "address": 5014,
+        "datatype": "uint16",
+        "unit": "W"
+      },
+      {
+        "name": "Charger_status",
+        "address": 5015,
+        "datatype": "uint16",
+        "values": {
+          "0": "disconnected",
+          "1": "connected",
+          "2": "charging",
+          "3": "charged",
+          "4": "waiting for sun",
+          "5": "waiting for RFID",
+          "6": "waiting for start",
+          "7": "low SOC",
+          "8": "ground test error",
+          "9": "welded contacts test error",
+          "10": "CP input test error (shorted)",
+          "11": "Residual current detected",
+          "12": "Undervoltage detected",
+          "13": "Overvoltage detected",
+          "14": "Overheating detected",
+          "20": "Charging limit",
+          "21": "start charging",
+          "22": "switching to 3 phase",
+          "23": "switching to 1 phase",
+          "24": "stop charging"
+        },
+        "description": "0 - disconnected, 1 - connected, 2 - charging, 3 - charged, 4 - waiting for sun, 5 - waiting for RFID, 6 - waiting for start, 7 - low SOC, 8 - ground test error, 9 - welded contacts test error, 10 - CP input test error (shorted) 11 - Residual current detected 12 - Undervoltage detected 13 - Overvoltage detected 14 - Overheating detected 15 - Reserved 16 - Reserved 17 - Reserved 18 - Reserved 19 - Reserved 20 - Charging limit 21 - start charging 22 - switching to 3 phase 23 - switching to 1 phase 24 - stop charging"
+      },
+      {
+        "name": "Charging_current",
+        "address": 5016,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "A (for manual mode)"
+      },
+      {
+        "name": "Max_current",
+        "address": 5017,
+        "datatype": "uint16",
+        "unit": "A"
+      },
+      {
+        "name": "Charging_current_actual",
+        "address": 5018,
+        "datatype": "uint16",
+        "unit": "A",
+        "scale": 0.1,
+        "description": "A*10 (actual value of current)"
+      },
+      {
+        "name": "Session_charging_time",
+        "address": 5019,
+        "datatype": "uint32",
+        "unit": "s"
+      },
+      {
+        "name": "Session_energy",
+        "address": 5021,
+        "datatype": "uint16",
+        "unit": "kWh",
+        "scale": 0.01
+      },
+      {
+        "name": "Session_cost",
+        "address": 5022,
+        "datatype": "uint16",
+        "scale": 0.01
+      },
+      {
+        "name": "Total_energy",
+        "address": 5023,
+        "datatype": "uint32",
+        "unit": "kWh",
+        "scale": 0.01,
+        "description": "kWh*100. Formula to calculate final value: (Total energy H * 65536 + Total energy L) / 100 = kWh"
+      },
+      {
+        "name": "CP_voltage",
+        "address": 5025,
+        "datatype": "uint16",
+        "unit": "V",
+        "scale": 0.01
+      },
+      {
+        "name": "CP_Calibration_status",
+        "address": 5061,
+        "datatype": "uint16",
+        "values": {
+          "0": "idle",
+          "1": "in progress",
+          "2": "successfully",
+          "3": "failed",
+          "4": "aborted"
+        },
+        "description": "0 - idle 1 - in progress 2 - successfully 3 - failed 4 - aborted"
+      },
+      {
+        "name": "EVCS_errors",
+        "address": 5094,
+        "datatype": "uint32",
+        "byte_order": "big_swap",
+        "description": "Bitmask for EVCS errors. 1 - active, 0 - not active. Low part. / Bitmask for EVCS errors. 1 - active, 0 - not active. High part"
+      },
+      {
+        "name": "EVCS_warnings",
+        "address": 5096,
+        "datatype": "uint32",
+        "byte_order": "big_swap",
+        "description": "Bitmask for EVCS warnings. 1 - active, 0 - not active. Low part. / Bitmask for EVCS warnings. 1 - active, 0 - not active. High part"
+      },
+      {
+        "name": "EVCS_notification_code",
+        "address": 5098,
+        "datatype": "uint16",
+        "values": {
+          "0": "no any notification"
+        },
+        "description": "0 - no any notification, some value - EVCS notification code"
+      },
+      {
+        "name": "External_lock",
+        "address": 5099,
+        "datatype": "uint16",
+        "description": "EVCS external lock(for grid operator)"
+      },
+      {
+        "name": "Detected_car_phases",
+        "address": 5109,
+        "datatype": "uint16",
+        "description": "Detected car phases. Updated during car charging. Reset to 1 after car disconnect"
+      },
+      {
+        "name": "UP-time",
+        "address": 5111,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "UP-time in seconds. High part / UP-time in seconds. Low part"
+      },
+      {
+        "name": "Reboot_counter",
+        "address": 5113,
+        "datatype": "uint16",
+        "description": "Reboot counter"
+      },
+      {
+        "name": "Last_reboot_reason_code",
+        "address": 5114,
+        "datatype": "uint16",
+        "values": {
+          "0": "Reset reason can not be determined",
+          "1": "Reset due to power-on event",
+          "2": "Reset by external pin",
+          "3": "Software reset via reboot function",
+          "4": "Software reset due to exception/panic",
+          "5": "Reset (software or hardware) due to interrupt watchdog",
+          "6": "Reset due to task watchdog",
+          "7": "Reset due to other watchdogs",
+          "8": "Reset after exiting deep sleep mode",
+          "9": "Brownout reset (software or hardware)",
+          "10": "Reset over SDIO"
+        },
+        "description": "Last reboot reason code"
+      },
+      {
+        "name": "Sys_watchdog_reboot_counter",
+        "address": 5115,
+        "datatype": "uint16",
+        "description": "Sys watchdog reboot counter"
+      },
+      {
+        "name": "Sys_watchdog_last_reboot_reason_code",
+        "address": 5116,
+        "datatype": "uint16",
+        "values": {
+          "0": "Reset reason can not be determined",
+          "1": "Can't connect to desired WiFi access point",
+          "2": "Critically low memory amount",
+          "3": "Critical memory fragmentation",
+          "4": "Memory allocation failed",
+          "5": "Ping failed"
+        },
+        "description": "Sys watchdog last reboot reason code"
+      },
+      {
+        "name": "Relays_statuses",
+        "address": 5117,
+        "datatype": "uint16",
+        "description": "Bitmask. Bit0-L1, Bit1-L2, Bit2-L3, Bit3-N(for v2). Bit0-rl1, Bit2-rl2(for v1)"
+      },
+      {
+        "name": "Onboard_humidity",
+        "address": 5121,
+        "datatype": "uint16",
+        "unit": "%",
+        "scale": 0.1,
+        "description": "%*10. for v2 only"
+      },
+      {
+        "name": "Onboard_temperature",
+        "address": 5122,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1,
+        "description": "\u00b0C*10. for v2 only"
+      },
+      {
+        "name": "Display_temperature",
+        "address": 5123,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1,
+        "description": "\u00b0C*10. for v2 only"
+      },
+      {
+        "name": "Car_connector_temperature",
+        "address": 5124,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1,
+        "description": "\u00b0C*10. for v2 only"
+      },
+      {
+        "name": "Power_meter_temperature",
+        "address": 5125,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1,
+        "description": "\u00b0C*10. for v2 only"
+      },
+      {
+        "name": "Power_control_temperature",
+        "address": 5126,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1,
+        "description": "\u00b0C*10. for v2 only"
+      },
+      {
+        "name": "Power_supply_temperature",
+        "address": 5127,
+        "datatype": "uint16",
+        "unit": "\u00b0C",
+        "scale": 0.1
+      },
+      {
+        "name": "Charging_current_limit_external",
+        "address": 5129,
+        "datatype": "uint16",
+        "values": {
+          "0": "no limits",
+          "1": "charging current limited to 6A"
+        },
+        "description": "External limit for charging current. 0 - no limits. 1 - charging current limited to 6A"
+      },
+      {
+        "name": "Session_saved_cost",
+        "address": 5141,
+        "datatype": "uint16",
+        "scale": 0.01
+      }
+    ]
+  }
+}

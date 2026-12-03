@@ -1,0 +1,313 @@
+{
+  "name": "victron_gx_settings",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.settings. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Settings": [
+      {
+        "name": "CGwacs_MaxChargePercentage",
+        "address": 2701,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "ESS max charge current (fractional). ESS Mode 2 - Max charge current for ESS control-loop. The control-loop will use this value to limit the multi power setpoint. For DVCC, use 2705 instead."
+      },
+      {
+        "name": "CGwacs_MaxDischargePercentage",
+        "address": 2702,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "ESS max discharge current (fractional). ESS Mode 2 - Max discharge current for ESS control-loop. The control-loop will use this value to limit the multi power setpoint. Currently a value < 50% will disable discharge completely. >=50% allows. Consider using 2704 instead."
+      },
+      {
+        "name": "CGwacs_AcPowerSetPoint",
+        "address": 2703,
+        "datatype": "int16",
+        "scale": 100.0,
+        "unit": "W",
+        "description": "ESS control loop setpoint. ESS Mode 2 \u2013 Same as 2700, but with a different scale factor. Meant for values larger than +-32kW."
+      },
+      {
+        "name": "SystemSetup_MaxChargeCurrent",
+        "address": 2705,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "DVCC system max charge current. ESS Mode 2 with DVCC \u2013 Maximum system charge current. -1 Disables."
+      },
+      {
+        "name": "CGwacs_OvervoltageFeedIn",
+        "address": 2707,
+        "datatype": "uint16",
+        "values": {
+          "0": "Don't feed excess DC-coupled PV into grid",
+          "1": "Feed excess DC-coupled PV into the grid"
+        },
+        "description": "Feed excess DC-coupled PV into grid. Also known as Overvoltage Feed-in"
+      },
+      {
+        "name": "CGwacs_PreventFeedback",
+        "address": 2708,
+        "datatype": "uint16",
+        "values": {
+          "0": "Feed excess AC-coupled PV into grid",
+          "1": "Don't feed excess AC-coupled PV into the grid"
+        },
+        "description": "Don\u2019t feed excess AC-coupled PV into grid. Formerly  called Fronius Zero-Feedin"
+      },
+      {
+        "name": "SystemSetup_MaxChargeVoltage",
+        "address": 2710,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Limit managed battery voltage. Only used if there is a managed battery in the system"
+      },
+      {
+        "name": "SystemSetup_AcInput1",
+        "address": 2711,
+        "datatype": "uint16",
+        "values": {
+          "0": "Unused",
+          "1": "Grid",
+          "2": "Genset",
+          "3": "Shore"
+        },
+        "description": "AC input 1 source (for VE.Bus inverter/chargers). For Multi-RS, this is configured on the Inverter/Charger with VictronConnect"
+      },
+      {
+        "name": "SystemSetup_AcInput2",
+        "address": 2712,
+        "datatype": "uint16",
+        "values": {
+          "0": "Unused",
+          "1": "Grid",
+          "2": "Genset",
+          "3": "Shore"
+        },
+        "description": "AC input 2 source (for VE.Bus inverter/chargers)"
+      },
+      {
+        "name": "CGwacs_AcExportLimit",
+        "address": 2713,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "AC export limit when peakshaving. -1: Disabled"
+      },
+      {
+        "name": "CGwacs_AcInputLimit",
+        "address": 2714,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "AC import limit when peakshaving. -1: Disabled"
+      },
+      {
+        "name": "CGwacs_AlwaysPeakShave",
+        "address": 2715,
+        "datatype": "uint16",
+        "values": {
+          "0": "Above minimum SOC only",
+          "1": "Always"
+        },
+        "description": "Mode for peakshaving"
+      },
+      {
+        "name": "CGwacs_RunWithoutGridMeter",
+        "address": 2718,
+        "datatype": "uint16",
+        "values": {
+          "0": "External meter",
+          "1": "Inverter/Charger"
+        },
+        "description": "Grid metering"
+      },
+      {
+        "name": "CGwacs_MaxDischargePower",
+        "address": 2720,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "ESS max discharge current. This is a 32-bit version of 2704"
+      },
+      {
+        "name": "CGwacs_MaxFeedInPower",
+        "address": 2722,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Maximum System Grid Feed In. This is a 32-bit version of 2706"
+      },
+      {
+        "name": "CGwacs_BatteryLife_State",
+        "address": 2900,
+        "datatype": "uint16",
+        "values": {
+          "0": "BL disabled",
+          "1": "Restarting",
+          "2": "Self-consumption",
+          "3": "Self-consumption",
+          "4": "Self-consumption",
+          "5": "Discharge disabled",
+          "6": "Force charge",
+          "7": "Sustain",
+          "9": "Keep batteries charged",
+          "10": "BL Disabled",
+          "11": "BL Disabled (Low SoC)"
+        },
+        "description": "ESS BatteryLife state. Use value 0 (disable) and 1(enable) for writing only"
+      },
+      {
+        "name": "CGwacs_BatteryLife_MinimumSocLimit",
+        "address": 2901,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "ESS Minimum SoC (unless grid fails). Same as the setting in the GUI"
+      },
+      {
+        "name": "CGwacs_Hub4Mode",
+        "address": 2902,
+        "datatype": "uint16",
+        "values": {
+          "1": "ESS with Phase Compensation",
+          "2": "ESS without phase compensation",
+          "3": "Disabled/External Control"
+        },
+        "description": "ESS Mode"
+      },
+      {
+        "name": "CGwacs_BatteryLife_SocLimit",
+        "address": 2903,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "ESS BatteryLife SoC limit (read only). This value is maintained by BatteryLife. The Active SOC limit is the lower of this value, and register 2901. Also see https://www.victronenergy.com/media/pg/Energy_Storage_System/en/controlling-depth-of-discharge.html#UUID-af4a7478-4b75-68ac-cf3c-16c381335d1e"
+      },
+      {
+        "name": "Pump0_AutoStartEnabled",
+        "address": 4701,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "description": "Auto start enabled"
+      },
+      {
+        "name": "Pump0_Mode",
+        "address": 4702,
+        "datatype": "uint16",
+        "values": {
+          "0": "Auto",
+          "1": "On",
+          "2": "Off"
+        },
+        "description": "Mode"
+      },
+      {
+        "name": "Pump0_StartValue",
+        "address": 4703,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "Start value"
+      },
+      {
+        "name": "Pump0_StopValue",
+        "address": 4704,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "Stop value"
+      },
+      {
+        "name": "DynamicEss_BatteryCapacity",
+        "address": 5420,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "description": "Battery capacity"
+      },
+      {
+        "name": "DynamicEss_FullChargeDuration",
+        "address": 5421,
+        "datatype": "uint16",
+        "unit": "hour",
+        "description": "Full battery charge duration"
+      },
+      {
+        "name": "DynamicEss_FullChargeInterval",
+        "address": 5422,
+        "datatype": "uint16",
+        "unit": "day",
+        "description": "Full battery charge interval"
+      },
+      {
+        "name": "DynamicEss_Mode",
+        "address": 5423,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Auto",
+          "4": "Node-RED"
+        },
+        "description": "Dynamic ESS mode"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_AllowGridFeedIn",
+        "address": 5424,
+        "datatype": "uint16",
+        "values": {
+          "0": "Not allowed",
+          "1": "Allowed"
+        },
+        "description": "Allow grid feed-in during this schedule"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_Duration",
+        "address": 5425,
+        "datatype": "uint16",
+        "unit": "s",
+        "description": "Duration for this schedule"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_Restrictions",
+        "address": 5426,
+        "datatype": "uint16",
+        "values": {
+          "0": "No restrictions between battery and the grid",
+          "1": "Grid to battery energy flow is restricted",
+          "2": "Battery to grid energy flow is restricted",
+          "3": "No energy flow between battery and grid"
+        },
+        "description": "Active restrictions for this schedule"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_Soc",
+        "address": 5427,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "Target SOC for this schedule"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_Start",
+        "address": 5428,
+        "datatype": "int32",
+        "description": "Unix timestamp when this schedule starts"
+      },
+      {
+        "name": "DynamicEss_Schedule_0_Strategy",
+        "address": 5430,
+        "datatype": "uint16",
+        "values": {
+          "0": "Target SOC",
+          "1": "Self-consumption"
+        },
+        "description": "Used strategy for this schedule"
+      },
+      {
+        "name": "SystemSetup_SystemName",
+        "address": 5700,
+        "datatype": "string",
+        "length": 8,
+        "description": "GX device System Name"
+      }
+    ]
+  }
+}

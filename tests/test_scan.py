@@ -264,6 +264,7 @@ def bus(monkeypatch):
     monkeypatch.setattr(ScanLink, "settle", AsyncMock())
     monkeypatch.setattr(scan_module, "identify", AsyncMock(return_value={}))
     monkeypatch.setattr(scan_module, "detect_sunspec", AsyncMock(return_value=None))
+    monkeypatch.setattr(scan_module, "detect_maps", AsyncMock(return_value=[]))
 
     def find(replies, targets, expire_after=None, **knobs):
         FakeBus.replies, FakeBus.tried, FakeBus.links = replies, [], []
@@ -545,6 +546,32 @@ class TestAutoConfig:
             {"transport": "tcp", "host": "h", "port": 502, "devices": [{"unit_id": 1}]},
         ]
 
+    def test_a_recognised_device_gets_its_bundled_map(self, monkeypatch):
+        """One match is set; a chosen map is kept; several matches are left to the user."""
+        tcp = {"transport": "tcp", "host": "h", "port": 502, "at": "h:502", "reply": ""}
+        found = [
+            tcp | {"unit_id": 1, "device_maps": ["woodward/easygen_3000xt_5010"]},
+            tcp | {"unit_id": 2, "device_maps": ["deif/agc_150"]},
+            tcp | {"unit_id": 3, "device_maps": ["sma/a", "sma/b"]},
+            tcp | {"unit_id": 4, "device_maps": ["deif/agc_150"]},
+        ]
+        stale = {"unit_id": 4, "device_map": "deif/agc_150"}  # a map named, library not chosen
+        devices = [{"unit_id": 2, "register_map_file": "m"}, stale]
+        conn = {"host": "h", "port": 502, "devices": devices}
+        got, _, _ = self._run(monkeypatch, found)(config={"connections": [conn]})
+        assert got["message"] == (
+            "h:502: found units 1 (device map set to woodward/easygen_3000xt_5010), "
+            "2 (deif/agc_150 detected, register map kept), "
+            "3 (choose device map sma/a or sma/b), "
+            "4 (device map set to deif/agc_150); added 1, 3."
+        )
+        assert got["config"]["connections"][0]["devices"] == [
+            {"unit_id": 2, "register_map_file": "m"},
+            {"unit_id": 4, "device_map": "deif/agc_150", "register_map": "library"},
+            {"unit_id": 1, "register_map": "library", "device_map": "woodward/easygen_3000xt_5010"},
+            {"unit_id": 3},
+        ]
+
     def test_nothing_found_says_what_was_searched_and_how_to_go_deeper(self, monkeypatch):
         from zelos_extension_modbus.actions import NOT_FOUND
 
@@ -681,6 +708,7 @@ def test_a_refused_setting_does_not_lock_the_port(pty_device, monkeypatch):
 
     monkeypatch.setattr(scan_module, "identify", AsyncMock(return_value={}))
     monkeypatch.setattr(scan_module, "detect_sunspec", AsyncMock(return_value=None))
+    monkeypatch.setattr(scan_module, "detect_maps", AsyncMock(return_value=[]))
     port = pty_device(0)
     got = _run(discover([_serial(port, E, (19200, "N", 1))], units=[5]))
     assert [f["at"] for f in got["found"]] == [f"{port} 19200 8N1"]
@@ -717,6 +745,7 @@ def test_action_flags_are_pinned():
         "verify_map": (True, True),
         "auto_config": (True, True),
         "list_serial_ports": (True, True),
+        "list_device_maps": (True, True),
     }
     actual = {a.__name__: (a._action.read_only, a._action.hidden) for a in actions.ALL_ACTIONS}
     assert actual == expected

@@ -1,0 +1,30 @@
+{
+  "name": "victron_gx_pulsemeter",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.pulsemeter. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "pulsemeter": [
+      {
+        "name": "Aggregate",
+        "address": 3400,
+        "datatype": "uint32",
+        "description": "Aggregate (measured value)"
+      },
+      {
+        "name": "Count",
+        "address": 3402,
+        "datatype": "uint32",
+        "description": "Count (number of pulses on meter)"
+      },
+      {
+        "name": "CustomName",
+        "address": 3410,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

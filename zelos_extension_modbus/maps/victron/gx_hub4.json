@@ -1,0 +1,42 @@
+{
+  "name": "victron_gx_hub4",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.hub4. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "hub4": [
+      {
+        "name": "PvPowerLimiterActive",
+        "address": 2709,
+        "datatype": "uint16",
+        "values": {
+          "0": "Feed-in limiting inactive",
+          "1": "Feed-in limiting active"
+        },
+        "description": "Grid limiting status. Applies to both AC-coupled and DC-coupled limiting"
+      }
+    ],
+    "Overrides": [
+      {
+        "name": "Setpoint",
+        "address": 2716,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "AC grid setpoint (volatile, in memory). This can not be used together with DynamicEss"
+      }
+    ],
+    "Pv": [
+      {
+        "name": "Disable",
+        "address": 2724,
+        "datatype": "uint16",
+        "values": {
+          "0": "Enable PV inverters",
+          "1": "Disable PV inverters"
+        },
+        "description": "Disable PV inverter generation (set limit to zero)"
+      }
+    ]
+  }
+}

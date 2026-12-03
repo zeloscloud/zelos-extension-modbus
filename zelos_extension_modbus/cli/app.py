@@ -32,7 +32,11 @@ from zelos_extension_modbus.constants import (
     port_node,
 )
 from zelos_extension_modbus.listen import STATUS_EVENT, ListenConnection, ListenDevice
-from zelos_extension_modbus.register_map import RegisterMap, load_configured_map
+from zelos_extension_modbus.register_map import (
+    RegisterMap,
+    load_configured_map,
+    load_library_map,
+)
 from zelos_extension_modbus.sunspec import build_register_map
 
 logger = logging.getLogger(__name__)
@@ -84,6 +88,8 @@ OLD_CONFIG_ERROR = (
 
 #: Device `register_map` value that builds the map by SunSpec discovery.
 SUNSPEC_MAP = "sunspec"
+#: Device `register_map` value that takes a bundled map, named by `device_map`.
+LIBRARY_MAP = "library"
 
 #: Seconds a stop waits for the poll loops to disconnect before giving up.
 SHUTDOWN_TIMEOUT = 3.0
@@ -221,15 +227,24 @@ def _map_source(dev_config: dict[str, Any]) -> dict[str, Any]:
         if dev_config.get("register_map_file"):
             _exit_on("Set register_map_file or register_map 'sunspec' on a device, not both.")
         return {"map_loader": build_register_map}
+    if source == LIBRARY_MAP:
+        if dev_config.get("register_map_file"):
+            _exit_on("Set register_map_file or register_map 'library' on a device, not both.")
+        try:
+            return {"register_map": load_library_map((dev_config.get("device_map") or "").strip())}
+        except ValueError as e:
+            _exit_on(f"{e}. Choose a Device Map.")
     if source != "file":
-        _exit_on(f"Invalid register_map {source!r}: must be 'file' or '{SUNSPEC_MAP}'.")
+        _exit_on(
+            f"Invalid register_map {source!r}: must be 'file', '{SUNSPEC_MAP}' or '{LIBRARY_MAP}'."
+        )
     return {"register_map": _load_register_map(dev_config.get("register_map_file"))}
 
 
 def _listen_connection(
     conn_config: dict[str, Any], name: str, advanced: dict[str, Any]
 ) -> ListenConnection:
-    """A `listen_only` connection; a device there is a unit ID and, optionally, a map file."""
+    """A `listen_only` connection; a device there is a unit ID and, optionally, a map."""
     link = link_kwargs(conn_config)
     del link["transport"]
     tuning = {kwarg: advanced[key] for key, kwarg in LISTEN_KEYS.items() if key in advanced}
@@ -237,10 +252,11 @@ def _listen_connection(
 
 
 def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str) -> ListenDevice:
-    if dev_config.get("register_map", "file") != "file":
+    source = _map_source(dev_config)
+    if "map_loader" in source:
         _exit_on(
             f"Connection '{conn.name}' is listen-only: a device there takes a register map "
-            "file or none (SunSpec discovery needs to send requests)."
+            "file, a device map or none (SunSpec discovery needs to send requests)."
         )
     if name == STATUS_EVENT:
         _exit_on(f"Invalid device Name {name!r} on listen-only connection '{conn.name}'.")
@@ -249,7 +265,7 @@ def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str
     return ListenDevice(
         conn,
         unit_id=dev_config.get("unit_id", 1),
-        register_map=_load_register_map(dev_config.get("register_map_file")),
+        register_map=source["register_map"],
         name=name or None,
     )
 

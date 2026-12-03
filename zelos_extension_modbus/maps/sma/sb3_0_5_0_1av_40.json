@@ -1,0 +1,688 @@
+{
+  "name": "sma_sb3_0_5_0_1av_40",
+  "description": "SMA SB3.0-1AV-40 (9319) / SB3.6-1AV-40 (9320) / SB4.0-1AV-40 (9321) / SB5.0-1AV-40 (9322), SMA Modbus profile (Modbus TCP, unit ID 3). Generated from \"Modbus Parameters and Measured Values\", firmware version: 1.03.24.R, https://files.sma.de/downloads/MODBUS-HTML_SB30-50-1AV-40_V10.zip (sha256 53b4688a9775). \u00a9 Copyright 2018 - SMA Solar Technology AG. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big",
+    "min_rate": 10
+  },
+  "events": {
+    "Coolsys": [
+      {
+        "name": "Cab_TmpVal_30953",
+        "address": 30953,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Internal temperature"
+      },
+      {
+        "name": "Hs1_TmpVal",
+        "address": 34109,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Heat sink temperature"
+      },
+      {
+        "name": "Cab_TmpVal_34113",
+        "address": 34113,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Internal temperature"
+      }
+    ],
+    "DcMs": [
+      {
+        "name": "Amp_30769",
+        "address": 30769,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC current input"
+      },
+      {
+        "name": "Vol_30771",
+        "address": 30771,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC voltage input"
+      },
+      {
+        "name": "Watt_30773",
+        "address": 30773,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC power input"
+      },
+      {
+        "name": "Amp_30957",
+        "address": 30957,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC current input"
+      },
+      {
+        "name": "Vol_30959",
+        "address": 30959,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC voltage input"
+      },
+      {
+        "name": "Watt_30961",
+        "address": 30961,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "DC power input"
+      }
+    ],
+    "GridGuard": [
+      {
+        "name": "Cntry",
+        "address": 40109,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "27": "Special setting (Adj)",
+          "306": "Island mode 60 Hz (OFF-Grid60)",
+          "313": "Island mode 50 Hz (OFF-Grid50)",
+          "333": "PPC (PPC)",
+          "438": "VDE0126-1-1 (VDE0126-1-1)",
+          "1199": "PPDS (PPDS)",
+          "7504": "SI4777-2 (SI4777-2)",
+          "7510": "VDE-AR-N4105 (VDE-AR-N4105)",
+          "7513": "VDE-AR-N4105-MP (VDE-AR-N4105-MP)",
+          "7514": "VDE-AR-N4105-HP (VDE-AR-N4105-HP)",
+          "7517": "CEI 0-21 internal (CEI0-21Int)",
+          "7523": "C10/11/2012 (C10/11/2012)",
+          "7525": "G83/2 (G83/2)",
+          "7527": "VFR2014 (VFR2014)",
+          "7528": "G59/3 (G59/3)",
+          "7530": "MEA2013 (MEA2013)",
+          "7531": "PEA2013 (PEA2013)",
+          "7532": "EN50438:2013 (EN50438_2013)",
+          "7533": "NEN-EN50438:2013 (NEN-EN50438_13)",
+          "7536": "Default (DftEN)",
+          "7539": "RD1699/413 (RD1699/413)",
+          "7549": "AS4777.2_2015 (AS4777.2_2015)",
+          "7550": "NRS97-2-1 (NRS97-2-1)",
+          "7551": "NT_Ley20571 (NT_Ley2057)",
+          "7565": "ABNT NBR 16149:2013 (ABNT_NBR_16149_2013)",
+          "7566": "IE-EN50438:2013 (IE-EN50438_2013)",
+          "7567": "DEWA 2016 intern (DEWA_2016_intern)"
+        },
+        "description": "Country standard set"
+      }
+    ],
+    "GridMs": [
+      {
+        "name": "TotW",
+        "address": 30775,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power"
+      },
+      {
+        "name": "PhV_phsA",
+        "address": 30783,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L1"
+      },
+      {
+        "name": "PhV_phsB",
+        "address": 30785,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L2"
+      },
+      {
+        "name": "PhV_phsC",
+        "address": 30787,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid voltage phase L3"
+      },
+      {
+        "name": "Hz",
+        "address": 30803,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "Hz",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid frequency"
+      },
+      {
+        "name": "TotVAr",
+        "address": 30805,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Reactive power"
+      },
+      {
+        "name": "TotVA",
+        "address": 30813,
+        "datatype": "int32",
+        "unit": "VA",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Apparent power"
+      },
+      {
+        "name": "TotPFExt",
+        "address": 30823,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "1041": "Overexcited (OvExt)",
+          "1042": "Underexcited (UnExt)"
+        },
+        "description": "Excitation type of cosPhi"
+      },
+      {
+        "name": "TotPFPrc",
+        "address": 30949,
+        "datatype": "uint32",
+        "scale": 0.001,
+        "invalid": [
+          4294967295
+        ],
+        "description": "Displacement power factor"
+      },
+      {
+        "name": "A_phsA",
+        "address": 30977,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L1"
+      },
+      {
+        "name": "A_phsB",
+        "address": 30979,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L2"
+      },
+      {
+        "name": "A_phsC",
+        "address": 30981,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Grid current phase L3"
+      }
+    ],
+    "Inverter": [
+      {
+        "name": "WLim",
+        "address": 30231,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Maximum active power device"
+      },
+      {
+        "name": "WMax",
+        "address": 30233,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Set active power limit"
+      },
+      {
+        "name": "DclVol",
+        "address": 30975,
+        "datatype": "int32",
+        "scale": 0.01,
+        "unit": "V",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Intermediate circuit voltage"
+      },
+      {
+        "name": "VALim",
+        "address": 40185,
+        "datatype": "uint32",
+        "unit": "VA",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Maximum apparent power device"
+      }
+    ],
+    "Isolation": [
+      {
+        "name": "LeakRis",
+        "address": 30225,
+        "datatype": "uint32",
+        "unit": "\u03a9",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Insulation resistance"
+      },
+      {
+        "name": "FltA",
+        "address": 31247,
+        "datatype": "int32",
+        "scale": 0.001,
+        "unit": "A",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Residual current"
+      }
+    ],
+    "Metering": [
+      {
+        "name": "TotWhOut",
+        "address": 30513,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Total yield"
+      },
+      {
+        "name": "DyWhOut",
+        "address": 30517,
+        "datatype": "uint64",
+        "unit": "Wh",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Daily yield"
+      },
+      {
+        "name": "TotOpTms",
+        "address": 30521,
+        "datatype": "uint64",
+        "unit": "s",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Operating time"
+      },
+      {
+        "name": "TotFeedTms",
+        "address": 30525,
+        "datatype": "uint64",
+        "unit": "s",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Feed-in time"
+      },
+      {
+        "name": "GridMs_TotWhIn",
+        "address": 30581,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid reference counter reading"
+      },
+      {
+        "name": "GridMs_TotWhOut",
+        "address": 30583,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Grid feed-in counter reading"
+      },
+      {
+        "name": "GridMs_TotWIn",
+        "address": 30865,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power grid reference"
+      },
+      {
+        "name": "GridMs_TotWOut",
+        "address": 30867,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483648
+        ],
+        "description": "Power grid feed-in"
+      }
+    ],
+    "Nameplate": [
+      {
+        "name": "MainModel",
+        "address": 30051,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "8001": "Solar Inverters (DevClss1)"
+        },
+        "description": "Device class"
+      },
+      {
+        "name": "Model",
+        "address": 30053,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "9319": "Sunny Boy 3.0 (SB3.0-1AV-40)",
+          "9320": "Sunny Boy 3.6 (SB3.6-1AV-40)",
+          "9321": "Sunny Boy 4.0 (SB4.0-1AV-40)",
+          "9322": "Sunny Boy 5.0 (SB5.0-1AV-40)"
+        },
+        "description": "Device type"
+      },
+      {
+        "name": "SerNum_30057",
+        "address": 30057,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Serial number"
+      },
+      {
+        "name": "PkgRev",
+        "address": 30059,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Software package. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "CmpMain_SwRev",
+        "address": 40063,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Firmware version of the main processor. Firmware version: bytes major (BCD), minor (BCD), build, release type"
+      },
+      {
+        "name": "SerNum_40067",
+        "address": 40067,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Serial number"
+      },
+      {
+        "name": "MacId",
+        "address": 40497,
+        "datatype": "string",
+        "length": 16,
+        "invalid": [
+          0
+        ]
+      },
+      {
+        "name": "ComRev",
+        "address": 40789,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Communication version"
+      }
+    ],
+    "Operation": [
+      {
+        "name": "RmgTms",
+        "address": 30199,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Waiting time until feed-in"
+      },
+      {
+        "name": "Health",
+        "address": 30201,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "35": "Fault (Alm)",
+          "303": "Off (Off)",
+          "307": "Ok (Ok)",
+          "455": "Warning (Wrn)"
+        },
+        "description": "Condition"
+      },
+      {
+        "name": "HealthStt_Ok_30203",
+        "address": 30203,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Ok Mode"
+      },
+      {
+        "name": "HealthStt_Wrn",
+        "address": 30205,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Warning Mode"
+      },
+      {
+        "name": "HealthStt_Alm",
+        "address": 30207,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Fault Mode"
+      },
+      {
+        "name": "Evt_Prio",
+        "address": 30211,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "336": "Contact manufacturer (PrioA)",
+          "337": "Contact installer (PrioC)",
+          "338": "invalid (PrioIna)",
+          "887": "none (NonePrio)"
+        },
+        "description": "Recommended action"
+      },
+      {
+        "name": "Evt_Msg",
+        "address": 30213,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "886": "none (NoneMsg)"
+        },
+        "description": "Message"
+      },
+      {
+        "name": "Evt_Dsc",
+        "address": 30215,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "885": "none (NoneDsc)"
+        },
+        "description": "Fault correction measure"
+      },
+      {
+        "name": "GriSwStt",
+        "address": 30217,
+        "datatype": "uint32",
+        "invalid": [
+          16777213,
+          4294967295
+        ],
+        "values": {
+          "51": "Closed (Cls)",
+          "311": "Open (Opn)"
+        },
+        "description": "Grid relay/contactor"
+      },
+      {
+        "name": "Evt_EvtNo",
+        "address": 30247,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Current event number for manufacturer"
+      },
+      {
+        "name": "GriSwCnt",
+        "address": 30599,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Number of grid connections"
+      },
+      {
+        "name": "HealthStt_Ok_31085",
+        "address": 31085,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Nominal power in Ok Mode"
+      },
+      {
+        "name": "EvtCntUsr",
+        "address": 35377,
+        "datatype": "uint64",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Number of events for user"
+      },
+      {
+        "name": "EvtCntIstl",
+        "address": 35381,
+        "datatype": "uint64",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Number of events for installer"
+      },
+      {
+        "name": "EvtCntSvc",
+        "address": 35385,
+        "datatype": "uint64",
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Number of events for service"
+      }
+    ]
+  }
+}

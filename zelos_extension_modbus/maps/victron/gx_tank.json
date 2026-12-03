@@ -1,0 +1,82 @@
+{
+  "name": "victron_gx_tank",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.tank. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "tank": [
+      {
+        "name": "ProductId",
+        "address": 3000,
+        "datatype": "uint16",
+        "description": "Product ID"
+      },
+      {
+        "name": "Capacity",
+        "address": 3001,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "unit": "m3",
+        "description": "Tank capacity"
+      },
+      {
+        "name": "FluidType",
+        "address": 3003,
+        "datatype": "uint16",
+        "values": {
+          "0": "Fuel",
+          "1": "Fresh water",
+          "2": "Waste water",
+          "3": "Live well",
+          "4": "Oil",
+          "5": "Black water (sewage)",
+          "6": "Gasoline",
+          "7": "Diesel",
+          "8": "LPG",
+          "9": "LNG",
+          "10": "Hydraulic oil",
+          "11": "Raw water"
+        },
+        "description": "Tank fluid type"
+      },
+      {
+        "name": "Level",
+        "address": 3004,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "Tank level"
+      },
+      {
+        "name": "Remaining",
+        "address": 3005,
+        "datatype": "uint32",
+        "scale": 0.0001,
+        "unit": "m3",
+        "description": "Tank remaining fluid"
+      },
+      {
+        "name": "Status",
+        "address": 3007,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Open circuit",
+          "2": "Short circuited",
+          "3": "Reverse Polarity",
+          "4": "Unknown",
+          "5": "Error"
+        },
+        "description": "Tank status"
+      },
+      {
+        "name": "CustomName",
+        "address": 3010,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

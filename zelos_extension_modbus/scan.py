@@ -63,6 +63,7 @@ from zelos_extension_modbus.constants import (
     Transport,
     raw_names,
 )
+from zelos_extension_modbus.fingerprint import detect_maps
 from zelos_extension_modbus.register_map import Register, RegisterMap
 from zelos_extension_modbus.serial_diag import diagnose_serial_port, port_holders
 from zelos_extension_modbus.sunspec import BASE_ADDRESSES as SUNSPEC_BASES
@@ -135,6 +136,7 @@ FORMATS = (("N", 1), ("E", 1), ("O", 1), ("N", 2))
 BUDGETS: dict[str, tuple[int, float]] = {
     "search": (1000, 150.0),
     "identify": (20, 15.0),
+    "fingerprint": (12, 6.0),
     "ranges": (30000, 900.0),
 }
 
@@ -786,10 +788,16 @@ async def _discover_link(
         for device in [f for f in s.found if f["at"] == link.label]:
             if link.label in s.lost:
                 break
-            with contextlib.suppress(BudgetExceeded), link.stage("identify"):
-                device["identity"] = await identify(link, device["unit_id"])
-                if (base := await detect_sunspec(link, device["unit_id"])) is not None:
-                    device["sunspec"] = base + 1
+            unit = device["unit_id"]
+            with contextlib.suppress(BudgetExceeded):
+                with link.stage("identify"):
+                    device["identity"] = await identify(link, unit)
+                    if (base := await detect_sunspec(link, unit)) is not None:
+                        device["sunspec"] = base + 1
+                        continue
+                with link.stage("fingerprint"):
+                    if maps := await detect_maps(link, unit, device["identity"]):
+                        device["device_maps"] = maps
     except Exception as e:  # noqa: BLE001  one link's fault must not lose the others' finds
         logger.warning("%s: search failed: %r", link.label, e)
         s.lost.append(link.label)
@@ -1137,20 +1145,30 @@ async def scan_device(
     """
     device: dict[str, Any] = {"unit_id": unit}
     started = time.monotonic()
+    sunspec, maps, stage = None, [], "identify"
     try:
-        with link.stage("identify"):
+        with link.stage(stage):
             device["identity"] = await identify(link, unit)
             sunspec = await detect_sunspec(link, unit)
+        stage = "fingerprint"
+        with link.stage(stage):
+            if sunspec is None:
+                maps = await detect_maps(link, unit, device["identity"])
     except BudgetExceeded as e:
-        cutoffs.append({"stage": "identify", "unit_id": unit, "reason": str(e)})
+        cutoffs.append({"stage": stage, "unit_id": unit, "reason": str(e)})
         device.setdefault("identity", {})
-        sunspec = None
     if sunspec is not None:
         device["sunspec"] = {
             "base": sunspec + 1,
             "message": "SunSpec device: set register_map to sunspec",
         }
         return device, None  # SunSpec is its own map source; no draft
+    if maps:
+        device["device_maps"] = {
+            "maps": maps,
+            "message": "Bundled device map: set register_map to library and device_map to "
+            + " or ".join(maps),
+        }
 
     words = RangeFinder(link, unit, MODBUS_MAX_READ_COUNT)
     bits = RangeFinder(link, unit, MODBUS_MAX_BIT_READ_COUNT)

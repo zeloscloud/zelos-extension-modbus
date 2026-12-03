@@ -8,6 +8,7 @@ A Zelos extension for the Modbus protocol. Read, write, and monitor registers fr
 - 📊 **All register types**: Holding, input, coils, and discrete inputs
 - 📄 **Register map files**: Define your device layout in a simple JSON file
 - ☀️ **SunSpec discovery**: Inverters, meters and batteries map themselves at connect ([SUNSPEC.md](SUNSPEC.md))
+- 📚 **Device library**: Bundled read-only maps for known devices, set by Auto-configure where the device identifies itself ([list](#device-library))
 - 🔍 **Auto-scan**: A device without a map finds its registers at start and streams them
 - ✏️ **Read & write actions**: Interactive register access from the Zelos App
 
@@ -28,7 +29,7 @@ A device without a register map is [auto-scanned](#auto-scan).
 In the app:
 
 1. **Install** the extension from the Zelos App
-2. **Configure** a connection (TCP or RTU) and its devices (unit ID; a register map file, SunSpec, or nothing: auto-scan)
+2. **Configure** a connection (TCP or RTU) and its devices (unit ID; a register map file, SunSpec, a bundled device map, or nothing: auto-scan)
 3. **Start** the extension to begin streaming data
 4. **View** real-time register values in your Zelos App
 
@@ -54,7 +55,8 @@ A connection is a TCP endpoint or a serial port. Its devices share the link and 
 |---------|---------|-------------|
 | Unit ID | `1` | Modbus unit ID; unique per connection |
 | Name | `unit<ID>` | Trace name; unique per connection |
-| Register Map | `file` | `file` or `sunspec` (see [SUNSPEC.md](SUNSPEC.md)) |
+| Register Map | `file` | `file`, `sunspec` (see [SUNSPEC.md](SUNSPEC.md)) or `library` (a [bundled map](#device-library)) |
+| Device Map | | `library` only: the bundled map, `<vendor>/<map>` (`victron/gx_system`) |
 | Register Map File | | JSON [register map](#register-map), path or inline; empty = [auto-scan](#auto-scan) |
 | Auto-scan | on | Without a map file, discover and poll the device's registers; off = nothing polled |
 | Rate | TCP 1 s / RTU 10 s | Poll rate (s) for registers without their own `rate`; `0` = not polled |
@@ -114,7 +116,7 @@ Unmapped registers trace one event per register: holding register 123 is `holdin
 
 For a 2-wire RS485 bus that already has a master. With Listen Only on, the connection only reads the port: it traces the registers that master reads and writes, as each device confirms them. Wire A, B and ground only, no termination. No other connection may use the same port.
 
-- A device is a unit ID and, optionally, a register map file. Mapped registers decode as usual; any other address the master touches traces as a [raw register](#raw-registers). A register only partly covered by one of the master's requests is not decoded.
+- A device is a unit ID and, optionally, a register map file or a [bundled device map](#device-library). Mapped registers decode as usual; any other address the master touches traces as a [raw register](#raw-registers). A register only partly covered by one of the master's requests is not decoded.
 - Values arrive at the master's pace. Rate, timeout and the other polling settings do not apply, and SunSpec discovery and auto-scan are not available.
 - Reads (FC 1-4, 23) and writes (FC 5, 6, 15, 16, 23) are traced as the device confirms them. A single write's echo (FC 5, 6) is byte for byte the master sending it again: it counts as the confirmation when it follows within `listen_echo_window` (0.1 s), as a retry otherwise. Keep that window above the devices' response time and below the master's timeout, or turn `listen_single_writes` off. The same timing settles a coil reply that could be read as a request.
 - A reply that starts more than `listen_reply_window` (0.5 s) after its request is not decoded (logged once per unit). Longer is not safer: if a request goes unheard while the one before it is still unanswered, the reply is decoded against that earlier request for as long as the window.
@@ -202,6 +204,31 @@ Wire order of a 32-bit value, A = most significant byte.
 | `big_swap` | CD AB | Modicon/Schneider PLCs |
 | `little_swap` | BA DC | |
 
+## Device library
+
+Set a device's Register Map to `library` and pick its Device Map. The maps are bundled with the extension, read-only, and use the vendor's own signal names; each map's `description` names the vendor document it was built from.
+
+| Vendor | Device Map | Device |
+|--------|------------|--------|
+| Victron | `victron/gx_<class>` (`gx_system`, `gx_battery`, `gx_genset`, ...) | GX device (Cerbo GX, Venus OS) over Modbus TCP; one map per device class, selected by unit ID (`system` is unit 100) |
+| Victron | `victron/evcs` | EV Charging Station |
+| Woodward | `woodward/easygen_3000xt_5010`, `..._5016` | easYgen-3000XT genset control, data protocols 5010 and 5016 |
+| DEIF | `deif/agc_150`, `deif/agc_4_mk_ii` | AGC 150 and AGC-4 Mk II genset controllers |
+| Deep Sea Electronics | `dse/gencomm_73xx` | GenComm, DSE 72xx/73xx |
+| SMA | `sma/<family>` (`sbs3_7_6_0_10`, `stp_x_12_25`, ...) | SMA Modbus profile (unit ID 3): Sunny Boy, Sunny Boy Storage, Sunny Island, Sunny Tripower. A `_gg10` map is for a country data set of 2018 or later (SMA Grid Guard 10.0) |
+| Huawei | `huawei/sun2000`, `..._battery`, `..._meter` | SUN2000 inverter, its battery and its power meter |
+| Sungrow | `sungrow/sg_string`, `sungrow/sh_hybrid` | String and residential hybrid inverters |
+| Schneider Electric | `schneider/pm8000`, `schneider/iem3150`, `schneider/iem3155` | PowerLogic PM8000; iEM3100/3200/3300 energy meters |
+| Carlo Gavazzi | `carlo_gavazzi/em24` | EM24-DIN energy analyzer |
+| Siemens | `siemens/pac3200`, `siemens/versicharge_ac` | SENTRON PAC3200; VersiCharge AC wallbox |
+| Eastron | `eastron/sdm120`, `eastron/sdm230`, `eastron/sdm630` | SDM energy meters |
+| KEBA | `keba/kecontact_p30` | KeContact P30 (unit ID 255) |
+| Alfen | `alfen/eve_station`, `alfen/eve_socket` | Eve charging station (unit 200) and its sockets (units 1, 2) |
+
+Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, Woodward easYgen-3000XT, DEIF AGC 150, SMA, Huawei SUN2000, Sungrow, Schneider iEM3150/iEM3155, KEBA KeContact P30 and Alfen Eve (unit 200). It reads the identity the vendor documents (a protocol number, a device type code, a product code) from each device that answered. Where two maps fit the same device type, it names both and you pick one. Scan Device names the match in its report, and Verify Map checks a device against its bundled map.
+
+To adapt a bundled map, save a copy with `save_map` and use it as a Register Map File.
+
 ## Find and scan
 
 `discover` finds devices; `scan` maps one. Both only read (FC 01-04, 43/14, 17).
@@ -222,7 +249,7 @@ With the extension stopped, the same runs as actions:
 
 | Action | Description |
 |--------|-------------|
-| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, SunSpec where detected |
+| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, with SunSpec or a bundled device map where detected |
 | `scan_device` | Full scan of a host or serial port; slow |
 | `verify_map` | Check a map file against the device register by register |
 | `list_serial_ports` | Serial ports on the agent's machine |

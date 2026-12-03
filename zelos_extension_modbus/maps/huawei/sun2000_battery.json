@@ -1,0 +1,316 @@
+{
+  "name": "huawei_sun2000_battery",
+  "description": "Huawei SUN2000 solar inverter, battery equipment registers (LUNA2000 / LG RESU energy storage units 1 and 2) (Modbus TCP/RTU, function code 0x03). Authored from Huawei \"Solar Inverter Modbus Interface Definitions\", Issue 05 (2023-02-16), copy at https://forum.iobroker.net/assets/uploads/files/1699119419919-solar-inverter-modbus-interface-definitions-v5.pdf (sha256 2e465e85a277). Copyright \u00a9 Huawei Technologies Co., Ltd. 2023. All rights reserved. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big"
+  },
+  "events": {
+    "Energy storage unit 1": [
+      {
+        "name": "Running_status",
+        "address": 37000,
+        "datatype": "uint16",
+        "values": {
+          "0": "offline",
+          "1": "standby",
+          "2": "running",
+          "3": "fault",
+          "4": "sleep mode"
+        }
+      },
+      {
+        "name": "Charge_and_discharge_power",
+        "address": 37001,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: charging. Negative: discharging."
+      },
+      {
+        "name": "Bus_voltage",
+        "address": 37003,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Battery_SOC",
+        "address": 37004,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%"
+      },
+      {
+        "name": "Working_mode",
+        "address": 37006,
+        "datatype": "uint16",
+        "values": {
+          "0": "none",
+          "1": "Forcible charge/discharge",
+          "2": "Time of Use(LG)",
+          "3": "Fixed charge/discharge",
+          "4": "Maximise self consumption",
+          "5": "Fully fed to grid",
+          "6": "Time of Use(LUNA2000)",
+          "7": "remote scheduling-maximum self-use",
+          "8": "remote scheduling - full Internet access",
+          "9": "remote scheduling - TOU",
+          "10": "AI energy management and scheduling"
+        }
+      },
+      {
+        "name": "Rated_charge_power",
+        "address": 37007,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Rated_discharge_power",
+        "address": 37009,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Fault_ID",
+        "address": 37014,
+        "datatype": "uint16"
+      },
+      {
+        "name": "Current-day_charge_capacity",
+        "address": 37015,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Current-day_discharge_capacity",
+        "address": 37017,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Bus_current",
+        "address": 37021,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "battery_temperature",
+        "address": 37022,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C"
+      },
+      {
+        "name": "Remaining_charge_discharge_time",
+        "address": 37025,
+        "datatype": "uint16",
+        "unit": "min"
+      },
+      {
+        "name": "SN",
+        "address": 37052,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "Total_charge",
+        "address": 37066,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Total_discharge",
+        "address": 37068,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "software_version",
+        "address": 37814,
+        "datatype": "string",
+        "length": 15
+      }
+    ],
+    "Energy storage unit 2": [
+      {
+        "name": "SN",
+        "address": 37700,
+        "datatype": "string",
+        "length": 10
+      },
+      {
+        "name": "Battery_SOC",
+        "address": 37738,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%"
+      },
+      {
+        "name": "Running_status",
+        "address": 37741,
+        "datatype": "uint16",
+        "values": {
+          "0": "offline",
+          "1": "standby",
+          "2": "running",
+          "3": "fault",
+          "4": "sleep mode"
+        }
+      },
+      {
+        "name": "Charge_and_discharge_power",
+        "address": 37743,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Positive: charging. Negative: discharging."
+      },
+      {
+        "name": "Current-day_charge_capacity",
+        "address": 37746,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Current-day_discharge_capacity",
+        "address": 37748,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Bus_voltage",
+        "address": 37750,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Bus_current",
+        "address": 37751,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Battery_temperature",
+        "address": 37752,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C"
+      },
+      {
+        "name": "Total_charge",
+        "address": 37753,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Total_discharge",
+        "address": 37755,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "software_version",
+        "address": 37799,
+        "datatype": "string",
+        "length": 15
+      }
+    ],
+    "Energy storage": [
+      {
+        "name": "Maximum_charge_power",
+        "address": 37046,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Maximum_discharge_power",
+        "address": 37048,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Rated_capacity",
+        "address": 37758,
+        "datatype": "uint32",
+        "unit": "Wh"
+      },
+      {
+        "name": "SOC",
+        "address": 37760,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%"
+      },
+      {
+        "name": "Running_status",
+        "address": 37762,
+        "datatype": "uint16",
+        "values": {
+          "0": "offline",
+          "1": "standby",
+          "2": "running",
+          "3": "fault",
+          "4": "sleep mode"
+        }
+      },
+      {
+        "name": "Bus_voltage",
+        "address": 37763,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V"
+      },
+      {
+        "name": "Bus_current",
+        "address": 37764,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A"
+      },
+      {
+        "name": "Charge_Discharge_power",
+        "address": 37765,
+        "datatype": "int32",
+        "unit": "W"
+      },
+      {
+        "name": "Total_charge",
+        "address": 37780,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Total_discharge",
+        "address": 37782,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Current-day_charge_capacity",
+        "address": 37784,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      },
+      {
+        "name": "Current-day_discharge_capacity",
+        "address": 37786,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh"
+      }
+    ]
+  }
+}

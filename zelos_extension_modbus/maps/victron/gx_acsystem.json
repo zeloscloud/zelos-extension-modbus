@@ -1,0 +1,301 @@
+{
+  "name": "victron_gx_acsystem",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.acsystem. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "acsystem": [
+      {
+        "name": "State",
+        "address": 4900,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Low Power",
+          "2": "Fault",
+          "3": "Bulk",
+          "4": "Absorption",
+          "5": "Float",
+          "6": "Storage",
+          "7": "Equalize",
+          "8": "Passthru",
+          "9": "Inverting",
+          "10": "Power assist",
+          "11": "Power supply",
+          "252": "External control"
+        },
+        "description": "System state"
+      },
+      {
+        "name": "CustomName",
+        "address": 4950,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Ac": [
+      {
+        "name": "In_1_L1_V",
+        "address": 4901,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 1"
+      },
+      {
+        "name": "In_1_L2_V",
+        "address": 4902,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 2"
+      },
+      {
+        "name": "In_1_L3_V",
+        "address": 4903,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 3"
+      },
+      {
+        "name": "In_1_L1_I",
+        "address": 4904,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 1"
+      },
+      {
+        "name": "In_1_L2_I",
+        "address": 4905,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 2"
+      },
+      {
+        "name": "In_1_L3_I",
+        "address": 4906,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 3"
+      },
+      {
+        "name": "In_1_L1_P",
+        "address": 4907,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power phase 1"
+      },
+      {
+        "name": "In_1_L2_P",
+        "address": 4908,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power phase 2"
+      },
+      {
+        "name": "In_1_L3_P",
+        "address": 4909,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power phase 3"
+      },
+      {
+        "name": "In_1_L1_F",
+        "address": 4910,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Input frequency"
+      },
+      {
+        "name": "Out_L1_V",
+        "address": 4911,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 1"
+      },
+      {
+        "name": "Out_L2_V",
+        "address": 4912,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 2"
+      },
+      {
+        "name": "Out_L3_V",
+        "address": 4913,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 3"
+      },
+      {
+        "name": "Out_L1_I",
+        "address": 4914,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 1"
+      },
+      {
+        "name": "Out_L2_I",
+        "address": 4915,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 2"
+      },
+      {
+        "name": "Out_L3_I",
+        "address": 4916,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 3"
+      },
+      {
+        "name": "Out_L1_P",
+        "address": 4917,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power phase 1"
+      },
+      {
+        "name": "Out_L2_P",
+        "address": 4918,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power phase 2"
+      },
+      {
+        "name": "Out_L3_P",
+        "address": 4919,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power phase 3"
+      },
+      {
+        "name": "Out_L1_F",
+        "address": 4920,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Output frequency"
+      },
+      {
+        "name": "In_1_CurrentLimit",
+        "address": 4940,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Ac input 1 current limit"
+      },
+      {
+        "name": "In_2_CurrentLimit",
+        "address": 4941,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Ac input 2 current limit"
+      }
+    ],
+    "Settings": [
+      {
+        "name": "Ess_Mode",
+        "address": 4921,
+        "datatype": "uint16",
+        "values": {
+          "0": "self-consumption (battery-life)",
+          "1": "self-consumption",
+          "2": "Keep charged",
+          "3": "External control"
+        },
+        "description": "ESS mode"
+      },
+      {
+        "name": "Ac_In_CurrentLimitEnergyMeter",
+        "address": 4942,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Ac current limit at grid meter"
+      }
+    ],
+    "Ess": [
+      {
+        "name": "AcPowerSetpoint",
+        "address": 4922,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "ESS setpoint"
+      },
+      {
+        "name": "DisableFeedIn",
+        "address": 4924,
+        "datatype": "uint16",
+        "values": {
+          "0": "Feed-in enabled",
+          "1": "Feed-in disabled"
+        },
+        "description": "Disable Feed-in (into grid)"
+      },
+      {
+        "name": "ActiveSocLimit",
+        "address": 4925,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "ESS Active SOC Limit"
+      }
+    ],
+    "Pv": [
+      {
+        "name": "Disable",
+        "address": 4929,
+        "datatype": "uint16",
+        "values": {
+          "0": "PV enabled",
+          "1": "PV Disabled"
+        },
+        "description": "Disable PV inverter generation (set limit to zero)"
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "GridLost",
+        "address": 4930,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Grid Lost Alarm"
+      },
+      {
+        "name": "PhaseRotation",
+        "address": 4931,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Phase Rotation Alarm"
+      }
+    ]
+  }
+}

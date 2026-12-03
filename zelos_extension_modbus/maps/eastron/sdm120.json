@@ -1,0 +1,153 @@
+{
+  "name": "eastron_sdm120",
+  "description": "Eastron SDM120-Modbus energy meter (Modbus RTU, RS485; input registers, function 04). From 'Eastron SDM120Modbus Smart Meter Modbus Protocol Implementation V2.4', https://www.eastroneurope.com/images/uploads/products/protocol/SDM120-MODBUS_Protocol.pdf (sha256 9353b6813b2d). Addresses are the 3X register numbers minus 30000 (holding: 4X minus 400000). Values are float32, most significant register first; every read is an even number of registers. Read-only.",
+  "device": {
+    "address_base": 1,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Input_Registers": [
+      {
+        "name": "Voltage",
+        "address": 1,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V"
+      },
+      {
+        "name": "Current",
+        "address": 7,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Active_power",
+        "address": 13,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Active power"
+      },
+      {
+        "name": "Apparent_power",
+        "address": 19,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Apparent power"
+      },
+      {
+        "name": "Reactive_power",
+        "address": 25,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Reactive power"
+      },
+      {
+        "name": "Power_factor",
+        "address": 31,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Power factor"
+      },
+      {
+        "name": "Frequency",
+        "address": 71,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "Hz"
+      },
+      {
+        "name": "Import_active_energy",
+        "address": 73,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Import active energy"
+      },
+      {
+        "name": "Export_active_energy",
+        "address": 75,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Export active energy"
+      },
+      {
+        "name": "Import_reactive_energy",
+        "address": 77,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Import reactive energy"
+      },
+      {
+        "name": "Export_reactive_energy",
+        "address": 79,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Export reactive energy"
+      },
+      {
+        "name": "Total_system_power_demand",
+        "address": 85,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Total system power demand"
+      },
+      {
+        "name": "Import_system_power_demand",
+        "address": 89,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Import system power demand"
+      },
+      {
+        "name": "Export_system_power_demand",
+        "address": 93,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Export system power demand"
+      },
+      {
+        "name": "current_demand",
+        "address": 259,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "current demand."
+      },
+      {
+        "name": "Total_active_energy",
+        "address": 343,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Total active energy"
+      },
+      {
+        "name": "Total_reactive_energy",
+        "address": 345,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Total reactive energy"
+      }
+    ],
+    "Holding_Registers": [
+      {
+        "name": "Serial_number",
+        "address": 64513,
+        "type": "holding",
+        "datatype": "uint32",
+        "description": "Serial number (464513, start address FC 00). Length: 4 byte, unsigned int32, read only"
+      }
+    ]
+  }
+}

@@ -1,0 +1,631 @@
+{
+  "name": "siemens_pac3200",
+  "description": "Siemens SENTRON PAC3200 power monitoring device (Modbus TCP, or Modbus RTU with the PAC RS485 expansion module). From 'SENTRON PAC3200 Manual', 02/2008, A5E01168664B-04, tables 3-6 to 3-9 and 3-23, https://cache.industry.siemens.com/dl/files/150/26504150/att_906558/v1/A5E01168664B-04_EN-US_122016_201612221316360495.pdf (sha256 b9efef1f28f8). 'Copyright \u00a9 Siemens AG 2008.' Addresses are the manual's offsets. The I&M 0 block (64001, 27 registers) is mapped whole and must be read as one block (max_block_size is pinned for it). Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_block_size": 125,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Measured_variables": [
+      {
+        "name": "Voltage_Va-n",
+        "address": 1,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Va-n"
+      },
+      {
+        "name": "Voltage_Vb-n",
+        "address": 3,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Vb-n"
+      },
+      {
+        "name": "Voltage_Vc-n",
+        "address": 5,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Vc-n"
+      },
+      {
+        "name": "Voltage_Va-b",
+        "address": 7,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Va-b"
+      },
+      {
+        "name": "Voltage_Vb-c",
+        "address": 9,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Vb-c"
+      },
+      {
+        "name": "Voltage_Vc-a",
+        "address": 11,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage Vc-a"
+      },
+      {
+        "name": "Current_a",
+        "address": 13,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Current a"
+      },
+      {
+        "name": "Current_b",
+        "address": 15,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Current b"
+      },
+      {
+        "name": "Current_c",
+        "address": 17,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Current c"
+      },
+      {
+        "name": "Apparent_Power_a",
+        "address": 19,
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Apparent Power a"
+      },
+      {
+        "name": "Apparent_Power_b",
+        "address": 21,
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Apparent Power b"
+      },
+      {
+        "name": "Apparent_Power_c",
+        "address": 23,
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Apparent Power c"
+      },
+      {
+        "name": "Active_Power_a",
+        "address": 25,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Active Power a"
+      },
+      {
+        "name": "Active_Power_b",
+        "address": 27,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Active Power b"
+      },
+      {
+        "name": "Active_Power_c",
+        "address": 29,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Active Power c"
+      },
+      {
+        "name": "Reactive_Power_a",
+        "address": 31,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Reactive Power a"
+      },
+      {
+        "name": "Reactive_Power_b",
+        "address": 33,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Reactive Power b"
+      },
+      {
+        "name": "Reactive_Power_c",
+        "address": 35,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Reactive Power c"
+      },
+      {
+        "name": "Power_Factor_a",
+        "address": 37,
+        "datatype": "float32",
+        "description": "Power Factor a"
+      },
+      {
+        "name": "Power_Factor_b",
+        "address": 39,
+        "datatype": "float32",
+        "description": "Power Factor b"
+      },
+      {
+        "name": "Power_Factor_c",
+        "address": 41,
+        "datatype": "float32",
+        "description": "Power Factor c"
+      },
+      {
+        "name": "THD-R_Voltage_a",
+        "address": 43,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Voltage a"
+      },
+      {
+        "name": "THD-R_Voltage_b",
+        "address": 45,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Voltage b"
+      },
+      {
+        "name": "THD-R_Voltage_c",
+        "address": 47,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Voltage c"
+      },
+      {
+        "name": "THD-R_Current_a",
+        "address": 49,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Current a"
+      },
+      {
+        "name": "THD-R_Current_b",
+        "address": 51,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Current b"
+      },
+      {
+        "name": "THD-R_Current_c",
+        "address": 53,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "THD-R Current c"
+      },
+      {
+        "name": "Frequency",
+        "address": 55,
+        "datatype": "float32",
+        "unit": "Hz"
+      },
+      {
+        "name": "Average_Voltage_Vph-n",
+        "address": 57,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Average Voltage Vph-n"
+      },
+      {
+        "name": "Average_Voltage_Vph-ph",
+        "address": 59,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Average Voltage Vph-ph"
+      },
+      {
+        "name": "Average_Current",
+        "address": 61,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Average Current"
+      },
+      {
+        "name": "Total_Apparent_Power",
+        "address": 63,
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Total Apparent Power"
+      },
+      {
+        "name": "Total_Active_Power",
+        "address": 65,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Total Active Power"
+      },
+      {
+        "name": "Total_Reactive_Power",
+        "address": 67,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Total Reactive Power"
+      },
+      {
+        "name": "Total_Power_Factor",
+        "address": 69,
+        "datatype": "float32",
+        "description": "Total Power Factor"
+      },
+      {
+        "name": "Amplitude_Unbalance_-_Voltage",
+        "address": 71,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Amplitude Unbalance - Voltage"
+      },
+      {
+        "name": "Amplitude_Unbalance_-_Current",
+        "address": 73,
+        "datatype": "float32",
+        "unit": "%",
+        "description": "Amplitude Unbalance - Current"
+      },
+      {
+        "name": "Active_Tariff",
+        "address": 211,
+        "datatype": "uint32",
+        "values": {
+          "0": "Tariff 1",
+          "1": "Tariff 2"
+        },
+        "description": "Active Tariff"
+      },
+      {
+        "name": "Working_hours_counter",
+        "address": 213,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Working hours counter"
+      },
+      {
+        "name": "Universal_counter",
+        "address": 215,
+        "datatype": "uint32",
+        "description": "Universal counter"
+      },
+      {
+        "name": "Relevant_Parameter_Changes_Counter",
+        "address": 217,
+        "datatype": "uint32",
+        "description": "Relevant Parameter Changes Counter"
+      },
+      {
+        "name": "Counter_All_Parameter_Changes",
+        "address": 219,
+        "datatype": "uint32",
+        "description": "Counter All Parameter Changes"
+      }
+    ],
+    "Demand": [
+      {
+        "name": "Demand_Active_Power_-_Import",
+        "address": 501,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Demand Active Power - Import"
+      },
+      {
+        "name": "Demand_Reactive_Power_-_Import",
+        "address": 503,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Demand Reactive Power - Import"
+      },
+      {
+        "name": "Demand_Active_Power_-_Export",
+        "address": 505,
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Demand Active Power - Export"
+      },
+      {
+        "name": "Demand_Reactive_Power_-_Export",
+        "address": 507,
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Demand Reactive Power - Export"
+      },
+      {
+        "name": "Demand_Period",
+        "address": 517,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Demand Period"
+      },
+      {
+        "name": "Time_Since_Start_of_the_active_demand_period",
+        "address": 519,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Time Since Start of the active demand period"
+      }
+    ],
+    "Energy": [
+      {
+        "name": "Active_Energy_Import_Tariff_1",
+        "address": 801,
+        "datatype": "float64",
+        "unit": "Wh",
+        "description": "Active Energy Import Tariff 1"
+      },
+      {
+        "name": "Active_Energy_Import_Tariff_2",
+        "address": 805,
+        "datatype": "float64",
+        "unit": "Wh",
+        "description": "Active Energy Import Tariff 2"
+      },
+      {
+        "name": "Active_Energy_Export_Tariff_1",
+        "address": 809,
+        "datatype": "float64",
+        "unit": "Wh",
+        "description": "Active Energy Export Tariff 1"
+      },
+      {
+        "name": "Active_Energy_Export_Tariff_2",
+        "address": 813,
+        "datatype": "float64",
+        "unit": "Wh",
+        "description": "Active Energy Export Tariff 2"
+      },
+      {
+        "name": "Reactive_Energy_Import_Tariff_1",
+        "address": 817,
+        "datatype": "float64",
+        "unit": "varh",
+        "description": "Reactive Energy Import Tariff 1"
+      },
+      {
+        "name": "Reactive_Energy_Import_Tariff_2",
+        "address": 821,
+        "datatype": "float64",
+        "unit": "varh",
+        "description": "Reactive Energy Import Tariff 2"
+      },
+      {
+        "name": "Reactive_Energy_Export_Tariff_1",
+        "address": 825,
+        "datatype": "float64",
+        "unit": "varh",
+        "description": "Reactive Energy Export Tariff 1"
+      },
+      {
+        "name": "Reactive_Energy_Export_Tariff_2",
+        "address": 829,
+        "datatype": "float64",
+        "unit": "varh",
+        "description": "Reactive Energy Export Tariff 2"
+      },
+      {
+        "name": "Apparent_Energy_Tariff_1",
+        "address": 833,
+        "datatype": "float64",
+        "unit": "VAh",
+        "description": "Apparent Energy Tariff 1"
+      },
+      {
+        "name": "Apparent_Energy_Tariff_2",
+        "address": 837,
+        "datatype": "float64",
+        "unit": "VAh",
+        "description": "Apparent Energy Tariff 2"
+      }
+    ],
+    "Limit_Violations": [
+      {
+        "name": "Limit_0",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 0,
+        "description": "Limit 0, bit mask 0x00000001"
+      },
+      {
+        "name": "Limit_1",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 1,
+        "description": "Limit 1, bit mask 0x00000002"
+      },
+      {
+        "name": "Limit_2",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 2,
+        "description": "Limit 2, bit mask 0x00000004"
+      },
+      {
+        "name": "Limit_3",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 3,
+        "description": "Limit 3, bit mask 0x00000008"
+      },
+      {
+        "name": "Limit_4",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 4,
+        "description": "Limit 4, bit mask 0x00000010"
+      },
+      {
+        "name": "Limit_5",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 5,
+        "description": "Limit 5, bit mask 0x00000020"
+      },
+      {
+        "name": "Limit_Logic",
+        "address": 203,
+        "datatype": "uint32",
+        "bit": 24,
+        "description": "Limit Logic, bit mask 0x01000000"
+      }
+    ],
+    "Device_Diagnostics_and_Device_Status": [
+      {
+        "name": "No_synchronization_pulse",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 24,
+        "description": "No synchronization pulse, bit mask 0x01000000"
+      },
+      {
+        "name": "Device_Configuration_menu_is_active",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 25,
+        "description": "Device Configuration menu is active, bit mask 0x02000000"
+      },
+      {
+        "name": "Voltage_overload",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 26,
+        "description": "Voltage overload, bit mask 0x04000000"
+      },
+      {
+        "name": "Current_overload",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 27,
+        "description": "Current overload, bit mask 0x08000000"
+      },
+      {
+        "name": "Module_slot_1",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 16,
+        "description": "Module slot 1, bit mask 0x00010000"
+      },
+      {
+        "name": "Maximum_pulse_rate_exceeded",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 17,
+        "description": "Maximum pulse rate exceeded, bit mask 0x00020000"
+      },
+      {
+        "name": "Relevant_parameter_changes_saving",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 8,
+        "description": "Relevant parameter changes saving, bit mask 0x00000100"
+      },
+      {
+        "name": "Upper_or_lower_limit_violation_saving",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 9,
+        "description": "Upper or lower limit violation saving, bit mask 0x00000200"
+      },
+      {
+        "name": "Maximum_pulse_rate_exceeded_saving",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 10,
+        "description": "Maximum pulse rate exceeded saving, bit mask 0x00000400"
+      },
+      {
+        "name": "Restart_of_the_device_saving",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 11,
+        "description": "Restart of the device saving, bit mask 0x00000800"
+      },
+      {
+        "name": "Resetting_of_energy_counter_by_user_saving",
+        "address": 205,
+        "datatype": "uint32",
+        "bit": 12,
+        "description": "Resetting of energy counter by user saving, bit mask 0x00001000"
+      }
+    ],
+    "Status_of_the_digital_inputs_and_outputs": [
+      {
+        "name": "Status_of_the_digital_outputs_DO_0",
+        "address": 207,
+        "datatype": "uint32",
+        "bit": 0,
+        "description": "Status of the digital outputs DO 0, bit mask 0x00000001"
+      },
+      {
+        "name": "Status_of_the_digital_inputs_DI_0",
+        "address": 209,
+        "datatype": "uint32",
+        "bit": 0,
+        "description": "Status of the digital inputs DI 0, bit mask 0x00000001"
+      }
+    ],
+    "I_M_0": [
+      {
+        "name": "Manufacturer_s_ID",
+        "address": 64001,
+        "datatype": "uint16",
+        "values": {
+          "42": "Siemens AG"
+        },
+        "description": "Manufacturer's ID"
+      },
+      {
+        "name": "Order_No",
+        "address": 64002,
+        "datatype": "string",
+        "length": 10,
+        "description": "Order No."
+      },
+      {
+        "name": "Serial_number",
+        "address": 64012,
+        "datatype": "string",
+        "length": 8,
+        "description": "Serial number"
+      },
+      {
+        "name": "Hardware_version",
+        "address": 64020,
+        "datatype": "uint16",
+        "description": "Hardware version"
+      },
+      {
+        "name": "Firmware_version",
+        "address": 64021,
+        "datatype": "uint32",
+        "description": "Firmware version: 1 char, 3 unsigned char (V 0.0.0 ... V 255.255.255), logged as one 32-bit number"
+      },
+      {
+        "name": "Counter_for_changes",
+        "address": 64023,
+        "datatype": "uint16",
+        "description": "Counter for changes"
+      },
+      {
+        "name": "Profile_ID",
+        "address": 64024,
+        "datatype": "uint16",
+        "description": "Profile ID"
+      },
+      {
+        "name": "Specific_Profile_ID",
+        "address": 64025,
+        "datatype": "uint16",
+        "description": "Specific Profile ID"
+      },
+      {
+        "name": "Version_of_the_I_M_data",
+        "address": 64026,
+        "datatype": "uint16",
+        "description": "Version of the I&M data: 2 unsigned char (0.0 ... 255.255), logged as one 16-bit number"
+      },
+      {
+        "name": "Supported_I_M_data",
+        "address": 64027,
+        "datatype": "uint16",
+        "description": "Supported I&M data"
+      }
+    ]
+  }
+}

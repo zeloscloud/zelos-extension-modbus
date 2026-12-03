@@ -342,6 +342,25 @@ def load_configured_map(value: str) -> RegisterMap:
         raise ValueError(f"Invalid inline register map: {e}") from e
 
 
+#: Bundled maps, named `<vendor>/<map>` (`victron/gx_system`).
+LIBRARY = Path(__file__).parent / "maps"
+
+
+def library_maps() -> list[str]:
+    """Names of the bundled maps."""
+    return sorted(f"{p.parent.name}/{p.stem}" for p in LIBRARY.glob("*/*.json"))
+
+
+def load_library_map(name: str) -> RegisterMap:
+    """A device's `device_map`: the bundled map of that name. ValueError otherwise."""
+    names = library_maps()
+    if name not in names:
+        close = difflib.get_close_matches(name, names, n=3)
+        hint = f" (did you mean {', '.join(close)}?)" if close else ""
+        raise ValueError(f"No bundled device map named {name!r}{hint}")
+    return RegisterMap.from_file(LIBRARY / f"{name}.json")
+
+
 def map_output_path(value: str, overwrite: bool = False) -> Path:
     """Where a map may be written: absolute or ~ (as for reading), in an existing
     directory; an existing file only with ``overwrite``. ValueError otherwise."""

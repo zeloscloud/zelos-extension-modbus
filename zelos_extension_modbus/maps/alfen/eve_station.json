@@ -1,0 +1,212 @@
+{
+  "name": "alfen_eve_station",
+  "description": "Alfen Eve charging station (NG9xx platform), Modbus TCP server, port 502, station registers on unit ID 200, FC 03. Socket measurements are on units 1 and 2: map alfen/eve_socket. Source: Alfen \"Modbus for ACE Configuration Guide\", Version 1.0, EN 05/2025, https://alfen.com/media/1047/download (sha256 c6193bef31dc). \u00a9 Alfen B.V. Read-only.",
+  "device": {
+    "address_base": 0,
+    "byte_order": "big",
+    "max_read_gap": 0
+  },
+  "events": {
+    "Identity": [
+      {
+        "name": "Name",
+        "address": 100,
+        "datatype": "string",
+        "length": 17,
+        "description": "Station name"
+      },
+      {
+        "name": "Manufacturer",
+        "address": 117,
+        "datatype": "string",
+        "length": 5
+      },
+      {
+        "name": "Modbus_table_version",
+        "address": 122,
+        "datatype": "int16",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Firmware_version",
+        "address": 123,
+        "datatype": "string",
+        "length": 17
+      },
+      {
+        "name": "Platform_type",
+        "address": 140,
+        "datatype": "string",
+        "length": 17
+      },
+      {
+        "name": "Serial_number",
+        "address": 157,
+        "datatype": "string",
+        "length": 11,
+        "description": "Station serial number"
+      },
+      {
+        "name": "Uptime",
+        "address": 174,
+        "datatype": "uint64",
+        "unit": "s",
+        "scale": 0.001,
+        "invalid": [
+          18446744073709551615
+        ],
+        "description": "Register counts milliseconds"
+      }
+    ],
+    "Station": [
+      {
+        "name": "Backoffice_state",
+        "address": 1104,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "OCPP back office connection state"
+      },
+      {
+        "name": "Socket_count",
+        "address": 1105,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Sockets of this station"
+      }
+    ],
+    "Charging_network": [
+      {
+        "name": "Name",
+        "address": 1400,
+        "datatype": "string",
+        "length": 4,
+        "description": "Smart charging network name"
+      },
+      {
+        "name": "Socket_count",
+        "address": 1404,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "description": "Sockets connected in the network"
+      },
+      {
+        "name": "Consumption_L1",
+        "address": 1405,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Total network consumption, phase L1"
+      },
+      {
+        "name": "Consumption_L2",
+        "address": 1407,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Total network consumption, phase L2"
+      },
+      {
+        "name": "Consumption_L3",
+        "address": 1409,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Total network consumption, phase L3"
+      },
+      {
+        "name": "Actual_max_current_L1",
+        "address": 1411,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Actual_max_current_L2",
+        "address": 1413,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Actual_max_current_L3",
+        "address": 1415,
+        "datatype": "float32",
+        "unit": "A"
+      },
+      {
+        "name": "Max_current_L1",
+        "address": 1417,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Limit last written by a Modbus client"
+      },
+      {
+        "name": "Max_current_L2",
+        "address": 1419,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Limit last written by a Modbus client"
+      },
+      {
+        "name": "Max_current_L3",
+        "address": 1421,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Limit last written by a Modbus client"
+      },
+      {
+        "name": "Max_current_valid_time_L1",
+        "address": 1423,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Time left before the written limit expires"
+      },
+      {
+        "name": "Max_current_valid_time_L2",
+        "address": 1425,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Time left before the written limit expires"
+      },
+      {
+        "name": "Max_current_valid_time_L3",
+        "address": 1427,
+        "datatype": "uint32",
+        "unit": "s",
+        "invalid": [
+          4294967295
+        ],
+        "description": "Time left before the written limit expires"
+      },
+      {
+        "name": "Safe_current",
+        "address": 1429,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Configured fallback current"
+      },
+      {
+        "name": "Max_current_enabled",
+        "address": 1431,
+        "datatype": "uint16",
+        "values": {
+          "0": "Disabled",
+          "1": "Enabled"
+        },
+        "invalid": [
+          65535
+        ],
+        "description": "Whether the limit written by a Modbus client is used"
+      }
+    ]
+  }
+}

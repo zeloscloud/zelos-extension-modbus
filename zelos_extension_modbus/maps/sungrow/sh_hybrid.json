@@ -1,0 +1,2821 @@
+{
+  "name": "sungrow_sh_hybrid",
+  "description": "Sungrow residential hybrid inverter (SH-RS, SH-RT, SH-T, MG-RL), Modbus RTU / Modbus TCP, running information (function code 0x04). Authored from Sungrow \"Communication Protocol of Residential Hybrid Inverter\", V1.1.11 (2025-11-17), copy at https://forum.iobroker.net/assets/uploads/files/1771841809177-ti_20251119_communication-protocol-of-residential-hybrid-inverter_v1.1.11_en.pdf (sha256 76e3d026e3ff). \u00a9 Sungrow Power Supply Co., Ltd. Read-only.",
+  "device": {
+    "address_base": 1,
+    "byte_order": "big_swap",
+    "min_rate": 1
+  },
+  "events": {
+    "Running Information": [
+      {
+        "name": "SN",
+        "type": "input",
+        "address": 4990,
+        "datatype": "string",
+        "length": 10,
+        "invalid": [
+          0
+        ]
+      },
+      {
+        "name": "Device_type_code",
+        "type": "input",
+        "address": 5000,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "values": {
+          "3351": "SH3.0RS",
+          "3341": "SH3.6RS",
+          "3352": "SH4.0RS",
+          "3343": "SH5.0RS",
+          "3344": "SH6.0RS",
+          "3354": "SH8.0RS",
+          "3355": "SH10RS",
+          "3584": "SH5.0RT",
+          "3585": "SH6.0RT",
+          "3586": "SH8.0RT",
+          "3587": "SH10RT",
+          "3600": "SH5.0RT-20",
+          "3601": "SH6.0RT-20",
+          "3602": "SH8.0RT-20",
+          "3603": "SH10RT-20",
+          "3596": "SH5.0RT-V112",
+          "3597": "SH6.0RT-V112",
+          "3598": "SH8.0RT-V112",
+          "3599": "SH10RT-V112",
+          "3592": "SH5.0RT-V122",
+          "3593": "SH6.0RT-V122",
+          "3594": "SH8.0RT-V122",
+          "3595": "SH10RT-V122",
+          "3616": "SH5T",
+          "3617": "SH6T",
+          "3618": "SH8T",
+          "3619": "SH10T",
+          "3620": "SH12T",
+          "3621": "SH15T",
+          "3622": "SH20T",
+          "3624": "SH25T",
+          "3367": "MG5RL",
+          "3368": "MG6RL",
+          "3369": "MG8RL",
+          "3370": "MG10RL"
+        }
+      },
+      {
+        "name": "Nominal_output_power",
+        "type": "input",
+        "address": 5001,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kW",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Output_type",
+        "type": "input",
+        "address": 5002,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "values": {
+          "0": "Single",
+          "1": "3P4L",
+          "2": "3P3L"
+        }
+      },
+      {
+        "name": "Daily_Output_Energy",
+        "type": "input",
+        "address": 5003,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_Output_Energy",
+        "type": "input",
+        "address": 5004,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inside_Temperature",
+        "type": "input",
+        "address": 5008,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "MPPT_1_Voltage",
+        "type": "input",
+        "address": 5011,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_1_Current",
+        "type": "input",
+        "address": 5012,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_2_Voltage",
+        "type": "input",
+        "address": 5013,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_2_Current",
+        "type": "input",
+        "address": 5014,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_3_Voltage",
+        "type": "input",
+        "address": 5015,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_3_Current",
+        "type": "input",
+        "address": 5016,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_DC_power",
+        "type": "input",
+        "address": 5017,
+        "datatype": "uint32",
+        "unit": "W",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "A-B_line_voltage_phase_A_voltage",
+        "type": "input",
+        "address": 5019,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "B-C_line_voltage_phase_B_voltage",
+        "type": "input",
+        "address": 5020,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "C-A_line_voltage_phase_voltage",
+        "type": "input",
+        "address": 5021,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Reactive_power",
+        "type": "input",
+        "address": 5033,
+        "datatype": "int32",
+        "unit": "var",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Power_factor",
+        "type": "input",
+        "address": 5035,
+        "datatype": "int16",
+        "scale": 0.001,
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "MPPT_4_Voltage",
+        "type": "input",
+        "address": 5115,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "MPPT_4_Current",
+        "type": "input",
+        "address": 5116,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_power",
+        "type": "input",
+        "address": 5214,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Grid_Frequency",
+        "type": "input",
+        "address": 5242,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Meter_Active_Power",
+        "type": "input",
+        "address": 5601,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Meter_Phase_A_Active_Power",
+        "type": "input",
+        "address": 5603,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Meter_Phase_B_Active_Power",
+        "type": "input",
+        "address": 5605,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Meter_Phase_C_Active_Power",
+        "type": "input",
+        "address": 5607,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "BDC_rated_power",
+        "type": "input",
+        "address": 5628,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kW",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_Current",
+        "type": "input",
+        "address": 5631,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Max_Charging_Current_BMS",
+        "type": "input",
+        "address": 5635,
+        "datatype": "uint16",
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Max_Discharging_Current_BMS",
+        "type": "input",
+        "address": 5636,
+        "datatype": "uint16",
+        "unit": "A",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_Capacity-_High_precision",
+        "type": "input",
+        "address": 5639,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Phase_A_Backup_Current",
+        "type": "input",
+        "address": 5720,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_B_Backup_Current",
+        "type": "input",
+        "address": 5721,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_C_Backup_Current",
+        "type": "input",
+        "address": 5722,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_A_Backup_Power",
+        "type": "input",
+        "address": 5723,
+        "datatype": "int16",
+        "unit": "W",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_B_Backup_Power",
+        "type": "input",
+        "address": 5724,
+        "datatype": "int16",
+        "unit": "W",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_C_Backup_Power",
+        "type": "input",
+        "address": 5725,
+        "datatype": "int16",
+        "unit": "W",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Total_Backup_Power",
+        "type": "input",
+        "address": 5726,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Phase_A_Backup_Voltage",
+        "type": "input",
+        "address": 5731,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Phase_B_Backup_Voltage",
+        "type": "input",
+        "address": 5732,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Phase_C_Backup_Voltage",
+        "type": "input",
+        "address": 5733,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Backup_Frequency",
+        "type": "input",
+        "address": 5734,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Running_state",
+        "type": "input",
+        "address": 13000,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "values": {
+          "0": "Running (On-grid)",
+          "1": "Stop",
+          "2": "Key stop",
+          "4": "Emergency Stop",
+          "8": "Standby",
+          "16": "Initial standby",
+          "20": "Microgrid Operation",
+          "32": "Starting",
+          "64": "Running (On-grid)",
+          "65": "Off-grid Charge",
+          "128": "Derating Running",
+          "256": "Fault",
+          "512": "Update Failed",
+          "1024": "Running in maintain mode",
+          "2048": "Running in compulsory mode",
+          "4096": "Running (off-grid)",
+          "4369": "Uninitialized",
+          "4608": "Initial standby",
+          "4864": "Key stop",
+          "5120": "Standby",
+          "5376": "Emergency Stop",
+          "5632": "Starting",
+          "5888": "AFCI self-test shutdown",
+          "6144": "Intelligent Station Building Status",
+          "6400": "Safe Mode",
+          "8192": "Open loop",
+          "9472": "Communicate fault",
+          "9473": "Restarting",
+          "16384": "Running in External EMS mode",
+          "16385": "Emergency Charging Operation",
+          "21760": "Fault",
+          "32768": "Stop",
+          "33024": "Derating Running",
+          "33280": "Dispatch Running",
+          "37120": "Warn Running"
+        }
+      },
+      {
+        "name": "Daily_PV_Generation",
+        "type": "input",
+        "address": 13002,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_PV_Generation",
+        "type": "input",
+        "address": 13003,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Daily_export_power_from_PV",
+        "type": "input",
+        "address": 13005,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_export_energy_from_PV",
+        "type": "input",
+        "address": 13006,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Load_power",
+        "type": "input",
+        "address": 13008,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Export_power",
+        "type": "input",
+        "address": 13010,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Daily_battery_charge_energy_from_PV",
+        "type": "input",
+        "address": 13012,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_battery_charge_energy_from_PV",
+        "type": "input",
+        "address": 13013,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Daily_direct_energy_consumption",
+        "type": "input",
+        "address": 13017,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_direct_energy_consumption",
+        "type": "input",
+        "address": 13018,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_voltage",
+        "type": "input",
+        "address": 13020,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_SOC",
+        "type": "input",
+        "address": 13023,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_SOH",
+        "type": "input",
+        "address": 13024,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_temperature",
+        "type": "input",
+        "address": 13025,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Daily_battery_discharge_energy",
+        "type": "input",
+        "address": 13026,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_battery_discharge_energy",
+        "type": "input",
+        "address": 13027,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Self-consumption_of_today",
+        "type": "input",
+        "address": 13029,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Phase_A_current",
+        "type": "input",
+        "address": 13031,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_B_current",
+        "type": "input",
+        "address": 13032,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Phase_C_current",
+        "type": "input",
+        "address": 13033,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "invalid": [
+          32767
+        ]
+      },
+      {
+        "name": "Total_active_power",
+        "type": "input",
+        "address": 13034,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Daily_Import_Energy",
+        "type": "input",
+        "address": 13036,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_Import_Energy",
+        "type": "input",
+        "address": 13037,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Daily_Charge_Energy",
+        "type": "input",
+        "address": 13040,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_Charge_Energy",
+        "type": "input",
+        "address": 13041,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "DRM_State",
+        "type": "input",
+        "address": 13043,
+        "datatype": "uint16",
+        "invalid": [
+          65535
+        ],
+        "values": {
+          "1": "DRM0",
+          "2": "DRM1",
+          "3": "DRM2",
+          "4": "DRM3",
+          "5": "DRM4",
+          "6": "DRM5",
+          "7": "DRM6",
+          "8": "DRM7",
+          "9": "DRM8"
+        }
+      },
+      {
+        "name": "Daily_export_energy",
+        "type": "input",
+        "address": 13045,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Total_export_energy",
+        "type": "input",
+        "address": 13046,
+        "datatype": "uint32",
+        "scale": 0.1,
+        "unit": "kWh",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inverter_alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid-side_fault",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "System_fault_1",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "System_fault_2",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "DC-side_fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Permanent_fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC-side_fault",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC-side_permanent_fault",
+        "type": "input",
+        "address": 13064,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_alarm",
+        "type": "input",
+        "address": 13068,
+        "datatype": "uint32",
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Channel_2_Total_Active_Power",
+        "type": "input",
+        "address": 13200,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Channel_2_Phase_A_Active_Power",
+        "type": "input",
+        "address": 13202,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Channel_2_Phase_B_Active_Power",
+        "type": "input",
+        "address": 13204,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Channel_2_Phase_C_Active_Power",
+        "type": "input",
+        "address": 13206,
+        "datatype": "int32",
+        "unit": "W",
+        "invalid": [
+          2147483647
+        ]
+      },
+      {
+        "name": "Inverter_Firmware_Information",
+        "type": "input",
+        "address": 13250,
+        "datatype": "string",
+        "length": 15,
+        "invalid": [
+          0
+        ]
+      },
+      {
+        "name": "Communication_Module_Firmware_Information",
+        "type": "input",
+        "address": 13265,
+        "datatype": "string",
+        "length": 15,
+        "invalid": [
+          0
+        ]
+      },
+      {
+        "name": "Battery_Firmware_Information",
+        "type": "input",
+        "address": 13280,
+        "datatype": "string",
+        "length": 15,
+        "invalid": [
+          0
+        ]
+      }
+    ],
+    "Power Flow Status": [
+      {
+        "name": "PV_power",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 0,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_charging",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 1,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Battery_discharging",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 2,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Positive_load_power",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 3,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Feed-in_power",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 4,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Import_power_from_grid",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 5,
+        "invalid": [
+          65535
+        ]
+      },
+      {
+        "name": "Negative_load_power",
+        "type": "input",
+        "address": 13001,
+        "datatype": "uint16",
+        "bit": 7,
+        "invalid": [
+          65535
+        ]
+      }
+    ],
+    "Inverter alarm": [
+      {
+        "name": "Fan_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Lightning_Protection_Alarm_on_AC_Side",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Lightning_Protection_Alarm_on_DC_Side",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bypass_Switch_Abnormal",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Communication_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Parallel_Communication_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Junction_Box_leakage_Protector_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV1_Abnormal_Warn",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV2_Abnormal_Warn",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV3_Abnormal_Warn",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV4_Abnormal_Warn",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Fan_2_Rotate_Low_Speed_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Fan_2_Stall_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 13,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "The_energy_meter_input_and_output_ports_are_reversed_or_the_meter_is_connected_to_other_wrong_terminals",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Software_Version_Mismatch",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "SPD_or_Fuse_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "FRAM_Read_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 17,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "SPI_Com_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 18,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Ambient_Temperature_Sensor_Open_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 19,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Ambient_Temperature_Sensor_Short_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 20,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_T_Sensor_Open_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 21,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_T_Sensor_Short_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 22,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Boost_T_Sensor_Open_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 23,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Boost_T_Sensor_Short_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 24,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Input_Cfg_Alarm_In_DC_Source_Mode_Or_Clock_Reset_Abnormal_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 25,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_HV_Flt",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 26,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Ambient_Low_Temperature_Sensor_Open_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 27,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Fan_1_Low_Rotation_Speed_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 28,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Fan_1_Stall_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 29,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Meter_Communication_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 30,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST_Short_Circuit_Alarm",
+        "type": "input",
+        "address": 13050,
+        "datatype": "uint32",
+        "bit": 31,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "Grid-side fault": [
+      {
+        "name": "Grid_Overvoltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Transient_V-over",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Under-voltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_V-low",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "AC_C-over",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Over-frequency",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Under-frequency",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Power_Outage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Excessive_Leakage_Current",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Abnormal",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "10_Minutes_Grid_Overvoltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "High_Grid_Voltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 13,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Output_Overload",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Voltage_Imbalance",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_C-over_Hardware_Flt",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "High_Grid_Frequency",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 17,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_F-low",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 18,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "V-Grid_Uniform_Fault",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 19,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grid_Frequency_Uniform_Fault",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 20,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Network_Side_Protection_Self-test_Failed",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 21,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Grounding_Cable_Fault",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 22,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_V_DC_Ject_V-over_Flt",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 23,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "AC_Side_Under-voltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 24,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "AC_Side_Overvoltage",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 25,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "AC_Side_Under-frequency",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 26,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "AC_Side_Over-frequency",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 27,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Vac_Unbal",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 28,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bypass_Instantaneous_Overcurrent",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 29,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bypass_Switch_Over_Current",
+        "type": "input",
+        "address": 13052,
+        "datatype": "uint32",
+        "bit": 30,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "System fault 1": [
+      {
+        "name": "Inversion_Switch_Tube_Over-temperature",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST_Switch_Tube_T-over",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_IR_Flt",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bypass_Switch_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "EPS_Relay_Failure",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Junction_Box_Relay_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Input_and_Output_Mismatch_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_HV_P-over_Alarm_or_Prot",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Redundancy_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "R-phase_inverter_voltage_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "S-phase_inverter_voltage_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "T-phase_inverter_voltage_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "R-phase_DC_component_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "S-phase_DC_component_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 13,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "T-phase_DC_component_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_1_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_2_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_1_MPPT_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 17,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_2_MPPT_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 18,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Control_Board_Power_Supply_Under-voltage_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 19,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Leak_Current_CT_Self-detection_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 20,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "SPI_Com_Flt",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 21,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "LCD_and_Main_DSP_Communication_Fault",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 22,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV3_current_sampling_channel_failure",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 24,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "N-wire_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 25,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Balance_bridge_current_sampling_channel_abnormal",
+        "type": "input",
+        "address": 13054,
+        "datatype": "uint32",
+        "bit": 26,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "System fault 2": [
+      {
+        "name": "Module_Over-temperature",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Excessively_High_Ambient_Temperature",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit2",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Low_System_Insulation_Resistance",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit4",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit5",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit6",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Low_Ambient_Temperature",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit8",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit9",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit10",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Input_Configuration_Abnormality",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit12",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit13",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 13,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit14",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Backup_Load_Overpower_Fault",
+        "type": "input",
+        "address": 13056,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "DC-side fault": [
+      {
+        "name": "Device_Abnormality_Bit0",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit1",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit2",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit3",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_Access_Failure",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit5",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit6",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV1_Reverse_Connection_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV2_Reverse_Connection_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit11",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit12",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit13",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 13,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit14",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Device_Abnormality_Bit15",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bus_Overvoltage_Hardware_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Busbar_Average_Under-voltage",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 17,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_Hardware_Overcurrent_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 18,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV_Voltage_Exceeds_Bus_Voltage",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 19,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST1_Short_Circuit_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 20,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST2_Short_Circuit_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 21,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "DC_C-over",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 22,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV3_Overcurrent",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 23,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV3_Reverse_Connection_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 24,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST3_short_circuit_fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 25,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Half-bus_overvoltage_hardware_fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 26,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Balance_bridge_overcurrent_hardware_fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 27,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV4_Reverse_Connection_Fault",
+        "type": "input",
+        "address": 13058,
+        "datatype": "uint32",
+        "bit": 28,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "Permanent fault": [
+      {
+        "name": "PV_Overcurrent_Permanent_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_Overcurrent_Permanent_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "High_DC_Injection_Permanent_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Bus_V-over_Perm_Flt",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Relay_Perm_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV1_Self-check_Permanent_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "PV2_Self-check_Permanent_Fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 6,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Inversion_Open-loop_Self-detection_Perm_Flt",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Entire_Temperature_Sensor_Failure",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BOOST3_open-loop_self-check_permanent_fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 9,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Balance_bridge_overcurrent_permanent_fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 10,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Half-bus_overvoltage_permanent_fault",
+        "type": "input",
+        "address": 13060,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "BDC-side fault": [
+      {
+        "name": "BDC_Charge_Transient_I-over",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Discharge_Transient_I-over",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Clamping_Capacitance_V-low_Fault",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Clamping_Capacitance_Transient_V-over",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Pre-charge_Relay_Failure",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 5,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Self-detect_Flt",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_T-over_Flt",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Hardware_I-over",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Current_Sampling_Channel_Abnormality",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 20,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Leakage_Current_Sampling_Channel_Abnormality",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 22,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Secondary_DSP_Communication_Fault",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 23,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Soft_Start_Flt",
+        "type": "input",
+        "address": 13062,
+        "datatype": "uint32",
+        "bit": 24,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "BDC-side permanent fault": [
+      {
+        "name": "BDC_I-over_Perm_Flt",
+        "type": "input",
+        "address": 13064,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Overvoltage_Permanent_Fault",
+        "type": "input",
+        "address": 13064,
+        "datatype": "uint32",
+        "bit": 2,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Self-detect_Permanent_Flt",
+        "type": "input",
+        "address": 13064,
+        "datatype": "uint32",
+        "bit": 4,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_Soft_Start_Perm_Flt",
+        "type": "input",
+        "address": 13064,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "Battery fault": [
+      {
+        "name": "Battery_Average_Under-voltage_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 3,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Over-temperature_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 7,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Low_Temperature_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 8,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Transient_Overvoltage",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 11,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Average_Overvoltage_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 12,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BMS_Communication_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 14,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Battery_Hardware_Overvoltage",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 15,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "Abnormal_Battery_Connection_Reversed_Polarity",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 16,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BMS_and_Battery_Fault",
+        "type": "input",
+        "address": 13066,
+        "datatype": "uint32",
+        "bit": 17,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ],
+    "Battery alarm": [
+      {
+        "name": "BDC_T_Sensor_Open_Circuit_Alarm",
+        "type": "input",
+        "address": 13068,
+        "datatype": "uint32",
+        "bit": 0,
+        "invalid": [
+          4294967295
+        ]
+      },
+      {
+        "name": "BDC_T_Sensor_Short_Circuit_Alarm",
+        "type": "input",
+        "address": 13068,
+        "datatype": "uint32",
+        "bit": 1,
+        "invalid": [
+          4294967295
+        ]
+      }
+    ]
+  }
+}
