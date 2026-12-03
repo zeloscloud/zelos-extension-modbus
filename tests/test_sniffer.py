@@ -111,7 +111,7 @@ def test_reply_without_its_request_is_dropped():
     assert len(seen) == 1 and sniffer.replies == 2
 
 
-def test_unanswered_request_does_not_pair_with_a_later_reply():
+def test_reply_pairs_with_the_request_heard_last():
     other = frame("010300640001")
     seen, sniffer = heard(READ, other, frame("0103020063"))
     assert values(seen) == [(1, RegisterType.HOLDING, 100, (99,))]
@@ -135,7 +135,8 @@ def test_single_write_tracing_can_be_turned_off_and_the_windows_set():
     assert seen == [] and (sniffer.requests, sniffer.replies) == (2, 0)
     seen, _ = heard(WRITE, WRITE, sniffer=Sniffer(echo_window_ns=5 * MS))  # the echo: +10 ms
     assert seen == []
-    sniffer = Sniffer(reply_window_ns=50 * MS)
+    sniffer = Sniffer(reply_window_ns=50 * MS, echo_window_ns=5000 * MS)
+    assert sniffer.echo_window_ns == 50 * MS  # never longer than the reply window
     sniffer.feed(READ, 0)
     assert sniffer.feed(REPLY, 60 * MS) == [] and sniffer.late == {1}
 
@@ -214,7 +215,7 @@ def test_request_is_not_held_back_as_the_reply_to_an_unanswered_one():
     assert (sniffer.requests, sniffer.other_bytes) == (2, 0)
 
 
-def test_reply_after_a_missed_request_is_not_decoded():
+def test_reply_after_a_corrupted_request_is_not_decoded():
     corrupt = bytearray(frame("01 03 0064 0001"))
     corrupt[-1] ^= 0xFF
     seen, sniffer = heard(READ, bytes(corrupt), frame("01 03 02 0063"))
