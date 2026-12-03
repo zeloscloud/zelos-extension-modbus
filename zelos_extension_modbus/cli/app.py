@@ -244,7 +244,7 @@ def _map_source(dev_config: dict[str, Any]) -> dict[str, Any]:
 def _listen_connection(
     conn_config: dict[str, Any], name: str, advanced: dict[str, Any]
 ) -> ListenConnection:
-    """A `listen_only` connection; a device there is a unit ID and, optionally, a map file."""
+    """A `listen_only` connection; a device there is a unit ID and, optionally, a map."""
     link = link_kwargs(conn_config)
     del link["transport"]
     tuning = {kwarg: advanced[key] for key, kwarg in LISTEN_KEYS.items() if key in advanced}
@@ -252,10 +252,11 @@ def _listen_connection(
 
 
 def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str) -> ListenDevice:
-    if dev_config.get("register_map", "file") != "file":
+    source = _map_source(dev_config)
+    if "map_loader" in source:
         _exit_on(
             f"Connection '{conn.name}' is listen-only: a device there takes a register map "
-            "file or none (SunSpec discovery needs to send requests)."
+            "file, a device map or none (SunSpec discovery needs to send requests)."
         )
     if name == STATUS_EVENT:
         _exit_on(f"Invalid device Name {name!r} on listen-only connection '{conn.name}'.")
@@ -264,7 +265,7 @@ def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str
     return ListenDevice(
         conn,
         unit_id=dev_config.get("unit_id", 1),
-        register_map=_load_register_map(dev_config.get("register_map_file")),
+        register_map=source["register_map"],
         name=name or None,
     )
 
