@@ -56,6 +56,12 @@ DEVICE_KEYS = (
     "demote_after",
     "demote_max_s",
 )
+#: `advanced` keys of a listen-only connection -> ListenConnection kwargs.
+LISTEN_KEYS = {
+    "listen_reply_window": "reply_window",
+    "listen_echo_window": "echo_window",
+    "listen_single_writes": "single_writes",
+}
 #: Map `device` block keys that only the map sets.
 MAP_DEVICE_KEYS = ("min_rate", "close_after_sweep")
 
@@ -220,11 +226,14 @@ def _map_source(dev_config: dict[str, Any]) -> dict[str, Any]:
     return {"register_map": _load_register_map(dev_config.get("register_map_file"))}
 
 
-def _listen_connection(conn_config: dict[str, Any], name: str) -> ListenConnection:
+def _listen_connection(
+    conn_config: dict[str, Any], name: str, advanced: dict[str, Any]
+) -> ListenConnection:
     """A `listen_only` connection; a device there is a unit ID and, optionally, a map file."""
     link = link_kwargs(conn_config)
     del link["transport"]
-    return ListenConnection(name=name or None, **link)
+    tuning = {kwarg: advanced[key] for key, kwarg in LISTEN_KEYS.items() if key in advanced}
+    return ListenConnection(name=name or None, **link, **tuning)
 
 
 def _listen_device(conn: ListenConnection, dev_config: dict[str, Any], name: str) -> ListenDevice:
@@ -268,7 +277,7 @@ def _create_connections(
         name = (conn_config.get("name") or "").strip()
         _exit_on(name_error(name, "connection Name", RESERVED_CONNECTION_NAMES))
         if listens(conn_config):
-            conn = _listen_connection(conn_config, name)
+            conn = _listen_connection(conn_config, name, advanced)
         else:
             conn = ModbusConnection(
                 name=name or None,

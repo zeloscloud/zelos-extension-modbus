@@ -130,6 +130,16 @@ def test_single_write_is_confirmed_by_an_echo_that_follows_at_once():
     assert values(seen) == [(1, RegisterType.COIL, 7, (True,))]
 
 
+def test_single_write_tracing_can_be_turned_off_and_the_windows_set():
+    seen, sniffer = heard(WRITE, WRITE, sniffer=Sniffer(single_writes=False))
+    assert seen == [] and (sniffer.requests, sniffer.replies) == (2, 0)
+    seen, _ = heard(WRITE, WRITE, sniffer=Sniffer(echo_window_ns=5 * MS))  # the echo: +10 ms
+    assert seen == []
+    sniffer = Sniffer(reply_window_ns=50 * MS)
+    sniffer.feed(READ, 0)
+    assert sniffer.feed(REPLY, 60 * MS) == [] and sniffer.late == {1}
+
+
 def test_single_write_sent_again_after_a_timeout_is_a_retry():
     sniffer = Sniffer()
     assert sniffer.feed(WRITE, 0) == []

@@ -27,7 +27,7 @@ from zelos_extension_modbus.client import (
 )
 from zelos_extension_modbus.constants import Transport, trace_layout
 from zelos_extension_modbus.register_map import Register, RegisterMap
-from zelos_extension_modbus.sniffer import REPLY_WINDOW_NS, Seen, Sniffer
+from zelos_extension_modbus.sniffer import ECHO_WINDOW_NS, REPLY_WINDOW_NS, Seen, Sniffer
 
 logger = logging.getLogger(__name__)
 
@@ -63,7 +63,11 @@ class ListenConnection:
         stopbits: int = 1,
         bytesize: int = 8,
         name: str | None = None,
+        reply_window: float = REPLY_WINDOW_NS / 1e9,
+        echo_window: float = ECHO_WINDOW_NS / 1e9,
+        single_writes: bool = True,
     ) -> None:
+        """``reply_window``, ``echo_window`` (s) and ``single_writes``: see ``Sniffer``."""
         self.serial_port = serial_port
         self.baudrate = baudrate
         self.parity = parity
@@ -74,7 +78,7 @@ class ListenConnection:
         self.connected = False
         self.connect_error = ""
         self.state: str | None = None  # the last report's reading
-        self.sniffer = Sniffer()
+        self.sniffer = Sniffer(int(reply_window * 1e9), int(echo_window * 1e9), single_writes)
         self._port: serial.SerialBase | None = None
         self._running = False
         self._reported = (0, 0, 0)
@@ -214,7 +218,8 @@ class ListenConnection:
         for unit in sorted(self.sniffer.late - self._late):
             logger.warning(
                 f"{self._connection_str}: unit {unit} answers more than "
-                f"{REPLY_WINDOW_NS / 1e9:g} s after the request: those replies are not decoded"
+                f"{self.sniffer.reply_window_ns / 1e9:g} s after the request: those replies "
+                "are not decoded"
             )
         self._late |= self.sniffer.late
         self._periods.append(period)

@@ -42,6 +42,7 @@ MAX_STRAYS = 2
 #: Bytes that read as a request too are the reply only if they start within this long
 #: of the request (ns): above a device's turnaround, below a master's timeout.
 ECHO_WINDOW_NS = 100_000_000
+# Both windows are the defaults of ``Sniffer``'s settings.
 #: A started frame with no byte for this long is abandoned (ns): one stray byte
 #: must not hold up a slow bus.
 IDLE_NS = 100_000_000
@@ -214,7 +215,16 @@ def _confirmed(request: _Request, reply: bytes, time_ns: int) -> list[Seen]:
 class Sniffer:
     """Feed it the bytes heard; it returns what devices confirmed and counts the traffic."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        reply_window_ns: int = REPLY_WINDOW_NS,
+        echo_window_ns: int = ECHO_WINDOW_NS,
+        single_writes: bool = True,
+    ) -> None:
+        """``single_writes`` off: an FC 5/6 echo is never taken for a confirmation."""
+        self.reply_window_ns = reply_window_ns
+        self.echo_window_ns = echo_window_ns
+        self.single_writes = single_writes
         self._buffer = bytearray()
         self._ends: list[int] = []  # bytes buffered once each chunk had arrived
         # Each chunk's (time_ns, clock_ns, clock its bytes arrived no earlier than).
@@ -226,7 +236,7 @@ class Sniffer:
         self.replies = 0  # valid replies heard (exceptions included)
         self.other_bytes = 0  # bytes that were part of no frame decoded here
         self.units: set[int] = set()  # units that replied
-        self.late: set[int] = set()  # units that replied past REPLY_WINDOW_NS: not decoded
+        self.late: set[int] = set()  # units that replied past the reply window: not decoded
 
     def reset(self) -> None:
         """Forget the bytes and the request held (the port was reopened); counts stay."""
@@ -312,9 +322,9 @@ class Sniffer:
         return (
             pending is not None
             and _answers(pending, reply)
-            and started_ns - pending.since_ns <= ECHO_WINDOW_NS
+            and started_ns - pending.since_ns <= self.echo_window_ns
             # A read repeated byte for byte is the master's retry.
-            and (pending.fc in (5, 6) or request != pending.frame)
+            and (self.single_writes if pending.fc in (5, 6) else request != pending.frame)
         )
 
     def _request(self, raw: bytes, since_ns: int) -> None:
@@ -332,7 +342,7 @@ class Sniffer:
             return []
         if pending.fc not in (5, 6) and pending.raw.startswith(raw):
             return []  # the request again, cut short: CRC and all, it is the request's start
-        if started_ns - pending.since_ns > REPLY_WINDOW_NS:
+        if started_ns - pending.since_ns > self.reply_window_ns:
             self.late.add(frame[0])
             return []
         return _confirmed(pending, frame, time_ns)
