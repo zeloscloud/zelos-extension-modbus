@@ -8,7 +8,7 @@ A Zelos extension for the Modbus protocol. Read, write, and monitor registers fr
 - 📊 **All register types**: Holding, input, coils, and discrete inputs
 - 📄 **Register map files**: Define your device layout in a simple JSON file
 - ☀️ **SunSpec discovery**: Inverters, meters and batteries map themselves at connect ([SUNSPEC.md](SUNSPEC.md))
-- 📚 **Device library**: Bundled read-only maps for known devices ([list](#device-library))
+- 📚 **Device library**: Bundled read-only maps for known devices, set by Auto-configure where the device identifies itself ([list](#device-library))
 - 🔍 **Auto-scan**: A device without a map finds its registers at start and streams them
 - ✏️ **Read & write actions**: Interactive register access from the Zelos App
 
@@ -219,6 +219,8 @@ Set a device's Register Map to `library` and pick its Device Map. The maps are b
 | Eastron | `eastron/sdm120`, `eastron/sdm230`, `eastron/sdm630` | SDM energy meters |
 | KEBA | `keba/kecontact_p30` | KeContact P30 (unit ID 255) |
 
+Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, DEIF AGC 150, Schneider iEM3150/iEM3155 and KEBA KeContact P30 (unit 255). It reads the identity the vendor documents (a controller name, a product ID, a product code) from each device that answered. Scan Device names the match in its report, and Verify Map checks a device against its bundled map.
+
 To adapt a bundled map, save a copy with `save_map` and use it as a Register Map File.
 
 ## Find and scan
@@ -241,7 +243,7 @@ With the extension stopped, the same runs as actions:
 
 | Action | Description |
 |--------|-------------|
-| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, SunSpec where detected |
+| `auto_config` | The config form's Auto-configure, and `discover`: finds devices and adds them to the config, with SunSpec or a bundled device map where detected |
 | `scan_device` | Full scan of a host or serial port; slow |
 | `verify_map` | Check a map file against the device register by register |
 | `list_serial_ports` | Serial ports on the agent's machine |
