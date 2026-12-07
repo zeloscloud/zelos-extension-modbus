@@ -550,7 +550,7 @@ class TestAutoConfig:
         """One match is set; a chosen map is kept; several matches are left to the user."""
         tcp = {"transport": "tcp", "host": "h", "port": 502, "at": "h:502", "reply": ""}
         found = [
-            tcp | {"unit_id": 1, "device_maps": ["victron/evcs"]},
+            tcp | {"unit_id": 1, "device_maps": ["keba/kecontact_p30"]},
             tcp | {"unit_id": 2, "device_maps": ["deif/agc_150"]},
             tcp | {"unit_id": 3, "device_maps": ["x/a", "x/b"]},
             tcp | {"unit_id": 4, "device_maps": ["deif/agc_150"]},
@@ -560,7 +560,7 @@ class TestAutoConfig:
         conn = {"host": "h", "port": 502, "devices": devices}
         got, _, _ = self._run(monkeypatch, found)(config={"connections": [conn]})
         assert got["message"] == (
-            "h:502: found units 1 (device map set to victron/evcs), "
+            "h:502: found units 1 (device map set to keba/kecontact_p30), "
             "2 (deif/agc_150 detected, register map kept), "
             "3 (choose device map x/a or x/b), "
             "4 (device map set to deif/agc_150); added 1, 3."
@@ -568,7 +568,7 @@ class TestAutoConfig:
         assert got["config"]["connections"][0]["devices"] == [
             {"unit_id": 2, "register_map_file": "m"},
             {"unit_id": 4, "device_map": "deif/agc_150", "register_map": "library"},
-            {"unit_id": 1, "register_map": "library", "device_map": "victron/evcs"},
+            {"unit_id": 1, "register_map": "library", "device_map": "keba/kecontact_p30"},
             {"unit_id": 3},
         ]
 

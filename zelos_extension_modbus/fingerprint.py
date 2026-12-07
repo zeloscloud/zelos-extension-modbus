@@ -23,8 +23,8 @@ from zelos_extension_modbus.register_map import Register, load_library_map
 class Fingerprint:
     """What identifies a map's device.
 
-    ``registers``: `<event>.<name>` -> a pattern for the whole value as text, or
-    a tuple of values. ``device_id``: FC 43/14 object -> pattern.
+    ``registers``: `<event>.<name>` -> a pattern for the whole value as text.
+    ``device_id``: FC 43/14 object -> pattern.
     """
 
     map: str
@@ -40,12 +40,6 @@ FINGERPRINTS = [
     Fingerprint("schneider/iem3150", device_id=_SCHNEIDER | {"ProductCode": "A9MEM3[123]50"}),
     Fingerprint("schneider/iem3155", device_id=_SCHNEIDER | {"ProductCode": "A9MEM3[123]55"}),
     Fingerprint("deif/agc_150", {"Counter.Controller_name": "AGC150GEN"}),
-    Fingerprint(
-        "victron/evcs",
-        {"Holding_registers.Product_ID": (0xC024, 0xC025, 0xC026)},
-        unit=1,
-        tcp=True,
-    ),
     # The GX system service: its serial is the gateway's MAC address (not one pair repeated).
     Fingerprint(
         "victron/gx_system",
@@ -83,12 +77,8 @@ class _Silent(Exception):
     """The unit did not answer a read."""
 
 
-def _fits(reg: Register, value: Any, want: Any) -> bool:
-    if value is None:
-        return False
-    if isinstance(want, tuple):
-        return value in want
-    return re.fullmatch(want, str(value)) is not None
+def _fits(value: Any, want: str) -> bool:
+    return value is not None and re.fullmatch(want, str(value)) is not None
 
 
 async def detect_maps(link: Any, unit: int, identity: dict[str, Any]) -> list[str]:
@@ -116,7 +106,7 @@ async def detect_maps(link: Any, unit: int, identity: dict[str, Any]) -> list[st
         try:
             for path, want in fp.registers.items():
                 reg = _by_path(fp.map)[path]
-                if not _fits(reg, await value(reg), want):
+                if not _fits(await value(reg), want):
                     break
             else:
                 found.append(fp.map)
