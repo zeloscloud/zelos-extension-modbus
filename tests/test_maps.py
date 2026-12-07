@@ -1,12 +1,16 @@
-"""Bundled device maps: each loads read-only, and vendor test vectors decode."""
+"""Bundled device maps: each loads read-only, vendor test vectors decode, and each
+fingerprint matches its own device only."""
 
+import asyncio
 import struct
 
 import pytest
 
 from zelos_extension_modbus.cli.app import _map_source
-from zelos_extension_modbus.client import decode_register
+from zelos_extension_modbus.client import READ_METHODS, decode_register
+from zelos_extension_modbus.fingerprint import FINGERPRINTS, _by_path, detect_maps
 from zelos_extension_modbus.register_map import library_maps, load_library_map
+from zelos_extension_modbus.scan import BUDGETS, Reply
 
 
 def test_every_bundled_map_loads_read_only():
@@ -46,3 +50,127 @@ def test_library_map_source():
     assert _map_source(device)["register_map"].name == "victron_gx_system"
     with pytest.raises(SystemExit):
         _map_source(device | {"device_map": "victron/gx_sistem"})
+
+
+class _Device:
+    """A link to one device: wire words per (table, address); ``fill`` answers the rest."""
+
+    def __init__(self, image=None, transport="tcp", fill=None):
+        self.endpoint, self.image, self.fill, self.requests = (
+            {"transport": transport},
+            image,
+            fill,
+            0,
+        )
+
+    async def request(self, method, unit, address, count):
+        self.requests += 1
+        table = next(t for t, m in READ_METHODS.items() if m == method)
+        words = [
+            (self.image or {}).get((table, a), self.fill) for a in range(address, address + count)
+        ]
+        return Reply(exc=2) if None in words else Reply(values=words)
+
+
+def _text(table, address, text, count):
+    words = struct.unpack(f">{count}H", text.encode().ljust(2 * count, b"\0"))
+    return {(table, address + i): w for i, w in enumerate(words)}
+
+
+def _u32(table, address, value):
+    return {(table, address): value >> 16, (table, address + 1): value & 0xFFFF}
+
+
+SCHNEIDER = {"VendorName": "Schneider Electric", "ProductCode": "A9MEM3255"}
+
+
+@pytest.mark.parametrize(
+    ("maps", "unit", "transport", "image", "device_id"),
+    [
+        # Identity values as the vendor documents print them, at wire addresses.
+        (["deif/agc_150"], 3, "rtu", _text("input", 770, "AGC150GEN", 6), {}),
+        (["victron/evcs"], 1, "tcp", {("holding", 5000): 0xC024}, {}),
+        (["victron/gx_system"], 100, "tcp", _text("holding", 800, "a1b2c3e4f5a6", 6), {}),
+        (["keba/kecontact_p30"], 255, "tcp", _u32("holding", 1016, 304111), {}),
+        (["schneider/iem3155"], 1, "rtu", {}, SCHNEIDER),
+        # Not the device: another unit ID, another transport, a device answering anything.
+        ([], 1, "tcp", _u32("holding", 1016, 304111), {}),
+        ([], 1, "tcp", _text("holding", 800, "a1b2c3e4f5a6", 6), {}),
+        ([], 1, "rtu", {("holding", 5000): 0xC024}, {}),
+        ([], 100, "tcp", _text("holding", 800, "abababababab", 6), {}),
+        *(
+            ([], unit, "tcp", fill, {})
+            for unit in (1, 100, 255)
+            for fill in (0, 0x8000, 0xFFFF, 0x3030)
+        ),
+    ],
+)
+def test_fingerprint_matches_its_device_only(maps, unit, transport, image, device_id):
+    fill = image if isinstance(image, int) else None
+    link = _Device(None if fill is not None else image, transport, fill)
+    loop = asyncio.new_event_loop()  # asyncio.run would drop the loop later tests share
+    found = loop.run_until_complete(detect_maps(link, unit, {"device_id": device_id}))
+    loop.close()
+    assert found == maps
+    assert link.requests <= BUDGETS["fingerprint"][0]
+
+
+def test_fingerprints_name_registers_of_their_maps():
+    for fp in FINGERPRINTS:
+        assert set(fp.registers) <= set(_by_path(fp.map)), fp.map
+
+
+def test_a_silent_unit_is_left_after_one_read():
+    class Silent(_Device):
+        async def request(self, *args, **kwargs):
+            self.requests += 1
+            return Reply()
+
+    link = Silent()
+    loop = asyncio.new_event_loop()
+    assert loop.run_until_complete(detect_maps(link, 1, {})) == []
+    loop.close()
+    assert link.requests == 1
+
+
+def test_a_reply_shorter_than_the_register_is_no_match():
+    class Short(_Device):
+        async def request(self, *args, **kwargs):
+            return Reply(values=[8007])  # one word, whatever was asked
+
+    loop = asyncio.new_event_loop()
+    assert loop.run_until_complete(detect_maps(Short(), 255, {})) == []
+    loop.close()
+
+
+def test_discovery_and_scan_report_the_device_map():
+    """The call sites, against a server: Auto-configure's search names the map, and
+    Scan Device names it and still drafts."""
+    from conftest import await_listening, free_port
+    from pymodbus.datastore import ModbusDeviceContext, ModbusServerContext, ModbusSparseDataBlock
+    from pymodbus.server import ModbusTcpServer
+
+    from zelos_extension_modbus.scan import discover, scan
+
+    async def run():
+        block = ModbusSparseDataBlock({1: 7, 5001: 0xC024})  # +1: pymodbus offset
+        context = ModbusServerContext(devices=ModbusDeviceContext(hr=block), single=True)
+        port = free_port()
+        server = ModbusTcpServer(context, address=("127.0.0.1", port))
+        serving = asyncio.create_task(server.serve_forever())
+        await await_listening(port)
+        ep = {"transport": "tcp", "host": "127.0.0.1", "port": port}
+        try:
+            found = (await discover([dict(ep)]))["found"]
+            report = (await scan(dict(ep), windows=[(0, 9)], delay_ms=0))["report"]
+        finally:
+            await server.shutdown()
+            serving.cancel()
+        return found[0], report["devices"][0]
+
+    loop = asyncio.new_event_loop()
+    found, device = loop.run_until_complete(run())
+    loop.close()
+    want = ["victron/evcs"]
+    assert found["device_maps"] == want and device["device_maps"]["maps"] == want
+    assert device["tables"]["holding"]["ranges"] == [[1, 1]]
