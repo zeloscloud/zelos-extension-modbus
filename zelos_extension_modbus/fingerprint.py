@@ -41,7 +41,10 @@ FINGERPRINTS = [
     Fingerprint("schneider/iem3155", device_id=_SCHNEIDER | {"ProductCode": "A9MEM3[123]55"}),
     Fingerprint("deif/agc_150", {"Counter.Controller_name": "AGC150GEN"}),
     Fingerprint(
-        "victron/evcs", {"Holding_registers.Product_ID": (0xC024, 0xC025, 0xC026)}, tcp=True
+        "victron/evcs",
+        {"Holding_registers.Product_ID": (0xC024, 0xC025, 0xC026)},
+        unit=1,
+        tcp=True,
     ),
     # The GX system service: its serial is the gateway's MAC address (not one pair repeated).
     Fingerprint(

@@ -219,7 +219,7 @@ Set a device's Register Map to `library` and pick its Device Map. The maps are b
 | Eastron | `eastron/sdm120`, `eastron/sdm230`, `eastron/sdm630` | SDM energy meters |
 | KEBA | `keba/kecontact_p30` | KeContact P30 (unit ID 255) |
 
-Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station, DEIF AGC 150, Schneider iEM3150/iEM3155 and KEBA KeContact P30 (unit 255). It reads the identity the vendor documents (a controller name, a product ID, a product code) from each device that answered. Scan Device names the match in its report, and Verify Map checks a device against its bundled map.
+Auto-configure sets the Device Map on a device it recognises: Victron GX `system` (unit 100) and EV Charging Station (unit 1), DEIF AGC 150, Schneider iEM3150/iEM3155 and KEBA KeContact P30 (unit 255). It reads the identity the vendor documents (a controller name, a product ID, a product code) from each device that answered. Where a unit ID is shown, the device is recognised on that unit ID only: give it if the search finds the device on another. Scan Device names the match in its report, and Verify Map checks a device against its bundled map.
 
 To adapt a bundled map, save a copy with `save_map` and use it as a Register Map File.
 

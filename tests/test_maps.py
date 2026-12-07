@@ -97,6 +97,7 @@ SCHNEIDER = {"VendorName": "Schneider Electric", "ProductCode": "A9MEM3255"}
         ([], 1, "tcp", _u32("holding", 1016, 304111), {}),
         ([], 1, "tcp", _text("holding", 800, "a1b2c3e4f5a6", 6), {}),
         ([], 1, "rtu", {("holding", 5000): 0xC024}, {}),
+        ([], 2, "tcp", {("holding", 5000): 0xC024}, {}),
         ([], 100, "tcp", _text("holding", 800, "abababababab", 6), {}),
         *(
             ([], unit, "tcp", fill, {})
