@@ -1,0 +1,70 @@
+{
+  "name": "victron_gx_heatpump",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.heatpump. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "heatpump": [
+      {
+        "name": "ProductId",
+        "address": 5500,
+        "datatype": "uint16",
+        "description": "Product ID"
+      },
+      {
+        "name": "State",
+        "address": 5501,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Error",
+          "2": "Startup",
+          "3": "Heating",
+          "4": "Cooling"
+        },
+        "description": "Heatpump state"
+      },
+      {
+        "name": "Temperature",
+        "address": 5506,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Current temperature of medium (room, water)"
+      },
+      {
+        "name": "TargetTemperature",
+        "address": 5507,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Target temperature of medium"
+      },
+      {
+        "name": "CustomName",
+        "address": 5510,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Ac": [
+      {
+        "name": "Power",
+        "address": 5502,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Power consumed by heatpump"
+      },
+      {
+        "name": "Energy_Forward",
+        "address": 5504,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Total energy consumed"
+      }
+    ]
+  }
+}

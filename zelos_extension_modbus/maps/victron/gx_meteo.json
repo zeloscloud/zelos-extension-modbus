@@ -1,0 +1,58 @@
+{
+  "name": "victron_gx_meteo",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.meteo. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "meteo": [
+      {
+        "name": "Irradiance",
+        "address": 3600,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "W/m^2",
+        "description": "Solar irradiance"
+      },
+      {
+        "name": "WindSpeed",
+        "address": 3601,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "m/s",
+        "description": "Wind speed"
+      },
+      {
+        "name": "CellTemperature",
+        "address": 3602,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Cell temperature of sensor"
+      },
+      {
+        "name": "ExternalTemperature",
+        "address": 3603,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "External temperature"
+      },
+      {
+        "name": "ExternalTemperature2",
+        "address": 3604,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "External temperature \u2013 second sensor. Only available on IMT SI-RS485TC-3T-MB running firmware 2.01 or later"
+      },
+      {
+        "name": "CustomName",
+        "address": 3610,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

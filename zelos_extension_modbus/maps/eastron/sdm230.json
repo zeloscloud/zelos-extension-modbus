@@ -1,0 +1,124 @@
+{
+  "name": "eastron_sdm230",
+  "description": "Eastron SDM230-Modbus (document written for the SDM230-2T) energy meter (Modbus RTU, RS485; input registers, function 04). From 'Eastron SDM230-2T Smart Meter Modbus Protocol Implementation V1.1', https://www.eastroneurope.com/images/uploads/products/protocol/SDM230-MODBUS_Protocol.pdf (sha256 0df6f0d05c55). Addresses are the 3X register numbers minus 30000 (holding: 4X minus 400000). Values are float32, most significant register first; every read is an even number of registers. At most 60 registers per request. Read-only.",
+  "device": {
+    "address_base": 1,
+    "max_read_gap": 0,
+    "max_block_size": 60
+  },
+  "events": {
+    "Input_Registers": [
+      {
+        "name": "Phase_1_line_to_neutral_volts",
+        "address": 1,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Phase 1 line to neutral volts."
+      },
+      {
+        "name": "Phase_1_current",
+        "address": 7,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Phase 1 current."
+      },
+      {
+        "name": "Phase_1_power",
+        "address": 13,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "W",
+        "description": "Phase 1 power."
+      },
+      {
+        "name": "Phase_1_apparent_power",
+        "address": 19,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "VA",
+        "description": "Phase 1 apparent power."
+      },
+      {
+        "name": "Phase_1_reactive_power",
+        "address": 25,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "var",
+        "description": "Phase 1 reactive power."
+      },
+      {
+        "name": "Phase_1_power_factor",
+        "address": 31,
+        "type": "input",
+        "datatype": "float32",
+        "description": "Phase 1 power factor"
+      },
+      {
+        "name": "Phase_1_phase_angle",
+        "address": 37,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "\u00b0",
+        "description": "Phase 1 phase angle."
+      },
+      {
+        "name": "Frequency_of_supply_voltages",
+        "address": 71,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "Hz",
+        "description": "Frequency of supply voltages."
+      },
+      {
+        "name": "Import_active_energy_since_last_reset",
+        "address": 73,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Import active energy since last reset"
+      },
+      {
+        "name": "Export_active_energy_since_last_reset",
+        "address": 75,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Export active energy since last reset"
+      },
+      {
+        "name": "Import_reactive_energy_since_last_reset",
+        "address": 77,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Import reactive energy since last reset"
+      },
+      {
+        "name": "Export_reactive_energy_since_last_reset",
+        "address": 79,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Export reactive energy since last reset"
+      },
+      {
+        "name": "Total_active_energy",
+        "address": 343,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kWh",
+        "description": "Total active energy"
+      },
+      {
+        "name": "Total_reactive_energy",
+        "address": 345,
+        "type": "input",
+        "datatype": "float32",
+        "unit": "kvarh",
+        "description": "Total reactive energy"
+      }
+    ]
+  }
+}

@@ -717,6 +717,7 @@ def test_action_flags_are_pinned():
         "verify_map": (True, True),
         "auto_config": (True, True),
         "list_serial_ports": (True, True),
+        "list_device_maps": (True, True),
     }
     actual = {a.__name__: (a._action.read_only, a._action.hidden) for a in actions.ALL_ACTIONS}
     assert actual == expected

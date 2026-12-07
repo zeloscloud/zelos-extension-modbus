@@ -1,0 +1,548 @@
+{
+  "name": "victron_gx_system",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.system. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "system": [
+      {
+        "name": "Serial",
+        "address": 800,
+        "datatype": "string",
+        "length": 6,
+        "description": "Serial (System). System value -> MAC address of CCGX (represented as string)"
+      },
+      {
+        "name": "DateAndTime",
+        "address": 830,
+        "datatype": "uint64",
+        "unit": "s",
+        "description": "System time in UTC"
+      },
+      {
+        "name": "FirmwareVersion",
+        "address": 834,
+        "datatype": "uint16",
+        "description": "GX firmware major version. Render in hexadecimal to get the text version"
+      }
+    ],
+    "Relay": [
+      {
+        "name": "0_State",
+        "address": 806,
+        "datatype": "uint16",
+        "values": {
+          "0": "Open",
+          "1": "Closed"
+        },
+        "description": "CCGX Relay 1 state"
+      },
+      {
+        "name": "1_State",
+        "address": 807,
+        "datatype": "uint16",
+        "values": {
+          "0": "Open",
+          "1": "Closed"
+        },
+        "description": "CCGX Relay 2 state. Relay 1 is available on Venus GX only."
+      }
+    ],
+    "Ac": [
+      {
+        "name": "ActiveIn_Source",
+        "address": 826,
+        "datatype": "int16",
+        "values": {
+          "0": "Not available",
+          "1": "Grid",
+          "2": "Generator",
+          "3": "Shore power",
+          "240": "Not connected"
+        },
+        "description": "Active input source. 0 indicates that there is an active input, but it is not configured under Settings \u2192 System setup."
+      },
+      {
+        "name": "ConsumptionOnInput_L1_Power",
+        "address": 872,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power between meter and inverter/charger, L1. This is the power shown on the overview in the Loads box"
+      },
+      {
+        "name": "ConsumptionOnInput_L2_Power",
+        "address": 874,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power between meter and inverter/charger, L2"
+      },
+      {
+        "name": "ConsumptionOnInput_L3_Power",
+        "address": 876,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power between meter and inverter/charger, L3"
+      },
+      {
+        "name": "ConsumptionOnOutput_L1_Power",
+        "address": 878,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power on output of inverter/charger, L1"
+      },
+      {
+        "name": "ConsumptionOnOutput_L2_Power",
+        "address": 880,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power on output of inverter/charger, L2"
+      },
+      {
+        "name": "ConsumptionOnOutput_L3_Power",
+        "address": 882,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Power on output of inverter/charger, L3"
+      },
+      {
+        "name": "PvOnOutput_L1_Power",
+        "address": 884,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on output L1. Summation of all AC-Coupled PV Inverters on the output"
+      },
+      {
+        "name": "PvOnOutput_L2_Power",
+        "address": 886,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on output L2"
+      },
+      {
+        "name": "PvOnOutput_L3_Power",
+        "address": 888,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on output L3"
+      },
+      {
+        "name": "PvOnGrid_L1_Power",
+        "address": 890,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on input L1. Summation of all AC-Coupled PV Inverters on the input"
+      },
+      {
+        "name": "PvOnGrid_L2_Power",
+        "address": 892,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on input L2"
+      },
+      {
+        "name": "PvOnGrid_L3_Power",
+        "address": 894,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on input L3"
+      },
+      {
+        "name": "PvOnGenset_L1_Power",
+        "address": 896,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on generator L1. Summation of all AC-Coupled PV Inverters on a generator. Bit theoretic; this will never be used."
+      },
+      {
+        "name": "PvOnGenset_L2_Power",
+        "address": 898,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on generator L2"
+      },
+      {
+        "name": "PvOnGenset_L3_Power",
+        "address": 900,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "PV - AC-coupled on generator L3"
+      },
+      {
+        "name": "Consumption_L1_Power",
+        "address": 902,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "AC Consumption L1. Power supplied by system to loads."
+      },
+      {
+        "name": "Consumption_L2_Power",
+        "address": 904,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "AC Consumption L2"
+      },
+      {
+        "name": "Consumption_L3_Power",
+        "address": 906,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "AC Consumption L3"
+      },
+      {
+        "name": "Grid_L1_Power",
+        "address": 908,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L1. Power supplied by Grid to system."
+      },
+      {
+        "name": "Grid_L2_Power",
+        "address": 910,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L2"
+      },
+      {
+        "name": "Grid_L3_Power",
+        "address": 912,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Grid L3"
+      },
+      {
+        "name": "Genset_L1_Power",
+        "address": 914,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Genset L1. Power supplied by Genset tot system."
+      },
+      {
+        "name": "Genset_L2_Power",
+        "address": 916,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Genset L2"
+      },
+      {
+        "name": "Genset_L3_Power",
+        "address": 918,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Genset L3"
+      }
+    ],
+    "Dc": [
+      {
+        "name": "Battery_Voltage",
+        "address": 840,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Battery Voltage (System). Battery Voltage determined from different measurements. In order of preference: BMV-voltage (V), Multi-DC-Voltage (CV), MPPT-DC-Voltage (ScV), Charger voltage"
+      },
+      {
+        "name": "Battery_Current",
+        "address": 841,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery Current (System). Postive: battery begin charged. Negative: battery being discharged"
+      },
+      {
+        "name": "Battery_Power",
+        "address": 842,
+        "datatype": "int16",
+        "unit": "W",
+        "description": "Battery Power (System). Postive: battery begin charged. Negative: battery being discharged"
+      },
+      {
+        "name": "Battery_Soc",
+        "address": 843,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "Battery State of Charge (System). Best battery state of charge, determined from different measurements."
+      },
+      {
+        "name": "Battery_State",
+        "address": 844,
+        "datatype": "uint16",
+        "values": {
+          "0": "idle",
+          "1": "charging",
+          "2": "discharging"
+        },
+        "description": "Battery state (System)"
+      },
+      {
+        "name": "Battery_ConsumedAmphours",
+        "address": 845,
+        "datatype": "uint16",
+        "scale": -0.1,
+        "unit": "Ah",
+        "description": "Battery Consumed Amphours (System)"
+      },
+      {
+        "name": "Battery_TimeToGo",
+        "address": 846,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "s",
+        "description": "Battery Time to Go (System). Special value: 0 = charging"
+      },
+      {
+        "name": "Pv_Power",
+        "address": 850,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "PV - DC-coupled power. Summation of output power of all connected Solar Chargers"
+      },
+      {
+        "name": "Pv_Current",
+        "address": 851,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "PV - DC-coupled current. Summation of output current of all connected Solar Chargers"
+      },
+      {
+        "name": "Charger_Power",
+        "address": 855,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Charger power"
+      },
+      {
+        "name": "System_Power",
+        "address": 860,
+        "datatype": "int16",
+        "unit": "W",
+        "description": "DC System Power. Power supplied by Battery to system."
+      },
+      {
+        "name": "Vebus_Current",
+        "address": 865,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "VE.Bus charge current (System). Current flowing from the Multi to the dc system. Negative: the other way around."
+      },
+      {
+        "name": "Vebus_Power",
+        "address": 866,
+        "datatype": "int16",
+        "unit": "W",
+        "description": "VE.Bus charge power (System). System value etc. AND: Positive: power flowing from the Multi to the dc system. Negative: the other way around."
+      },
+      {
+        "name": "InverterCharger_Current",
+        "address": 868,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Inverter/Charger current"
+      },
+      {
+        "name": "InverterCharger_Power",
+        "address": 870,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "Inverter/Charger power"
+      }
+    ],
+    "Pv": [
+      {
+        "name": "Disable",
+        "address": 847,
+        "datatype": "uint16",
+        "values": {
+          "0": "Enable PV inverters",
+          "1": "Disable PV inverters"
+        },
+        "description": "Disable PV inverters (System)"
+      }
+    ],
+    "SystemState": [
+      {
+        "name": "State",
+        "address": 930,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Low power",
+          "2": "VE.Bus Fault condition",
+          "3": "Bulk charging",
+          "4": "Absorption charging",
+          "5": "Float charging",
+          "6": "Storage mode",
+          "7": "Equalisation charging",
+          "8": "Passthru",
+          "9": "Inverting",
+          "10": "Assisting",
+          "244": "Battery Sustain",
+          "252": "External control",
+          "256": "Discharging",
+          "257": "Sustain",
+          "258": "Recharge",
+          "259": "Scheduled recharge"
+        },
+        "description": "System state. 244=Battery Sustain is due to Prefer Renewable Energy being enabled; 257=Sustain is because battery voltage dropped below the ESS dynamic cut-off"
+      },
+      {
+        "name": "LowSoc",
+        "address": 931,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "ESS low SOC. Battery at minimum configured SoC (Settings->ESS->Actual state of charge limit)"
+      },
+      {
+        "name": "BatteryLife",
+        "address": 932,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "ESS BatteryLife active. BatteryLife is active (in Settings->ESS->Mode)"
+      },
+      {
+        "name": "ChargeDisabled",
+        "address": 933,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "BMS charge disabled. BMS has disabled charging"
+      },
+      {
+        "name": "DischargeDisabled",
+        "address": 934,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "BMS discharge disabled. BMS has disabled discharge"
+      },
+      {
+        "name": "SlowCharge",
+        "address": 935,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "ESS slow charge. Slow-charging from grid (if battery has been left discharged for too long)"
+      },
+      {
+        "name": "UserChargeLimited",
+        "address": 936,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "User charge limited. User configured a charge limit of 0"
+      },
+      {
+        "name": "UserDischargeLimited",
+        "address": 937,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "User discharge limited. User configured a maximum inverter power of 0"
+      }
+    ],
+    "DynamicEss": [
+      {
+        "name": "Active",
+        "address": 5400,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Active"
+        },
+        "description": "Dynamic ESS state"
+      },
+      {
+        "name": "AllowGridFeedIn",
+        "address": 5401,
+        "datatype": "uint16",
+        "values": {
+          "0": "Not allowed",
+          "1": "Allowed"
+        },
+        "description": "Allow grid feed-in"
+      },
+      {
+        "name": "Available",
+        "address": 5402,
+        "datatype": "uint16",
+        "values": {
+          "0": "System is not capable of doing DynamicEss",
+          "1": "System is capable of doing DynamicEss"
+        },
+        "description": "Is Dynamic ESS available"
+      },
+      {
+        "name": "ChargeRate",
+        "address": 5403,
+        "datatype": "uint16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Calculated rate of charge/discharge"
+      },
+      {
+        "name": "ErrorCode",
+        "address": 5404,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "No ESS",
+          "2": "ESS mode",
+          "3": "No matching schedule",
+          "4": "SOC low",
+          "5": "Battery capacity not configured"
+        },
+        "description": "Error"
+      },
+      {
+        "name": "Restrictions",
+        "address": 5405,
+        "datatype": "uint16",
+        "values": {
+          "0": "No restrictions between battery and the grid",
+          "1": "Battery to grid energy flow is restricted",
+          "2": "Grid to battery energy flow is restricted",
+          "3": "No energy flow between battery and grid"
+        },
+        "description": "Active restrictions"
+      },
+      {
+        "name": "Strategy",
+        "address": 5406,
+        "datatype": "uint16",
+        "values": {
+          "0": "Target SOC",
+          "1": "Self-consumption",
+          "2": "Pro battery",
+          "3": "Pro grid"
+        },
+        "description": "Used strategy for current time slot"
+      },
+      {
+        "name": "TargetSoc",
+        "address": 5407,
+        "datatype": "uint16",
+        "unit": "%",
+        "description": "The set target SOC for this time slot"
+      }
+    ]
+  }
+}

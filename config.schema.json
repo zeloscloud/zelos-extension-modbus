@@ -60,14 +60,16 @@
                 "register_map": {
                   "type": "string",
                   "title": "Register Map",
-                  "description": "Where the device's register map comes from: a JSON file, or SunSpec discovery at connect (read-only, for SunSpec inverters, meters and batteries).",
+                  "description": "Where the device's register map comes from: a JSON file, SunSpec discovery at connect (read-only, for SunSpec inverters, meters and batteries), or a map bundled with the extension for a known device (read-only).",
                   "enum": [
                     "file",
-                    "sunspec"
+                    "sunspec",
+                    "library"
                   ],
                   "ui:enumNames": [
                     "Register map file",
-                    "SunSpec (auto-discover)"
+                    "SunSpec (auto-discover)",
+                    "Device library"
                   ],
                   "default": "file"
                 },
@@ -117,6 +119,28 @@
                           ]
                         }
                       }
+                    },
+                    {
+                      "properties": {
+                        "register_map": {
+                          "enum": [
+                            "library"
+                          ]
+                        },
+                        "device_map": {
+                          "type": "string",
+                          "title": "Device Map",
+                          "description": "The bundled register map for this device, as <vendor>/<map> (e.g. victron/gx_system). Choose from the list.",
+                          "ui:placeholder": "victron/gx_system",
+                          "ui:widget": "action-choices",
+                          "ui:options": {
+                            "action": "Modbus/list_device_maps"
+                          }
+                        }
+                      },
+                      "required": [
+                        "device_map"
+                      ]
                     }
                   ]
                 }
@@ -125,6 +149,7 @@
                 "unit_id",
                 "name",
                 "register_map",
+                "device_map",
                 "register_map_file",
                 "auto_scan",
                 "*"

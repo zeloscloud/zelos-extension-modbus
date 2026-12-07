@@ -1,0 +1,273 @@
+{
+  "name": "keba_kecontact_p40",
+  "description": "Read hazard: with the EMS failsafe armed (Failsafe Timeout Setting > 0) the guide says a received Modbus TCP command resets the failsafe timer and does not exclude read requests, so polling may keep the station out of failsafe after its energy manager has failed, and the station may enter failsafe when polling stops. KEBA KeContact P40 and P40 Pro, Modbus TCP, default unit ID 255, FC 03. Every register is a UINT32 that the station only returns on its own: one request per register, 2 words. Source: KeContact P40, P40 Pro Charging Station Modbus TCP Programmers Guide V 1.04, Document No. 135655, 11.2026, https://a.storyblok.com/f/40131/x/4c7b56ae59/kecontactp40modbustcp_pgen.pdf (sha256 ea7e89933746). \u00a9 KEBA 2025. All rights reserved. Known bug printed in the guide: software below 1.2.1 reports Energy Meter (1036) and E pres (1502) in Wh, so both read 10 times too low here. Left out: 1500 RFID tag (card UID) and the write-only registers. Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_block_size": 2,
+    "max_read_gap": 0,
+    "min_rate": 0.5
+  },
+  "events": {
+    "Current_measurement": [
+      {
+        "name": "Current_L1",
+        "address": 1008,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 1 (register in mA)"
+      },
+      {
+        "name": "Current_L2",
+        "address": 1010,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 2 (register in mA)"
+      },
+      {
+        "name": "Current_L3",
+        "address": 1012,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 3 (register in mA)"
+      }
+    ],
+    "Power_and_energy_measurements": [
+      {
+        "name": "Active_Power",
+        "address": 1020,
+        "datatype": "uint32",
+        "unit": "W",
+        "scale": 0.001,
+        "description": "Active power (register in mW)"
+      },
+      {
+        "name": "Energy_Meter",
+        "address": 1036,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "scale": 0.1,
+        "description": "Total energy, persistent (register in 0.1 Wh)"
+      },
+      {
+        "name": "U1",
+        "address": 1040,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 1"
+      },
+      {
+        "name": "U2",
+        "address": 1042,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 2"
+      },
+      {
+        "name": "U3",
+        "address": 1044,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 3"
+      },
+      {
+        "name": "PF",
+        "address": 1046,
+        "datatype": "uint32",
+        "unit": "%",
+        "scale": 0.1,
+        "description": "Power factor cos phi (register in 0.1 %)"
+      }
+    ],
+    "State_information": [
+      {
+        "name": "State",
+        "address": 1000,
+        "datatype": "uint32",
+        "values": {
+          "0": "Start-up",
+          "1": "Not ready for charging",
+          "2": "Ready for charging, waiting for the vehicle",
+          "3": "Charging",
+          "4": "Error",
+          "5": "Interrupted (temperature too high or suspended)"
+        },
+        "description": "State of the charging station"
+      },
+      {
+        "name": "Cable_State",
+        "address": 1004,
+        "datatype": "uint32",
+        "values": {
+          "0": "No cable plugged",
+          "1": "Cable connected to the station",
+          "3": "Cable connected to the station (socket variant: locked)",
+          "5": "Cable connected to the station and the vehicle",
+          "7": "Cable connected to the station and the vehicle (socket variant: locked)"
+        },
+        "description": "State of the charging cable. A cable variant only reports 3 and 7 and has no lock"
+      },
+      {
+        "name": "EVSE_Error_code",
+        "address": 1006,
+        "datatype": "uint32",
+        "values": {
+          "0": "No error",
+          "285212675": "Connector lock failure (Normal)",
+          "301989891": "Connector lock failure (System)",
+          "318767107": "Connector lock failure (Critical)",
+          "822083589": "EV communication error (Normal)",
+          "838860805": "EV communication error (System)",
+          "855638021": "EV communication error (Critical)",
+          "822083586": "Ground failure (Normal)",
+          "838860802": "Ground failure (System)",
+          "855638018": "Ground failure (Critical)",
+          "822083588": "High temperature (wait) (Normal)",
+          "838860804": "High temperature (wait) (System)",
+          "855638020": "High temperature (wait) (Critical)",
+          "285212676": "High temperature (wait) (Normal)",
+          "301989892": "High temperature (wait) (System)",
+          "318767108": "High temperature (wait) (Critical)",
+          "285212674": "Overcurrent failure (Normal)",
+          "301989890": "Overcurrent failure (System)",
+          "318767106": "Overcurrent failure (Critical)",
+          "285212673": "Internal unknown error (Normal)",
+          "301989889": "Internal unknown error (System)",
+          "318767105": "Internal unknown error (Critical)",
+          "553648129": "Internal unknown error (Normal)",
+          "570425345": "Internal unknown error (System)",
+          "587202561": "Internal unknown error (Critical)",
+          "822083585": "Internal unknown error (Normal)",
+          "838860801": "Internal unknown error (System)",
+          "855638017": "Internal unknown error (Critical)",
+          "285212678": "Session inconsistency (Normal)",
+          "301989894": "Session inconsistency (System)",
+          "318767110": "Session inconsistency (Critical)",
+          "285212677": "Power meter frozen (Normal)",
+          "301989893": "Power meter frozen (System)",
+          "318767109": "Power meter frozen (Critical)",
+          "553648130": "Power meter failure (Normal)",
+          "570425346": "Power meter failure (System)",
+          "587202562": "Power meter failure (Critical)",
+          "822083587": "Power switch failure (Normal)",
+          "838860803": "Power switch failure (System)",
+          "855638019": "Power switch failure (Critical)"
+        },
+        "description": "Visible while State is 4. Hex nibbles: location (1 BaseIo, 2 Metering, 3 Safety), severity (1 Normal, 2 System, 3 Critical), 00, specific code (4 nibbles)"
+      }
+    ],
+    "Product_information": [
+      {
+        "name": "Serial",
+        "address": 1014,
+        "datatype": "uint32",
+        "description": "Serial number of the charging station"
+      },
+      {
+        "name": "Product",
+        "address": 1016,
+        "datatype": "uint32",
+        "description": "Decimal digits: product family (4 = KC-P40), device current (1 = 16 A, 2 = 32 A), connector (1 cable, 2 socket), phases (1 = 1-phase, 2 = 3-phase, 3 = phase switching, 4 = rotation), metering (0 none, 1 energy meter, 2 MID, 3 legal meter), RFID (0 none, 1 RFID), button (0 none, 1 button). Example 4212311"
+      },
+      {
+        "name": "Firmware",
+        "address": 1018,
+        "datatype": "uint32",
+        "description": "Software package version, two decimal digits per part: 10000 is release 1.0.0"
+      },
+      {
+        "name": "HW_Revision_Device",
+        "address": 1700,
+        "datatype": "uint32",
+        "description": "Hardware revision of the device"
+      },
+      {
+        "name": "HW_Revision_MS10",
+        "address": 1702,
+        "datatype": "uint32",
+        "description": "Hardware revision of the KC-MS10"
+      }
+    ],
+    "Charging_limits": [
+      {
+        "name": "Max_Current",
+        "address": 1100,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Maximum charging current (register in mA)"
+      },
+      {
+        "name": "Curr_HW",
+        "address": 1110,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Maximum current the hardware supports (register in mA)"
+      },
+      {
+        "name": "Fast_Charging_State",
+        "address": 1200,
+        "datatype": "uint32",
+        "values": {
+          "0": "Fast charging deactivated",
+          "1": "Fast charging activated"
+        },
+        "description": "While active the current cannot be controlled over Modbus TCP"
+      }
+    ],
+    "Session_information": [
+      {
+        "name": "E_pres",
+        "address": 1502,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "scale": 0.1,
+        "description": "Energy transferred in the current session (register in 0.1 Wh)"
+      }
+    ],
+    "Phase_switching_settings": [
+      {
+        "name": "Phase_switching_source",
+        "address": 1550,
+        "datatype": "uint32",
+        "values": {
+          "0": "No phase toggle source",
+          "1": "OCPP",
+          "2": "REST API",
+          "3": "Modbus TCP"
+        },
+        "description": "Source that triggers phase switching"
+      },
+      {
+        "name": "Phase_switching_state",
+        "address": 1552,
+        "datatype": "uint32",
+        "values": {
+          "1": "Single-phase charging is used",
+          "3": "3-phase charging is possible"
+        },
+        "description": "How many phases can be used"
+      }
+    ],
+    "EMS_Failsafe_settings": [
+      {
+        "name": "Failsafe_current_setting",
+        "address": 1600,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Failsafe current (register in mA)"
+      },
+      {
+        "name": "Failsafe_Timeout_Setting",
+        "address": 1602,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Time between two Modbus TCP requests after which the station enters failsafe"
+      }
+    ]
+  }
+}

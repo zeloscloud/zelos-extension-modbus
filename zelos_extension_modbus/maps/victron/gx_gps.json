@@ -1,0 +1,65 @@
+{
+  "name": "victron_gx_gps",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.gps. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Position": [
+      {
+        "name": "Latitude",
+        "address": 2800,
+        "datatype": "int32",
+        "scale": 1e-07,
+        "unit": "\u00b0",
+        "description": "Latitude"
+      },
+      {
+        "name": "Longitude",
+        "address": 2802,
+        "datatype": "int32",
+        "scale": 1e-07,
+        "unit": "\u00b0",
+        "description": "Longitude"
+      }
+    ],
+    "gps": [
+      {
+        "name": "Course",
+        "address": 2804,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "\u00b0",
+        "description": "Course. Direction of movement 0-360 degrees"
+      },
+      {
+        "name": "Speed",
+        "address": 2805,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "m/s",
+        "description": "Speed. Speed in m/s"
+      },
+      {
+        "name": "Fix",
+        "address": 2806,
+        "datatype": "uint16",
+        "description": "GPS fix. 0: no fix, 1: fix"
+      },
+      {
+        "name": "NrOfSatellites",
+        "address": 2807,
+        "datatype": "uint16",
+        "description": "GPS number of satellites"
+      },
+      {
+        "name": "Altitude",
+        "address": 2808,
+        "datatype": "int32",
+        "scale": 0.1,
+        "unit": "m",
+        "description": "Altitude"
+      }
+    ]
+  }
+}

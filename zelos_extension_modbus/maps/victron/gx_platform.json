@@ -1,0 +1,37 @@
+{
+  "name": "victron_gx_platform",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.platform. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Vebus": [
+      {
+        "name": "Devices_0_Restore_FileIndex",
+        "address": 5810,
+        "datatype": "uint16",
+        "description": "Index of configuration to restore, starting with 0"
+      },
+      {
+        "name": "Devices_0_Restore_Action",
+        "address": 5811,
+        "datatype": "uint16",
+        "values": {
+          "1": "Restore backup"
+        },
+        "description": "Start restore"
+      },
+      {
+        "name": "Devices_0_Restore_Notify",
+        "address": 5812,
+        "datatype": "uint16",
+        "values": {
+          "0": "No result",
+          "2": "Success",
+          "102": "Error"
+        },
+        "description": "Notify when restore is complete"
+      }
+    ]
+  }
+}

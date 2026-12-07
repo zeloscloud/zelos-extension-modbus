@@ -1,0 +1,131 @@
+{
+  "name": "victron_gx_temperature",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.temperature. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "temperature": [
+      {
+        "name": "ProductId",
+        "address": 3300,
+        "datatype": "uint16",
+        "description": "Product ID"
+      },
+      {
+        "name": "Scale",
+        "address": 3301,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "description": "Temperature scale factor"
+      },
+      {
+        "name": "Offset",
+        "address": 3302,
+        "datatype": "int16",
+        "scale": 0.01,
+        "description": "Temperature offset"
+      },
+      {
+        "name": "TemperatureType",
+        "address": 3303,
+        "datatype": "uint16",
+        "values": {
+          "0": "Battery",
+          "1": "Fridge",
+          "2": "Generic",
+          "3": "Room",
+          "4": "Outdoor",
+          "5": "WaterHeater",
+          "6": "Freezer"
+        },
+        "description": "Temperature type"
+      },
+      {
+        "name": "Temperature",
+        "address": 3304,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "\u00b0C",
+        "description": "Temperature"
+      },
+      {
+        "name": "Status",
+        "address": 3305,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Open circuit",
+          "2": "Short circuited",
+          "3": "Reverse Polarity",
+          "4": "Unknown",
+          "5": "Sensor battery low"
+        },
+        "description": "Temperature status"
+      },
+      {
+        "name": "Humidity",
+        "address": 3306,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "Humidity. Relative humidity as a percentage. Only available on sensors that has this feature, eg Ruuvi."
+      },
+      {
+        "name": "BatteryVoltage",
+        "address": 3307,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Sensor battery voltage. Used by wireless tags that have a battery in the sensor"
+      },
+      {
+        "name": "Pressure",
+        "address": 3308,
+        "datatype": "uint16",
+        "unit": "hPa",
+        "description": "Atmospheric pressure. Only available on sensors that has this feature, eg Ruuvi."
+      },
+      {
+        "name": "CO2",
+        "address": 3309,
+        "datatype": "uint16",
+        "unit": "ppm",
+        "description": "CO2 concentration. Only available on sensors that has this feature, eg Ruuvi Air"
+      },
+      {
+        "name": "Luminosity",
+        "address": 3310,
+        "datatype": "uint32",
+        "unit": "lux",
+        "description": "Light level in lux. Only available on sensors that has this feature, eg Ruuvi Air"
+      },
+      {
+        "name": "NOX",
+        "address": 3312,
+        "datatype": "uint16",
+        "description": "Nitrogen Oxides index. Only available on sensors that has this feature, eg Ruuvi Air"
+      },
+      {
+        "name": "PM25",
+        "address": 3313,
+        "datatype": "uint16",
+        "unit": "ug/m^3",
+        "description": "PM2.5 particulate matter concentration. Only available on sensors that has this feature, eg Ruuvi Air"
+      },
+      {
+        "name": "VOC",
+        "address": 3314,
+        "datatype": "uint16",
+        "description": "Volatile Organic Compounds index. Only available on sensors that has this feature, eg Ruuvi Air"
+      },
+      {
+        "name": "CustomName",
+        "address": 3320,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

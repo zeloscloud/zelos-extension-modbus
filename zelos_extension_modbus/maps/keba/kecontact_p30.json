@@ -1,0 +1,198 @@
+{
+  "name": "keba_kecontact_p30",
+  "description": "KEBA KeContact P30 c-series (firmware 3.10.16 or higher) and x-series (software 1.11 or higher), Modbus TCP, unit ID 255, FC 03. Every register is a UINT32 that the station only returns on its own: one request per register, 2 words. Source: KeContact P30 Charging Station Modbus TCP Programmers Guide V 1.09, Document No. 132578, 11.2026, https://a.storyblok.com/f/40131/x/6514e91794/kecontactp30modbustcp_pgen.pdf (sha256 8dd7b496300b). \u00a9 KEBA 2020. All rights reserved. Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_block_size": 2,
+    "max_read_gap": 0,
+    "min_rate": 0.5
+  },
+  "events": {
+    "Readable_registers": [
+      {
+        "name": "State",
+        "address": 1000,
+        "datatype": "uint32",
+        "values": {
+          "0": "Start-up",
+          "1": "Not ready for charging",
+          "2": "Ready for charging, waiting for the vehicle",
+          "3": "Charging",
+          "4": "Error",
+          "5": "Interrupted (temperature too high or suspended)"
+        },
+        "description": "State of the charging station"
+      },
+      {
+        "name": "Cable_State",
+        "address": 1004,
+        "datatype": "uint32",
+        "values": {
+          "0": "No cable plugged",
+          "1": "Cable connected to the station",
+          "3": "Cable connected to the station and locked",
+          "5": "Cable connected to the station and the vehicle",
+          "7": "Cable connected to the station and the vehicle, locked"
+        },
+        "description": "State of the charging cable"
+      },
+      {
+        "name": "EVSE_Error_Code",
+        "address": 1006,
+        "datatype": "uint32",
+        "description": "0 = no error. Read as hex: 262144 = 0x40000 is error group 4"
+      },
+      {
+        "name": "Current_L1",
+        "address": 1008,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 1 (register in mA)"
+      },
+      {
+        "name": "Current_L2",
+        "address": 1010,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 2 (register in mA)"
+      },
+      {
+        "name": "Current_L3",
+        "address": 1012,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Measured current on phase 3 (register in mA)"
+      },
+      {
+        "name": "Serial",
+        "address": 1014,
+        "datatype": "uint32",
+        "description": "Serial number of the charging station"
+      },
+      {
+        "name": "Product",
+        "address": 1016,
+        "datatype": "uint32",
+        "description": "Decimal digits: product type (3 = KC-P30), cable/socket (0 socket, 1 cable), supported current (1 = 13 A, 2 = 16 A, 3 = 20 A, 4 = 32 A), device series (1 = c-series, 0 = x-series), energy meter (1 not calibrated, 2 MID, 3 national certification), authorization (0 no RFID, 1 RFID). Example 304111"
+      },
+      {
+        "name": "Firmware",
+        "address": 1018,
+        "datatype": "uint32",
+        "description": "Read as hex: 50990336 = 0x30A0D00 is firmware 3.10.14. In P30 Modbus TCP version 1.11 this register is 1013"
+      },
+      {
+        "name": "Active_Power",
+        "address": 1020,
+        "datatype": "uint32",
+        "unit": "W",
+        "scale": 0.001,
+        "description": "Active power (register in mW)"
+      },
+      {
+        "name": "Energy_Meter",
+        "address": 1036,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "scale": 0.1,
+        "description": "Total energy, persistent (register in 0.1 Wh)"
+      },
+      {
+        "name": "U1",
+        "address": 1040,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 1"
+      },
+      {
+        "name": "U2",
+        "address": 1042,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 2"
+      },
+      {
+        "name": "U3",
+        "address": 1044,
+        "datatype": "uint32",
+        "unit": "V",
+        "description": "Measured voltage on phase 3"
+      },
+      {
+        "name": "PF",
+        "address": 1046,
+        "datatype": "uint32",
+        "unit": "%",
+        "scale": 0.1,
+        "description": "Power factor cos phi (register in 0.1 %)"
+      },
+      {
+        "name": "Max_Current",
+        "address": 1100,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Maximum charging current (register in mA)"
+      },
+      {
+        "name": "Curr_HW",
+        "address": 1110,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Maximum current the hardware supports (register in mA)"
+      },
+      {
+        "name": "E_pres",
+        "address": 1502,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "scale": 0.1,
+        "description": "Energy transferred in the current session (register in 0.1 Wh)"
+      },
+      {
+        "name": "Phase_switching_source",
+        "address": 1550,
+        "datatype": "uint32",
+        "values": {
+          "0": "No phase toggle source",
+          "1": "OCPP",
+          "2": "REST API",
+          "3": "Modbus TCP",
+          "4": "UDP"
+        },
+        "description": "Channel that controls the phase switching output X2"
+      },
+      {
+        "name": "Phase_switching_state",
+        "address": 1552,
+        "datatype": "uint32",
+        "values": {
+          "0": "Single-phase charging",
+          "1": "Three-phase charging"
+        },
+        "description": "State of the phase switching output X2 (an external phase switching device switches the phases). Values as corrected in guide V 1.08; V 1.07 printed 1 = single-phase, 3 = three-phase"
+      }
+    ],
+    "Failsafe": [
+      {
+        "name": "Failsafe_Current_Setting",
+        "address": 1600,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Active failsafe current (register in mA)"
+      },
+      {
+        "name": "Failsafe_Timeout_Setting",
+        "address": 1602,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Active failsafe timeout"
+      }
+    ]
+  }
+}

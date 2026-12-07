@@ -1,0 +1,1327 @@
+{
+  "name": "victron_gx_vebus",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.vebus. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Ac": [
+      {
+        "name": "ActiveIn_L1_V",
+        "address": 3,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 1"
+      },
+      {
+        "name": "ActiveIn_L2_V",
+        "address": 4,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 2"
+      },
+      {
+        "name": "ActiveIn_L3_V",
+        "address": 5,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Input voltage phase 3"
+      },
+      {
+        "name": "ActiveIn_L1_I",
+        "address": 6,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 1. Positive: current flowing from mains to Multi. Negative: current flowing from Multi to mains."
+      },
+      {
+        "name": "ActiveIn_L2_I",
+        "address": 7,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 2. Positive: current flowing from mains to Multi. Negative: current flowing from Multi to mains."
+      },
+      {
+        "name": "ActiveIn_L3_I",
+        "address": 8,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Input current phase 3. Positive: current flowing from mains to Multi. Negative: current flowing from Multi to mains."
+      },
+      {
+        "name": "ActiveIn_L1_F",
+        "address": 9,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Input frequency 1"
+      },
+      {
+        "name": "ActiveIn_L2_F",
+        "address": 10,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Input frequency 2"
+      },
+      {
+        "name": "ActiveIn_L3_F",
+        "address": 11,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Input frequency 3"
+      },
+      {
+        "name": "ActiveIn_L1_P",
+        "address": 12,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power 1. Sign meaning equal to Input current"
+      },
+      {
+        "name": "ActiveIn_L2_P",
+        "address": 13,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power 2. Sign meaning equal to Input current"
+      },
+      {
+        "name": "ActiveIn_L3_P",
+        "address": 14,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Input power 3. Sign meaning eaqual to Input current"
+      },
+      {
+        "name": "Out_L1_V",
+        "address": 15,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 1"
+      },
+      {
+        "name": "Out_L2_V",
+        "address": 16,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 2"
+      },
+      {
+        "name": "Out_L3_V",
+        "address": 17,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Output voltage phase 3"
+      },
+      {
+        "name": "Out_L1_I",
+        "address": 18,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 1. Postive: current flowing from Multi to the load. Negative: current flowing from load to the Multi."
+      },
+      {
+        "name": "Out_L2_I",
+        "address": 19,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 2. Postive: current flowing from Multi to the load. Negative: current flowing from load to the Multi."
+      },
+      {
+        "name": "Out_L3_I",
+        "address": 20,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Output current phase 3. Postive: current flowing from Multi to the load. Negative: current flowing from load to the Multi."
+      },
+      {
+        "name": "Out_L1_F",
+        "address": 21,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Output frequency"
+      },
+      {
+        "name": "ActiveIn_CurrentLimit",
+        "address": 22,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Active input current limit. See Venus-OS manual for limitations, for example when VE.Bus BMS or DMC is installed."
+      },
+      {
+        "name": "Out_L1_P",
+        "address": 23,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power 1. Sign meaning equal to Output current"
+      },
+      {
+        "name": "Out_L2_P",
+        "address": 24,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power 2. Sign meaning equal to Output current"
+      },
+      {
+        "name": "Out_L3_P",
+        "address": 25,
+        "datatype": "int16",
+        "scale": 10.0,
+        "unit": "W",
+        "description": "Output power 3. Sign meaning equal to Output current"
+      },
+      {
+        "name": "NumberOfPhases",
+        "address": 28,
+        "datatype": "uint16",
+        "description": "Phase count"
+      },
+      {
+        "name": "ActiveIn_ActiveInput",
+        "address": 29,
+        "datatype": "uint16",
+        "values": {
+          "0": "AC Input 1",
+          "1": "AC Input 2",
+          "240": "Disconnected"
+        },
+        "description": "Active input"
+      },
+      {
+        "name": "State_IgnoreAcIn1",
+        "address": 69,
+        "datatype": "uint16",
+        "values": {
+          "0": "AC input not ignored",
+          "1": "AC input ignored"
+        },
+        "description": "AC input 1 ignored"
+      },
+      {
+        "name": "State_IgnoreAcIn2",
+        "address": 70,
+        "datatype": "uint16",
+        "values": {
+          "0": "AC input not ignored",
+          "1": "AC input ignored"
+        },
+        "description": "AC input 2 ignored"
+      },
+      {
+        "name": "Control_RemoteGeneratorSelected",
+        "address": 103,
+        "datatype": "uint16",
+        "values": {
+          "0": "Generator not selected",
+          "1": "Generator selected"
+        },
+        "description": "Select Remote Generator. Informs Multi that a generator is active on AC-in"
+      },
+      {
+        "name": "State_RemoteGeneratorSelected",
+        "address": 104,
+        "datatype": "uint16",
+        "values": {
+          "0": "Generator not selected",
+          "1": "Generator selected"
+        },
+        "description": "Remote generator selected"
+      },
+      {
+        "name": "Out_NominalInverterPower",
+        "address": 130,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Nominal inverter power \u2013 Total"
+      },
+      {
+        "name": "Out_L1_NominalInverterPower",
+        "address": 132,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Nominal inverter power \u2013 L1"
+      },
+      {
+        "name": "Out_L2_NominalInverterPower",
+        "address": 134,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Nominal inverter power \u2013 L2"
+      },
+      {
+        "name": "Out_L3_NominalInverterPower",
+        "address": 136,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Nominal inverter power \u2013 L3"
+      }
+    ],
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 26,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 27,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery current. Positive: current flowing from the Multi to the dc system. Negative: the other way around."
+      },
+      {
+        "name": "0_Temperature",
+        "address": 61,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Battery temperature"
+      },
+      {
+        "name": "0_PreferRenewableEnergy",
+        "address": 102,
+        "datatype": "uint16",
+        "values": {
+          "0": "Not preferred",
+          "1": "Preferred"
+        },
+        "description": "Prefer Renewable Energy. Must be enabled in VE.Configure. This causes the system to charge from the grid at a lower sustain voltage. See manual."
+      }
+    ],
+    "vebus": [
+      {
+        "name": "Soc",
+        "address": 30,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "VE.Bus state of charge"
+      },
+      {
+        "name": "State",
+        "address": 31,
+        "datatype": "uint16",
+        "values": {
+          "0": "Off",
+          "1": "Low Power",
+          "2": "Fault",
+          "3": "Bulk",
+          "4": "Absorption",
+          "5": "Float",
+          "6": "Storage",
+          "7": "Equalize",
+          "8": "Passthru",
+          "9": "Inverting",
+          "10": "Power assist",
+          "11": "Power supply",
+          "252": "External control"
+        },
+        "description": "VE.Bus state"
+      },
+      {
+        "name": "VebusError",
+        "address": 32,
+        "datatype": "uint16",
+        "values": {
+          "0": "No error",
+          "1": "VE.Bus Error 1: Device is switched off because one of the other phases in the system has switched off",
+          "2": "VE.Bus Error 2: New and old types MK2 are mixed in the system",
+          "3": "VE.Bus Error 3: Not all- or more than- the expected devices were found in the system",
+          "4": "VE.Bus Error 4: No other device whatsoever detected",
+          "5": "VE.Bus Error 5: Overvoltage on AC-out",
+          "6": "VE.Bus Error 6: Error in DDC Program",
+          "7": "VE.Bus BMS connected- which requires an Assistant- but no assistant found",
+          "10": "VE.Bus Error 10: System time synchronisation problem occurred",
+          "14": "VE.Bus Error 14: Device cannot transmit data",
+          "16": "VE.Bus Error 16: Dongle missing",
+          "17": "VE.Bus Error 17: One of the devices assumed master status because the original master failed",
+          "18": "VE.Bus Error 18: AC Overvoltage on the output of a slave has occurred while already switched off",
+          "22": "VE.Bus Error 22: This device cannot function as slave",
+          "24": "VE.Bus Error 24: Switch-over system protection initiated",
+          "25": "VE.Bus Error 25: Firmware incompatibility. The firmware of one of the connected device is not sufficiently up to date to operate in conjunction with this device",
+          "26": "VE.Bus Error 26: Internal error"
+        },
+        "description": "VE.Bus Error"
+      },
+      {
+        "name": "Mode",
+        "address": 33,
+        "datatype": "uint16",
+        "values": {
+          "1": "Charger Only",
+          "2": "Inverter Only",
+          "3": "On",
+          "4": "Off"
+        },
+        "description": "Switch Position. See Venus-OS manual for limitations, for example when VE.Bus BMS or DMC is installed."
+      },
+      {
+        "name": "SystemReset",
+        "address": 62,
+        "datatype": "uint16",
+        "values": {
+          "0": "No action",
+          "1": "VE.Bus Reset"
+        },
+        "description": "VE.Bus Reset. Any write action will cause a reset"
+      },
+      {
+        "name": "VebusChargeState",
+        "address": 95,
+        "datatype": "uint16",
+        "values": {
+          "0": "Initialising",
+          "1": "Bulk",
+          "2": "Absorption",
+          "3": "Float",
+          "4": "Storage",
+          "5": "Absorb repeat",
+          "6": "Forced absorb",
+          "7": "Equalise",
+          "8": "Bulk stopped",
+          "9": "Unknown"
+        },
+        "description": "Charge state"
+      },
+      {
+        "name": "RedetectSystem",
+        "address": 105,
+        "datatype": "uint16",
+        "values": {
+          "0": "No action",
+          "1": "Redetect system"
+        },
+        "description": "Redetect VE.Bus system"
+      },
+      {
+        "name": "CustomName",
+        "address": 140,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "HighTemperature",
+        "address": 34,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Temperature alarm"
+      },
+      {
+        "name": "LowBattery",
+        "address": 35,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low battery alarm"
+      },
+      {
+        "name": "Overload",
+        "address": 36,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Overload alarm"
+      },
+      {
+        "name": "TemperatureSensor",
+        "address": 42,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Temperatur sensor alarm"
+      },
+      {
+        "name": "VoltageSensor",
+        "address": 43,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Voltage sensor alarm"
+      },
+      {
+        "name": "L1_HighTemperature",
+        "address": 44,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Temperature alarm L1"
+      },
+      {
+        "name": "L1_LowBattery",
+        "address": 45,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low battery alarm L1"
+      },
+      {
+        "name": "L1_Overload",
+        "address": 46,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Overload alarm L1"
+      },
+      {
+        "name": "L1_Ripple",
+        "address": 47,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Ripple alarm L1"
+      },
+      {
+        "name": "L2_HighTemperature",
+        "address": 48,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Temperature alarm L2"
+      },
+      {
+        "name": "L2_LowBattery",
+        "address": 49,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low battery alarm L2"
+      },
+      {
+        "name": "L2_Overload",
+        "address": 50,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Overload alarm L2"
+      },
+      {
+        "name": "L2_Ripple",
+        "address": 51,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Ripple alarm L2"
+      },
+      {
+        "name": "L3_HighTemperature",
+        "address": 52,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Temperature alarm L3"
+      },
+      {
+        "name": "L3_LowBattery",
+        "address": 53,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Low battery alarm L3"
+      },
+      {
+        "name": "L3_Overload",
+        "address": 54,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Overload alarm L3"
+      },
+      {
+        "name": "L3_Ripple",
+        "address": 55,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning",
+          "2": "Alarm"
+        },
+        "description": "Ripple alarm L3"
+      },
+      {
+        "name": "PhaseRotation",
+        "address": 63,
+        "datatype": "uint16",
+        "values": {
+          "0": "Ok",
+          "1": "Warning"
+        },
+        "description": "Phase rotation warning"
+      },
+      {
+        "name": "GridLost",
+        "address": 64,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Grid lost alarm"
+      },
+      {
+        "name": "BmsPreAlarm",
+        "address": 94,
+        "datatype": "uint16",
+        "values": {
+          "0": "OK",
+          "1": "Pre-Alarm"
+        },
+        "description": "Low cell voltage imminent"
+      }
+    ],
+    "Hub4": [
+      {
+        "name": "DisableCharge",
+        "address": 38,
+        "datatype": "uint16",
+        "values": {
+          "0": "Charge allowed",
+          "1": "Charge disabled"
+        },
+        "description": "ESS disable charge flag phase. ESS Mode 3 - Enables/Disables charge (0=enabled, 1=disabled). Note that power setpoint will yield to this setting"
+      },
+      {
+        "name": "DisableFeedIn",
+        "address": 39,
+        "datatype": "uint16",
+        "values": {
+          "0": "Feed in allowed",
+          "1": "Feed in disabled"
+        },
+        "description": "ESS disable feedback flag phase. ESS Mode 3 - Enables/Disables feedback (0=enabled, 1=disabled). Note that power setpoint will yield to this setting"
+      },
+      {
+        "name": "DoNotFeedInOvervoltage",
+        "address": 65,
+        "datatype": "uint16",
+        "values": {
+          "0": "Feed in overvoltage",
+          "1": "Don't feed in overvoltage"
+        },
+        "description": "Feed DC overvoltage into grid"
+      },
+      {
+        "name": "L1_MaxFeedInPower",
+        "address": 66,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "W",
+        "description": "Maximum overvoltage feed-in power L1"
+      },
+      {
+        "name": "L2_MaxFeedInPower",
+        "address": 67,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "W",
+        "description": "Maximum overvoltage feed-in power L2"
+      },
+      {
+        "name": "L3_MaxFeedInPower",
+        "address": 68,
+        "datatype": "uint16",
+        "scale": 100.0,
+        "unit": "W",
+        "description": "Maximum overvoltage feed-in power L3"
+      },
+      {
+        "name": "TargetPowerIsMaxFeedIn",
+        "address": 71,
+        "datatype": "uint16",
+        "values": {
+          "0": "AcPowerSetpoint interpreted normally",
+          "1": "AcPowerSetpoint as OvervoltageFeedIn limit"
+        },
+        "description": "AcPowerSetpoint acts as feed-in limit. When set to 1, the Multi behaves as if DoNotFeedInOvervoltage is disabled and AcPowerSetpoint is the maximum allowed feed-in"
+      },
+      {
+        "name": "FixSolarOffsetTo100mV",
+        "address": 72,
+        "datatype": "uint16",
+        "values": {
+          "0": "OvervoltageFeedIn uses 1V offset",
+          "1": "OvervoltageFeedIn uses 0.1V offset"
+        },
+        "description": "Solar offset voltage. When feeding overvoltage into the grid, the solar chargers are set to a higher voltage. This flag determines the size of the offset (per 12V increment)."
+      },
+      {
+        "name": "Sustain",
+        "address": 73,
+        "datatype": "uint16",
+        "values": {
+          "0": "Sustain inactive",
+          "1": "Sustain active"
+        },
+        "description": "Sustain active"
+      },
+      {
+        "name": "L1_AcPowerSetpoint",
+        "address": 96,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "ESS power setpoint phase 1. 32-bit compliment to 37, 40 and 41"
+      },
+      {
+        "name": "L2_AcPowerSetpoint",
+        "address": 98,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "ESS power setpoint phase 2"
+      },
+      {
+        "name": "L3_AcPowerSetpoint",
+        "address": 100,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "ESS power setpoint phase 3"
+      }
+    ],
+    "PvInverter": [
+      {
+        "name": "Disable",
+        "address": 56,
+        "datatype": "uint16",
+        "values": {
+          "0": "PV enabled",
+          "1": "PV disabled"
+        },
+        "description": "Disable PV inverter. Disable PV inverter on AC out (using frequency shifting). Only works when vebus device is in inverter mode. Needs ESS or PV inverter assistant"
+      }
+    ],
+    "Bms": [
+      {
+        "name": "AllowToCharge",
+        "address": 57,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "VE.Bus BMS allows battery to be charged. VE.Bus BMS allows the battery to be charged"
+      },
+      {
+        "name": "AllowToDischarge",
+        "address": 58,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "VE.Bus BMS allows battery to be discharged. VE.Bus BMS allows the battery to be discharged"
+      },
+      {
+        "name": "BmsExpected",
+        "address": 59,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "VE.Bus BMS is expected. Presence of VE.Bus BMS is expected based on vebus settings (presence of ESS or BMS assistant)"
+      },
+      {
+        "name": "Error",
+        "address": 60,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "VE.Bus BMS error"
+      }
+    ],
+    "Energy": [
+      {
+        "name": "AcIn1ToAcOut",
+        "address": 74,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-In 1 to AC-out. PLEASE NOTE:"
+      },
+      {
+        "name": "AcIn1ToInverter",
+        "address": 76,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-In 1 to battery. Energy counters from the Multi(s) are volatile."
+      },
+      {
+        "name": "AcIn2ToAcOut",
+        "address": 78,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-In 2 to AC-out. These energy counters reset to zero when the Multi is switched off."
+      },
+      {
+        "name": "AcIn2ToInverter",
+        "address": 80,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-In 2 to battery. These energy counters ALSO reset to zero when the GX-device reboots."
+      },
+      {
+        "name": "AcOutToAcIn1",
+        "address": 82,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-out to AC-in 1 (reverse fed PV)"
+      },
+      {
+        "name": "AcOutToAcIn2",
+        "address": 84,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-out to AC-in 2 (reverse fed PV)"
+      },
+      {
+        "name": "InverterToAcIn1",
+        "address": 86,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from battery to AC-in 1"
+      },
+      {
+        "name": "InverterToAcIn2",
+        "address": 88,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from battery to AC-in 2"
+      },
+      {
+        "name": "InverterToAcOut",
+        "address": 90,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from battery to AC-out"
+      },
+      {
+        "name": "OutToInverter",
+        "address": 92,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Energy from AC-out to battery (typically from PV-inverter)"
+      }
+    ],
+    "Settings": [
+      {
+        "name": "AssistCurrentBoostFactor",
+        "address": 106,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "description": "Power Assist boost factor. These 4 settings were first introduced I Venus 3.30, but immediately redefined as they did not work properly."
+      },
+      {
+        "name": "InverterOutputVoltage",
+        "address": 107,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "description": "Configured output voltage"
+      },
+      {
+        "name": "PowerAssistEnabled",
+        "address": 108,
+        "datatype": "uint16",
+        "description": "PowerAssist enabled"
+      },
+      {
+        "name": "UpsFunction",
+        "address": 109,
+        "datatype": "uint16",
+        "values": {
+          "0": "Enabled",
+          "1": "Disabled"
+        },
+        "description": "UPS function enabled"
+      },
+      {
+        "name": "WeakAcInput",
+        "address": 129,
+        "datatype": "uint16",
+        "values": {
+          "0": "Strong AC input",
+          "1": "Weak AC input"
+        },
+        "description": "Weak AC input setting"
+      }
+    ],
+    "Devices": [
+      {
+        "name": "0_ExtendStatus_RelayTestOk",
+        "address": 110,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L1 master"
+      },
+      {
+        "name": "1_ExtendStatus_RelayTestOk",
+        "address": 111,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L2 master"
+      },
+      {
+        "name": "2_ExtendStatus_RelayTestOk",
+        "address": 112,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L3 master"
+      },
+      {
+        "name": "3_ExtendStatus_RelayTestOk",
+        "address": 113,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L1 parallel unit 1"
+      },
+      {
+        "name": "4_ExtendStatus_RelayTestOk",
+        "address": 114,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L2 parallel unit 1"
+      },
+      {
+        "name": "5_ExtendStatus_RelayTestOk",
+        "address": 115,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L3 parallel unit 1"
+      },
+      {
+        "name": "6_ExtendStatus_RelayTestOk",
+        "address": 116,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L1 parallel unit 2"
+      },
+      {
+        "name": "7_ExtendStatus_RelayTestOk",
+        "address": 117,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L2 parallel unit 2"
+      },
+      {
+        "name": "8_ExtendStatus_RelayTestOk",
+        "address": 118,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L3 parallel unit 2"
+      },
+      {
+        "name": "9_ExtendStatus_RelayTestOk",
+        "address": 119,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L1 parallel unit 3"
+      },
+      {
+        "name": "10_ExtendStatus_RelayTestOk",
+        "address": 120,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L2 parallel unit 3"
+      },
+      {
+        "name": "11_ExtendStatus_RelayTestOk",
+        "address": 121,
+        "datatype": "uint16",
+        "values": {
+          "0": "No",
+          "1": "Yes"
+        },
+        "description": "Relay test OK, VE.Bus unit L3 parallel unit 3"
+      }
+    ],
+    "MicroGrid": [
+      {
+        "name": "Mode",
+        "address": 200,
+        "datatype": "uint16",
+        "values": {
+          "0": "Grid-forming",
+          "1": "Grid-following",
+          "2": "reserved",
+          "3": "Hybrid droop mode"
+        },
+        "description": "Micro grid mode"
+      },
+      {
+        "name": "DroopModeParameters_F0_Value",
+        "address": 201,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Reference frequency f0"
+      },
+      {
+        "name": "DroopModeParameters_P0_Value",
+        "address": 202,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Reference power P0"
+      },
+      {
+        "name": "DroopModeParameters_Pmin_Value",
+        "address": 203,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Minimum active power"
+      },
+      {
+        "name": "DroopModeParameters_Pmax_Value",
+        "address": 204,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Maximum active power"
+      },
+      {
+        "name": "DroopModeParameters_FPDroop_Value",
+        "address": 205,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Frequency droop value"
+      },
+      {
+        "name": "DroopModeParameters_Q0_Value",
+        "address": 206,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Reference reactive power Q0"
+      },
+      {
+        "name": "DroopModeParameters_QMin_Value",
+        "address": 207,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Minimum reactive power"
+      },
+      {
+        "name": "DroopModeParameters_QMax_Value",
+        "address": 208,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Maximum reactive power"
+      },
+      {
+        "name": "DroopModeParameters_UQDroop_Value",
+        "address": 209,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Voltage droop slope"
+      },
+      {
+        "name": "DroopModeParameters_U0_Value",
+        "address": 210,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Reference voltage U0"
+      },
+      {
+        "name": "DroopModeParameters_Activate",
+        "address": 211,
+        "datatype": "uint16",
+        "values": {
+          "1": "Send values"
+        },
+        "description": "Activate droop mode parameters"
+      },
+      {
+        "name": "DirectDrivePQ_Fmin",
+        "address": 213,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Grid-following (P-Q) range minimum frequency Fmin. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_Fmax",
+        "address": 214,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Grid-following (P-Q) range maximum frequency Fmax. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_P",
+        "address": 215,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Grid-following (P-Q) power setpoint P. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_Q",
+        "address": 216,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "%",
+        "description": "Grid-following (P-Q) reactive power setpoint Q. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_Umin",
+        "address": 217,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Grid-following (P-Q) range minimum voltage Umin. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_Umax",
+        "address": 218,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Grid-following (P-Q) range maximum voltage Umax. Unsupported"
+      },
+      {
+        "name": "DirectDrivePQ_Activate",
+        "address": 219,
+        "datatype": "uint16",
+        "values": {
+          "1": "Send values"
+        },
+        "description": "Activate Grid-following (P-Q) mode parameters. Unsupported"
+      },
+      {
+        "name": "DirectDriveVf_F",
+        "address": 220,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Grid-forming (V-f) frequency setpoint f. Unsupported"
+      },
+      {
+        "name": "DirectDriveVf_U",
+        "address": 221,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Grid-forming (V-f) voltage setpoint U. Unsupported"
+      },
+      {
+        "name": "DirectDriveVf_Activate",
+        "address": 222,
+        "datatype": "uint16",
+        "values": {
+          "1": "Send values"
+        },
+        "description": "Activate Grid-forming (V-f) mode parameters. Unsupported"
+      },
+      {
+        "name": "Heartbeat",
+        "address": 230,
+        "datatype": "uint16",
+        "values": {
+          "1": "Keep alive for 2 seconds"
+        },
+        "description": "Keep Grid-following or Grid-forming mode alive. Must be written every 2 seconds"
+      },
+      {
+        "name": "Error",
+        "address": 231,
+        "datatype": "uint16",
+        "values": {
+          "0": "No Error",
+          "1": "Different fallback hybrid droop parameter values between phase masters",
+          "2": "Hybrid droop parameter write failed"
+        },
+        "description": "Microgrid error"
+      },
+      {
+        "name": "OperationSwitcher_Operation",
+        "address": 232,
+        "datatype": "uint16",
+        "values": {
+          "0": "standard operation",
+          "1": "microgrid operation"
+        },
+        "description": "Microgrid operation"
+      },
+      {
+        "name": "OperationSwitcher_OperationChangePendingReset",
+        "address": 233,
+        "datatype": "uint16",
+        "values": {
+          "1": "System needs reset to switch operation"
+        },
+        "description": "Operation change requires reset"
+      },
+      {
+        "name": "OperationSwitcher_OperationIsAdjustable",
+        "address": 234,
+        "datatype": "uint16",
+        "values": {
+          "0": "Operation can be changed through AUX inputs only",
+          "1": "Operation can be changed through dbus/modbus"
+        },
+        "description": "Operation can be changed through modbus"
+      },
+      {
+        "name": "AllowBlackStart",
+        "address": 235,
+        "datatype": "uint16",
+        "values": {
+          "0": "Not allowed",
+          "1": "Allowed"
+        },
+        "description": "Microgrid black start allowed"
+      },
+      {
+        "name": "DroopModeParameters_Pref",
+        "address": 240,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Microgrid hybrid droop active power reference (100%)"
+      },
+      {
+        "name": "DroopModeParameters_Qref",
+        "address": 242,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Microgrid hybrid droop reactive power reference (100%)"
+      },
+      {
+        "name": "DirectDrivePQ_Pref",
+        "address": 244,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Grid-following (P-Q) active power reference (100%)"
+      },
+      {
+        "name": "DirectDrivePQ_Qref",
+        "address": 246,
+        "datatype": "uint32",
+        "unit": "W",
+        "description": "Grid-following (P-Q) reactive power reference (100%)"
+      }
+    ]
+  }
+}
