@@ -1,0 +1,1654 @@
+{
+  "name": "deif_agc_4_mk_ii",
+  "description": "DEIF AGC-4 Mk II genset controller (GEN), Modbus RTU (options H2 and H9), input registers (function 04). Generated from DEIF AGC-4 Mk II Modbus tables 4189341272, revision N (software version 6.31.0): https://deif-cdn-umbraco.azureedge.net/media/u2blk5ge/agc-4-mk-ii-modbus-tables-4189341272-uk.xlsx (sha256 a87b706466c5). Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "APPL_version": [
+      {
+        "name": "Application_version",
+        "type": "input",
+        "address": 500,
+        "datatype": "int16",
+        "description": "Application version"
+      }
+    ],
+    "AC_measurement": [
+      {
+        "name": "Generator_voltage_L1-L2",
+        "type": "input",
+        "address": 501,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L1-L2"
+      },
+      {
+        "name": "Generator_voltage_L2-L3",
+        "type": "input",
+        "address": 502,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L2-L3"
+      },
+      {
+        "name": "Generator_voltage_L3-L1",
+        "type": "input",
+        "address": 503,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L3-L1"
+      },
+      {
+        "name": "Generator_voltage_L1-N",
+        "type": "input",
+        "address": 504,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L1-N"
+      },
+      {
+        "name": "Generator_voltage_L2-N",
+        "type": "input",
+        "address": 505,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L2-N"
+      },
+      {
+        "name": "Generator_voltage_L3-N",
+        "type": "input",
+        "address": 506,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Generator voltage L3-N"
+      },
+      {
+        "name": "Generator_frequency_L1",
+        "type": "input",
+        "address": 507,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Generator frequency L1"
+      },
+      {
+        "name": "Generator_frequency_L2",
+        "type": "input",
+        "address": 508,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Generator frequency L2"
+      },
+      {
+        "name": "Generator_frequency_L3",
+        "type": "input",
+        "address": 509,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Generator frequency L3"
+      },
+      {
+        "name": "Generator_voltage_phase_angle_L1-L2",
+        "type": "input",
+        "address": 510,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0",
+        "description": "Generator voltage phase angle L1-L2"
+      },
+      {
+        "name": "Generator_voltage_phase_angle_L2-L3",
+        "type": "input",
+        "address": 511,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0",
+        "description": "Generator voltage phase angle L2-L3"
+      },
+      {
+        "name": "Generator_voltage_phase_angle_L3-L1",
+        "type": "input",
+        "address": 512,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0",
+        "description": "Generator voltage phase angle L3-L1"
+      },
+      {
+        "name": "Generator_current_L1",
+        "type": "input",
+        "address": 513,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "Generator current L1"
+      },
+      {
+        "name": "Generator_current_L2",
+        "type": "input",
+        "address": 514,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "Generator current L2"
+      },
+      {
+        "name": "Generator_current_L3",
+        "type": "input",
+        "address": 515,
+        "datatype": "int16",
+        "unit": "A",
+        "description": "Generator current L3"
+      },
+      {
+        "name": "Generator_power_L1",
+        "type": "input",
+        "address": 516,
+        "datatype": "int16",
+        "unit": "kW",
+        "description": "Generator power L1"
+      },
+      {
+        "name": "Generator_power_L2",
+        "type": "input",
+        "address": 517,
+        "datatype": "int16",
+        "unit": "kW",
+        "description": "Generator power L2"
+      },
+      {
+        "name": "Generator_power_L3",
+        "type": "input",
+        "address": 518,
+        "datatype": "int16",
+        "unit": "kW",
+        "description": "Generator power L3"
+      },
+      {
+        "name": "Generator_power",
+        "type": "input",
+        "address": 519,
+        "datatype": "int16",
+        "unit": "kW",
+        "description": "Generator power"
+      },
+      {
+        "name": "Generator_reactive_power_L1",
+        "type": "input",
+        "address": 520,
+        "datatype": "int16",
+        "unit": "kvar",
+        "description": "Generator reactive power L1"
+      },
+      {
+        "name": "Generator_reactive_power_L2",
+        "type": "input",
+        "address": 521,
+        "datatype": "int16",
+        "unit": "kvar",
+        "description": "Generator reactive power L2"
+      },
+      {
+        "name": "Generator_reactive_power_L3",
+        "type": "input",
+        "address": 522,
+        "datatype": "int16",
+        "unit": "kvar",
+        "description": "Generator reactive power L3"
+      },
+      {
+        "name": "Generator_reactive_power",
+        "type": "input",
+        "address": 523,
+        "datatype": "int16",
+        "unit": "kvar",
+        "description": "Generator reactive power"
+      },
+      {
+        "name": "Generator_apparent_power_L1",
+        "type": "input",
+        "address": 524,
+        "datatype": "int16",
+        "unit": "kVA",
+        "description": "Generator apparent power L1"
+      },
+      {
+        "name": "Generator_apparent_power_L2",
+        "type": "input",
+        "address": 525,
+        "datatype": "int16",
+        "unit": "kVA",
+        "description": "Generator apparent power L2"
+      },
+      {
+        "name": "Generator_apparent_power_L3",
+        "type": "input",
+        "address": 526,
+        "datatype": "int16",
+        "unit": "kVA",
+        "description": "Generator apparent power L3"
+      },
+      {
+        "name": "Generator_apparent_power",
+        "type": "input",
+        "address": 527,
+        "datatype": "int16",
+        "unit": "kVA",
+        "description": "Generator apparent power"
+      },
+      {
+        "name": "Generator_PF",
+        "type": "input",
+        "address": 538,
+        "datatype": "int16",
+        "scale": 0.01,
+        "description": "Generator PF"
+      },
+      {
+        "name": "Bus_B_voltage_L1-L2",
+        "type": "input",
+        "address": 539,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L1-L2"
+      },
+      {
+        "name": "Bus_B_voltage_L2-L3",
+        "type": "input",
+        "address": 540,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L2-L3"
+      },
+      {
+        "name": "Bus_B_voltage_L3-L1",
+        "type": "input",
+        "address": 541,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L3-L1"
+      },
+      {
+        "name": "Bus_B_voltage_L1-N",
+        "type": "input",
+        "address": 542,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L1-N"
+      },
+      {
+        "name": "Bus_B_voltage_L2-N",
+        "type": "input",
+        "address": 543,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L2-N"
+      },
+      {
+        "name": "Bus_B_voltage_L3-N",
+        "type": "input",
+        "address": 544,
+        "datatype": "int16",
+        "unit": "V",
+        "description": "Bus B voltage L3-N"
+      },
+      {
+        "name": "Bus_B_frequency_L1",
+        "type": "input",
+        "address": 545,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Bus B frequency L1"
+      },
+      {
+        "name": "Bus_B_frequency_L2",
+        "type": "input",
+        "address": 546,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Bus B frequency L2"
+      },
+      {
+        "name": "Bus_B_frequency_L3",
+        "type": "input",
+        "address": 547,
+        "datatype": "int16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "Bus B frequency L3"
+      },
+      {
+        "name": "Cos-phi",
+        "type": "input",
+        "address": 573,
+        "datatype": "int16",
+        "scale": 0.01,
+        "description": "Cos-phi"
+      },
+      {
+        "name": "Cos-phi_Inductive_Capacitive",
+        "type": "input",
+        "address": 574,
+        "datatype": "int16",
+        "values": {
+          "0": "Inductive",
+          "1": "Capacitive"
+        },
+        "description": "Cos-phi Inductive/Capacitive 0=Inductive, 1=Capacitive"
+      }
+    ],
+    "Counter": [
+      {
+        "name": "Generator_Export_reactive_energy_counter_total",
+        "type": "input",
+        "address": 528,
+        "datatype": "int32",
+        "unit": "kvarh",
+        "description": "Generator Export reactive energy counter, total"
+      },
+      {
+        "name": "Generator_Export_active_energy_counter_total",
+        "type": "input",
+        "address": 536,
+        "datatype": "int32",
+        "unit": "kWh",
+        "description": "Generator Export, active energy counter, total"
+      },
+      {
+        "name": "Absolute_running_hours",
+        "type": "input",
+        "address": 554,
+        "datatype": "int32",
+        "description": "Absolute running hours"
+      },
+      {
+        "name": "Relative_running_hours",
+        "type": "input",
+        "address": 556,
+        "datatype": "int32",
+        "description": "Relative running hours"
+      },
+      {
+        "name": "No_of_alarms",
+        "type": "input",
+        "address": 558,
+        "datatype": "int16",
+        "description": "No. of alarms"
+      },
+      {
+        "name": "No_of_unacknowledged_alarms",
+        "type": "input",
+        "address": 559,
+        "datatype": "int16",
+        "description": "No. of unacknowledged alarms"
+      },
+      {
+        "name": "No_of_active_acknowledged_alarms",
+        "type": "input",
+        "address": 560,
+        "datatype": "int16",
+        "description": "No. of active acknowledged alarms"
+      },
+      {
+        "name": "No_of_GB_operations",
+        "type": "input",
+        "address": 563,
+        "datatype": "int16",
+        "description": "No. of GB operations"
+      },
+      {
+        "name": "No_of_MB_operations",
+        "type": "input",
+        "address": 564,
+        "datatype": "int16",
+        "description": "No. of MB operations"
+      },
+      {
+        "name": "Start_attempts",
+        "type": "input",
+        "address": 566,
+        "datatype": "int16",
+        "description": "Start attempts"
+      },
+      {
+        "name": "Generator_Import_active_energy_counter_total",
+        "type": "input",
+        "address": 796,
+        "datatype": "int32",
+        "unit": "kWh",
+        "description": "Generator Import active energy counter, total"
+      },
+      {
+        "name": "Generator_Import_reactive_energy_counter_total",
+        "type": "input",
+        "address": 804,
+        "datatype": "int32",
+        "unit": "kvarh",
+        "description": "Generator Import reactive energy counter, total"
+      }
+    ],
+    "DC_measurement": [
+      {
+        "name": "DC_supply_term_1-2",
+        "type": "input",
+        "address": 567,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "DC supply term. 1-2"
+      },
+      {
+        "name": "RPM_revolutions_per_minute",
+        "type": "input",
+        "address": 576,
+        "datatype": "int16",
+        "unit": "rpm",
+        "description": "RPM (revolutions per minute)"
+      }
+    ],
+    "EIC_measurement": [
+      {
+        "name": "Engine_Speed",
+        "type": "input",
+        "address": 593,
+        "datatype": "int16",
+        "unit": "rpm",
+        "description": "Engine Speed"
+      },
+      {
+        "name": "Engine_Coolant_Temperature",
+        "type": "input",
+        "address": 594,
+        "datatype": "int16",
+        "scale": 0.1,
+        "description": "Engine Coolant Temperature. Unit Deg C/F, by controller setting"
+      },
+      {
+        "name": "Engine_Oil_Pressure",
+        "type": "input",
+        "address": 595,
+        "datatype": "int16",
+        "scale": 0.01,
+        "description": "Engine Oil Pressure. Unit bar/psi, by controller setting"
+      },
+      {
+        "name": "Number_of_Actual_Faults",
+        "type": "input",
+        "address": 596,
+        "datatype": "int16",
+        "description": "Number of Actual Faults"
+      },
+      {
+        "name": "Engine_Oil_Temperature",
+        "type": "input",
+        "address": 597,
+        "datatype": "int16",
+        "scale": 0.1,
+        "description": "Engine Oil Temperature. Unit Deg C/F, by controller setting"
+      },
+      {
+        "name": "Fuel_temperature",
+        "type": "input",
+        "address": 598,
+        "datatype": "int16",
+        "description": "Fuel temperature. Unit Deg C/F, by controller setting"
+      },
+      {
+        "name": "Coolant_level",
+        "type": "input",
+        "address": 601,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "%",
+        "description": "Coolant level"
+      },
+      {
+        "name": "Fuel_rate",
+        "type": "input",
+        "address": 602,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "L/h",
+        "description": "Fuel rate"
+      },
+      {
+        "name": "Percent_load_at_current_speed",
+        "type": "input",
+        "address": 608,
+        "datatype": "int16",
+        "unit": "%",
+        "description": "Percent load at current speed"
+      },
+      {
+        "name": "Exhaust_gas_temperature",
+        "type": "input",
+        "address": 610,
+        "datatype": "int16",
+        "scale": 0.1,
+        "description": "Exhaust gas temperature. Unit Deg C/F, by controller setting"
+      },
+      {
+        "name": "Keyswitch_battery_potential",
+        "type": "input",
+        "address": 613,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Keyswitch battery potential"
+      },
+      {
+        "name": "Engine_Hours_not_scaled",
+        "type": "input",
+        "address": 909,
+        "datatype": "int32",
+        "unit": "h",
+        "description": "Engine Hours (not scaled)"
+      }
+    ],
+    "AC_alarm": [
+      {
+        "name": "G_-P_gt_1",
+        "type": "input",
+        "address": 1000,
+        "bit": 0,
+        "description": "G -P> 1. Channel 1000"
+      },
+      {
+        "name": "G_-P_gt_2",
+        "type": "input",
+        "address": 1000,
+        "bit": 1,
+        "description": "G -P> 2. Channel 1010"
+      },
+      {
+        "name": "G_I_gt_1",
+        "type": "input",
+        "address": 1000,
+        "bit": 3,
+        "description": "G I> 1. Channel 1030"
+      },
+      {
+        "name": "G_I_gt_2",
+        "type": "input",
+        "address": 1000,
+        "bit": 4,
+        "description": "G I> 2. Channel 1040"
+      },
+      {
+        "name": "G_I_gt_3",
+        "type": "input",
+        "address": 1000,
+        "bit": 5,
+        "description": "G I> 3. Channel 1050"
+      },
+      {
+        "name": "G_I_gt_4",
+        "type": "input",
+        "address": 1000,
+        "bit": 6,
+        "description": "G I> 4. Channel 1060"
+      },
+      {
+        "name": "G_I_gt_inv",
+        "type": "input",
+        "address": 1000,
+        "bit": 7,
+        "description": "G I> inv.. Channel 1090"
+      },
+      {
+        "name": "G_Iv_gt",
+        "type": "input",
+        "address": 1000,
+        "bit": 8,
+        "description": "G Iv>. Channel 1110"
+      },
+      {
+        "name": "G_I_gt_gt_1",
+        "type": "input",
+        "address": 1000,
+        "bit": 9,
+        "description": "G I>> 1. Channel 1130"
+      },
+      {
+        "name": "G_I_gt_gt_2",
+        "type": "input",
+        "address": 1000,
+        "bit": 10,
+        "description": "G I>> 2. Channel 1140"
+      },
+      {
+        "name": "G_U_gt_1",
+        "type": "input",
+        "address": 1000,
+        "bit": 11,
+        "description": "G U> 1. Channel 1150"
+      },
+      {
+        "name": "G_U_gt_2",
+        "type": "input",
+        "address": 1000,
+        "bit": 12,
+        "description": "G U> 2. Channel 1160"
+      },
+      {
+        "name": "G_U_lt_1",
+        "type": "input",
+        "address": 1000,
+        "bit": 13,
+        "description": "G U< 1. Channel 1170"
+      },
+      {
+        "name": "G_U_lt_2",
+        "type": "input",
+        "address": 1000,
+        "bit": 14,
+        "description": "G U< 2. Channel 1180"
+      },
+      {
+        "name": "G_U_lt_3",
+        "type": "input",
+        "address": 1000,
+        "bit": 15,
+        "description": "G U< 3. Channel 1190"
+      },
+      {
+        "name": "G_f_gt_1",
+        "type": "input",
+        "address": 1001,
+        "bit": 0,
+        "description": "G f> 1. Channel 1210"
+      },
+      {
+        "name": "G_f_gt_2",
+        "type": "input",
+        "address": 1001,
+        "bit": 1,
+        "description": "G f> 2. Channel 1220"
+      },
+      {
+        "name": "G_f_gt_3",
+        "type": "input",
+        "address": 1001,
+        "bit": 2,
+        "description": "G f> 3. Channel 1230"
+      },
+      {
+        "name": "G_f_lt_1",
+        "type": "input",
+        "address": 1001,
+        "bit": 3,
+        "description": "G f< 1. Channel 1240"
+      },
+      {
+        "name": "G_f_lt_2",
+        "type": "input",
+        "address": 1001,
+        "bit": 4,
+        "description": "G f< 2. Channel 1250"
+      },
+      {
+        "name": "G_f_lt_3",
+        "type": "input",
+        "address": 1001,
+        "bit": 5,
+        "description": "G f< 3. Channel 1260"
+      },
+      {
+        "name": "BB_U_gt_1",
+        "type": "input",
+        "address": 1001,
+        "bit": 6,
+        "description": "BB U> 1. Channel 1270"
+      },
+      {
+        "name": "BB_U_gt_2",
+        "type": "input",
+        "address": 1001,
+        "bit": 7,
+        "description": "BB U> 2. Channel 1280"
+      },
+      {
+        "name": "BB_U_gt_3",
+        "type": "input",
+        "address": 1001,
+        "bit": 8,
+        "description": "BB U> 3. Channel 1290"
+      },
+      {
+        "name": "BB_U_lt_1",
+        "type": "input",
+        "address": 1001,
+        "bit": 9,
+        "description": "BB U< 1. Channel 1300"
+      },
+      {
+        "name": "BB_U_lt_2",
+        "type": "input",
+        "address": 1001,
+        "bit": 10,
+        "description": "BB U< 2. Channel 1310"
+      },
+      {
+        "name": "BB_U_lt_3",
+        "type": "input",
+        "address": 1001,
+        "bit": 11,
+        "description": "BB U< 3. Channel 1320"
+      },
+      {
+        "name": "BB_U_lt_4",
+        "type": "input",
+        "address": 1001,
+        "bit": 12,
+        "description": "BB U< 4. Channel 1330"
+      },
+      {
+        "name": "BB_f_gt_1",
+        "type": "input",
+        "address": 1001,
+        "bit": 13,
+        "description": "BB f> 1. Channel 1350"
+      },
+      {
+        "name": "BB_f_gt_2",
+        "type": "input",
+        "address": 1001,
+        "bit": 14,
+        "description": "BB f> 2. Channel 1360"
+      },
+      {
+        "name": "BB_f_gt_3",
+        "type": "input",
+        "address": 1001,
+        "bit": 15,
+        "description": "BB f> 3. Channel 1370"
+      },
+      {
+        "name": "BB_f_lt_1",
+        "type": "input",
+        "address": 1002,
+        "bit": 0,
+        "description": "BB f< 1. Channel 1380"
+      },
+      {
+        "name": "BB_f_lt_2",
+        "type": "input",
+        "address": 1002,
+        "bit": 1,
+        "description": "BB f< 2. Channel 1390"
+      },
+      {
+        "name": "BB_f_lt_3",
+        "type": "input",
+        "address": 1002,
+        "bit": 2,
+        "description": "BB f< 3. Channel 1400"
+      },
+      {
+        "name": "BB_f_lt_4",
+        "type": "input",
+        "address": 1002,
+        "bit": 3,
+        "description": "BB f< 4. Channel 1410"
+      },
+      {
+        "name": "df_dt_ROCOF",
+        "type": "input",
+        "address": 1002,
+        "bit": 4,
+        "description": "df/dt (ROCOF). Channel 1420"
+      },
+      {
+        "name": "Vector_jump",
+        "type": "input",
+        "address": 1002,
+        "bit": 5,
+        "description": "Vector jump. Channel 1430"
+      },
+      {
+        "name": "BB_pos_seq_volt_low",
+        "type": "input",
+        "address": 1002,
+        "bit": 6,
+        "description": "BB pos. seq. volt. low. Channel 1440"
+      },
+      {
+        "name": "G_P_gt_1",
+        "type": "input",
+        "address": 1002,
+        "bit": 7,
+        "description": "G P> 1. Channel 1450"
+      },
+      {
+        "name": "G_P_gt_2",
+        "type": "input",
+        "address": 1002,
+        "bit": 8,
+        "description": "G P> 2. Channel 1460"
+      },
+      {
+        "name": "G_P_gt_3",
+        "type": "input",
+        "address": 1002,
+        "bit": 9,
+        "description": "G P> 3. Channel 1470"
+      },
+      {
+        "name": "G_P_gt_4",
+        "type": "input",
+        "address": 1002,
+        "bit": 10,
+        "description": "G P> 4. Channel 1480"
+      },
+      {
+        "name": "G_P_gt_5",
+        "type": "input",
+        "address": 1002,
+        "bit": 11,
+        "description": "G P> 5. Channel 1490"
+      },
+      {
+        "name": "Unbalance_curr_1",
+        "type": "input",
+        "address": 1002,
+        "bit": 12,
+        "description": "Unbalance curr. 1. Channel 1500"
+      },
+      {
+        "name": "Unbalance_volt",
+        "type": "input",
+        "address": 1002,
+        "bit": 13,
+        "description": "Unbalance volt.. Channel 1510"
+      },
+      {
+        "name": "G_-Q_gt",
+        "type": "input",
+        "address": 1002,
+        "bit": 14,
+        "description": "G -Q>. Channel 1520"
+      },
+      {
+        "name": "G_Q_gt",
+        "type": "input",
+        "address": 1002,
+        "bit": 15,
+        "description": "G Q>. Channel 1530"
+      },
+      {
+        "name": "Gen_neg_seq_I",
+        "type": "input",
+        "address": 1003,
+        "bit": 0,
+        "description": "Gen. neg. seq. I. Channel 1540"
+      },
+      {
+        "name": "Generator_neg_seq_U",
+        "type": "input",
+        "address": 1003,
+        "bit": 1,
+        "description": "Generator neg. seq. U. Channel 1550"
+      },
+      {
+        "name": "Gen_zero_seq_I",
+        "type": "input",
+        "address": 1003,
+        "bit": 2,
+        "description": "Gen. zero seq. I. Channel 1570"
+      },
+      {
+        "name": "Zero_seq_U",
+        "type": "input",
+        "address": 1003,
+        "bit": 3,
+        "description": "Zero seq. U. Channel 1580"
+      },
+      {
+        "name": "Directional_overcurrent_1",
+        "type": "input",
+        "address": 1003,
+        "bit": 4,
+        "description": "Directional overcurrent 1. Channel 1600"
+      },
+      {
+        "name": "Directional_overcurrent_2",
+        "type": "input",
+        "address": 1003,
+        "bit": 5,
+        "description": "Directional overcurrent 2. Channel 1610"
+      },
+      {
+        "name": "BB_unbalance_U",
+        "type": "input",
+        "address": 1003,
+        "bit": 6,
+        "description": "BB unbalance U. Channel 1620"
+      },
+      {
+        "name": "NEL_1_I_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 7,
+        "description": "NEL 1 I>. Channel 1800"
+      },
+      {
+        "name": "NEL_2_I_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 8,
+        "description": "NEL 2 I>. Channel 1810"
+      },
+      {
+        "name": "NEL_3_I_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 9,
+        "description": "NEL 3 I>. Channel 1820"
+      },
+      {
+        "name": "NEL_1_BB_f_lt",
+        "type": "input",
+        "address": 1003,
+        "bit": 10,
+        "description": "NEL 1 BB f<. Channel 1830"
+      },
+      {
+        "name": "NEL_2_BB_f_lt",
+        "type": "input",
+        "address": 1003,
+        "bit": 11,
+        "description": "NEL 2 BB f<. Channel 1840"
+      },
+      {
+        "name": "NEL_3_BB_f_lt",
+        "type": "input",
+        "address": 1003,
+        "bit": 12,
+        "description": "NEL 3 BB f<. Channel 1850"
+      },
+      {
+        "name": "NEL_1_P_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 13,
+        "description": "NEL 1 P>. Channel 1860"
+      },
+      {
+        "name": "NEL_2_P_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 14,
+        "description": "NEL 2 P>. Channel 1870"
+      },
+      {
+        "name": "NEL_3_P_gt",
+        "type": "input",
+        "address": 1003,
+        "bit": 15,
+        "description": "NEL 3 P>. Channel 1880"
+      },
+      {
+        "name": "NEL_1_P_gt_gt",
+        "type": "input",
+        "address": 1004,
+        "bit": 0,
+        "description": "NEL 1 P>>. Channel 1890"
+      },
+      {
+        "name": "NEL_2_P_gt_gt",
+        "type": "input",
+        "address": 1004,
+        "bit": 1,
+        "description": "NEL 2 P>>. Channel 1900"
+      },
+      {
+        "name": "NEL_3_P_gt_gt",
+        "type": "input",
+        "address": 1004,
+        "bit": 2,
+        "description": "NEL 3 P>>. Channel 1910"
+      },
+      {
+        "name": "U_and_Q_lt_1",
+        "type": "input",
+        "address": 1004,
+        "bit": 6,
+        "description": "U and Q< 1. Channel 1960"
+      },
+      {
+        "name": "U_and_Q_lt_2",
+        "type": "input",
+        "address": 1004,
+        "bit": 7,
+        "description": "U and Q< 2. Channel 1970"
+      },
+      {
+        "name": "GB_ext_trip",
+        "type": "input",
+        "address": 1004,
+        "bit": 8,
+        "description": "GB ext. trip. Channel 1981"
+      },
+      {
+        "name": "MB_ext_trip",
+        "type": "input",
+        "address": 1004,
+        "bit": 9,
+        "description": "MB ext. trip. Channel 1983"
+      },
+      {
+        "name": "Ut_lt_1_monitoring_active",
+        "type": "input",
+        "address": 1004,
+        "bit": 10,
+        "description": "Ut< 1 monitoring active. Channel 1650"
+      },
+      {
+        "name": "Ut_lt_1",
+        "type": "input",
+        "address": 1004,
+        "bit": 11,
+        "description": "Ut< 1. Channel 1660"
+      },
+      {
+        "name": "Ut_lt_2_monitoring_active",
+        "type": "input",
+        "address": 1004,
+        "bit": 12,
+        "description": "Ut< 2 monitoring active. Channel 1690"
+      },
+      {
+        "name": "Ut_lt_2",
+        "type": "input",
+        "address": 1004,
+        "bit": 13,
+        "description": "Ut< 2. Channel 1700"
+      },
+      {
+        "name": "G_P_dep_Q_lt",
+        "type": "input",
+        "address": 1004,
+        "bit": 14,
+        "description": "G P dep. Q<. Channel 1760"
+      },
+      {
+        "name": "G_P_dep_Q_gt",
+        "type": "input",
+        "address": 1004,
+        "bit": 15,
+        "description": "G P dep. Q>. Channel 1790"
+      },
+      {
+        "name": "Phase_seq_error_DG",
+        "type": "input",
+        "address": 1005,
+        "bit": 3,
+        "description": "Phase seq error DG. Channel 2150"
+      },
+      {
+        "name": "Phase_seq_error_BB",
+        "type": "input",
+        "address": 1005,
+        "bit": 11,
+        "description": "Phase seq error BB. Channel 2155"
+      }
+    ],
+    "Alarm": [
+      {
+        "name": "Synchronising_window",
+        "type": "input",
+        "address": 1005,
+        "bit": 0,
+        "description": "Synchronising window. Channel 2120"
+      },
+      {
+        "name": "Synchronising_failure_GB",
+        "type": "input",
+        "address": 1005,
+        "bit": 1,
+        "description": "Synchronising failure GB. Channel 2130"
+      },
+      {
+        "name": "Synchronising_failure_MB",
+        "type": "input",
+        "address": 1005,
+        "bit": 2,
+        "description": "Synchronising failure MB. Channel 2140"
+      },
+      {
+        "name": "GB_open_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 4,
+        "description": "GB open failure. Channel 2160"
+      },
+      {
+        "name": "GB_close_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 5,
+        "description": "GB close failure. Channel 2170"
+      },
+      {
+        "name": "GB_pos_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 6,
+        "description": "GB pos. failure. Channel 2180"
+      },
+      {
+        "name": "MB_open_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 7,
+        "description": "MB open failure. Channel 2200"
+      },
+      {
+        "name": "MB_close_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 8,
+        "description": "MB close failure. Channel 2210"
+      },
+      {
+        "name": "MB_pos_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 9,
+        "description": "MB pos. failure. Channel 2220"
+      },
+      {
+        "name": "Close_before_excitation_failure",
+        "type": "input",
+        "address": 1005,
+        "bit": 10,
+        "description": "Close before excitation failure. Channel 2270"
+      },
+      {
+        "name": "GOVERNOR_regulation_fail",
+        "type": "input",
+        "address": 1006,
+        "bit": 0,
+        "description": "GOVERNOR regulation fail.. Channel 2560"
+      },
+      {
+        "name": "Deload_error",
+        "type": "input",
+        "address": 1006,
+        "bit": 1,
+        "description": "Deload error. Channel 2630"
+      },
+      {
+        "name": "AVR_regulation_fail",
+        "type": "input",
+        "address": 1006,
+        "bit": 2,
+        "description": "AVR regulation fail.. Channel 2680"
+      },
+      {
+        "name": "Overspeed_1",
+        "type": "input",
+        "address": 1013,
+        "bit": 9,
+        "description": "Overspeed 1. Channel 4510"
+      },
+      {
+        "name": "Overspeed_2",
+        "type": "input",
+        "address": 1013,
+        "bit": 10,
+        "description": "Overspeed 2. Channel 4520"
+      },
+      {
+        "name": "Crank_failure",
+        "type": "input",
+        "address": 1013,
+        "bit": 11,
+        "description": "Crank failure. Channel 4530"
+      },
+      {
+        "name": "Running_feedback_failure",
+        "type": "input",
+        "address": 1013,
+        "bit": 12,
+        "description": "Running feedback failure. Channel 4540"
+      },
+      {
+        "name": "MPU_wire_failure",
+        "type": "input",
+        "address": 1013,
+        "bit": 13,
+        "description": "MPU wire failure. Channel 4550"
+      },
+      {
+        "name": "Hz_V_failure",
+        "type": "input",
+        "address": 1013,
+        "bit": 14,
+        "description": "Hz/V failure. Channel 4560"
+      },
+      {
+        "name": "Start_failure",
+        "type": "input",
+        "address": 1013,
+        "bit": 15,
+        "description": "Start failure. Channel 4570"
+      },
+      {
+        "name": "Stop_failure",
+        "type": "input",
+        "address": 1014,
+        "bit": 0,
+        "description": "Stop failure. Channel 4580"
+      },
+      {
+        "name": "U_lt_aux_term_1",
+        "type": "input",
+        "address": 1014,
+        "bit": 1,
+        "description": "U< aux. term. 1. Channel 4960"
+      },
+      {
+        "name": "U_gt_aux_term_1",
+        "type": "input",
+        "address": 1014,
+        "bit": 2,
+        "description": "U> aux. term. 1. Channel 4970"
+      },
+      {
+        "name": "U_lt_aux_term_98",
+        "type": "input",
+        "address": 1014,
+        "bit": 3,
+        "description": "U< aux. term. 98. Channel 4980"
+      },
+      {
+        "name": "U_gt_aux_term_98",
+        "type": "input",
+        "address": 1014,
+        "bit": 4,
+        "description": "U> aux. term. 98. Channel 4990"
+      },
+      {
+        "name": "Underspeed_1",
+        "type": "input",
+        "address": 1014,
+        "bit": 5,
+        "description": "Underspeed 1. Channel 4590"
+      },
+      {
+        "name": "Service_timer_1",
+        "type": "input",
+        "address": 1015,
+        "bit": 0,
+        "description": "Service timer 1. Channel 6110"
+      },
+      {
+        "name": "Service_timer_2",
+        "type": "input",
+        "address": 1015,
+        "bit": 1,
+        "description": "Service timer 2. Channel 6120"
+      },
+      {
+        "name": "Stop_coil_wire_break",
+        "type": "input",
+        "address": 1015,
+        "bit": 2,
+        "description": "Stop coil wire break. Channel 6270"
+      },
+      {
+        "name": "Internal_communication_failure",
+        "type": "input",
+        "address": 1015,
+        "bit": 3,
+        "description": "Internal communication failure. Channel 6280"
+      },
+      {
+        "name": "Engine_heater_1",
+        "type": "input",
+        "address": 1015,
+        "bit": 4,
+        "description": "Engine heater 1. Channel 6330"
+      },
+      {
+        "name": "Battery_test",
+        "type": "input",
+        "address": 1015,
+        "bit": 5,
+        "description": "Battery test. Channel 6410"
+      },
+      {
+        "name": "Battery_asymmetry_1",
+        "type": "input",
+        "address": 1015,
+        "bit": 6,
+        "description": "Battery asymmetry 1. Channel 6440"
+      },
+      {
+        "name": "Battery_asymmetry_2",
+        "type": "input",
+        "address": 1015,
+        "bit": 7,
+        "description": "Battery asymmetry 2. Channel 6450"
+      },
+      {
+        "name": "Max_ventilation_1",
+        "type": "input",
+        "address": 1015,
+        "bit": 8,
+        "description": "Max. ventilation 1. Channel 6470"
+      },
+      {
+        "name": "Max_ventilation_2",
+        "type": "input",
+        "address": 1015,
+        "bit": 9,
+        "description": "Max. ventilation 2. Channel 6480"
+      },
+      {
+        "name": "Block_switchboard_error",
+        "type": "input",
+        "address": 1015,
+        "bit": 10,
+        "description": "Block switchboard error. Channel 6500"
+      },
+      {
+        "name": "Stop_switchboard_error",
+        "type": "input",
+        "address": 1015,
+        "bit": 11,
+        "description": "Stop switchboard error. Channel 6510"
+      },
+      {
+        "name": "Unit_not_in_auto",
+        "type": "input",
+        "address": 1015,
+        "bit": 12,
+        "description": "Unit not in auto. Channel 6540"
+      },
+      {
+        "name": "Fuel_pump_logic",
+        "type": "input",
+        "address": 1015,
+        "bit": 13,
+        "description": "Fuel pump logic. Channel 6550"
+      }
+    ],
+    "Relay_state": [
+      {
+        "name": "Run_coil_relay",
+        "type": "input",
+        "address": 1017,
+        "bit": 12,
+        "description": "Run. coil relay"
+      },
+      {
+        "name": "Start_prepare",
+        "type": "input",
+        "address": 1017,
+        "bit": 13,
+        "description": "Start prepare"
+      },
+      {
+        "name": "Start_relay",
+        "type": "input",
+        "address": 1017,
+        "bit": 14,
+        "description": "Start relay"
+      },
+      {
+        "name": "Stop_coil_relay",
+        "type": "input",
+        "address": 1017,
+        "bit": 15,
+        "description": "Stop coil relay"
+      }
+    ],
+    "Plant_logic_state": [
+      {
+        "name": "Mains_failure_Single_DG",
+        "type": "input",
+        "address": 1018,
+        "bit": 0,
+        "description": "Mains failure (Single DG)"
+      },
+      {
+        "name": "MB_position_ON_Single_DG",
+        "type": "input",
+        "address": 1018,
+        "bit": 1,
+        "description": "MB position ON (Single DG)"
+      },
+      {
+        "name": "DG_ramp_down",
+        "type": "input",
+        "address": 1018,
+        "bit": 2,
+        "description": "DG ramp down"
+      },
+      {
+        "name": "Start_GOV_AVR_regulation",
+        "type": "input",
+        "address": 1018,
+        "bit": 3,
+        "description": "Start GOV/AVR regulation"
+      },
+      {
+        "name": "GB_position_ON",
+        "type": "input",
+        "address": 1018,
+        "bit": 4,
+        "description": "GB position ON"
+      },
+      {
+        "name": "GB_synchronising",
+        "type": "input",
+        "address": 1018,
+        "bit": 5,
+        "description": "GB synchronising"
+      },
+      {
+        "name": "Engine_running",
+        "type": "input",
+        "address": 1018,
+        "bit": 6,
+        "description": "Engine running"
+      },
+      {
+        "name": "Running_detected_timer_expired",
+        "type": "input",
+        "address": 1018,
+        "bit": 7,
+        "description": "Running detected, timer expired. Channel 6173"
+      },
+      {
+        "name": "DG_Hz_V_OK_timer_expired",
+        "type": "input",
+        "address": 1018,
+        "bit": 8,
+        "description": "DG Hz/V OK, timer expired. Channel 6220"
+      },
+      {
+        "name": "Battery_test_ongoing",
+        "type": "input",
+        "address": 1018,
+        "bit": 9,
+        "description": "Battery test ongoing. Channel 6410"
+      },
+      {
+        "name": "Shutdown_override_active",
+        "type": "input",
+        "address": 1018,
+        "bit": 10,
+        "description": "Shutdown override active"
+      },
+      {
+        "name": "GB_position_OFF",
+        "type": "input",
+        "address": 1018,
+        "bit": 11,
+        "description": "GB position OFF"
+      },
+      {
+        "name": "MB_position_OFF",
+        "type": "input",
+        "address": 1018,
+        "bit": 12,
+        "description": "MB position OFF"
+      },
+      {
+        "name": "BB_Hz_V_OK",
+        "type": "input",
+        "address": 1018,
+        "bit": 13,
+        "description": "BB Hz/V OK"
+      },
+      {
+        "name": "Single_DG_MB_synchronising",
+        "type": "input",
+        "address": 1018,
+        "bit": 14,
+        "description": "Single DG, MB synchronising"
+      },
+      {
+        "name": "Ready_to_autostart",
+        "type": "input",
+        "address": 1050,
+        "bit": 0,
+        "description": "Ready to autostart"
+      },
+      {
+        "name": "GEN_U_gt_30_of_U_nominal",
+        "type": "input",
+        "address": 1050,
+        "bit": 1,
+        "description": "GEN U > 30% of U nominal"
+      },
+      {
+        "name": "BB_U_gt_30_of_U_nominal",
+        "type": "input",
+        "address": 1050,
+        "bit": 2,
+        "description": "BB U > 30% of U nominal"
+      },
+      {
+        "name": "Power_derate_state_active",
+        "type": "input",
+        "address": 1050,
+        "bit": 3,
+        "description": "Power derate state/active"
+      },
+      {
+        "name": "Enter_service_ramp_state_active",
+        "type": "input",
+        "address": 1050,
+        "bit": 7,
+        "description": "Enter service ramp state/active"
+      }
+    ],
+    "Modes": [
+      {
+        "name": "Dry_mode",
+        "type": "input",
+        "address": 1018,
+        "bit": 15,
+        "description": "Dry mode"
+      },
+      {
+        "name": "BLOCK_mode",
+        "type": "input",
+        "address": 1019,
+        "bit": 0,
+        "description": "BLOCK mode"
+      },
+      {
+        "name": "No_Regulation_mode",
+        "type": "input",
+        "address": 1019,
+        "bit": 1,
+        "description": "No Regulation mode"
+      },
+      {
+        "name": "MANUAL_mode",
+        "type": "input",
+        "address": 1019,
+        "bit": 2,
+        "description": "MANUAL mode"
+      },
+      {
+        "name": "AUTO_mode",
+        "type": "input",
+        "address": 1019,
+        "bit": 3,
+        "description": "AUTO mode"
+      },
+      {
+        "name": "TEST",
+        "type": "input",
+        "address": 1019,
+        "bit": 4,
+        "description": "TEST"
+      },
+      {
+        "name": "Island",
+        "type": "input",
+        "address": 1019,
+        "bit": 5,
+        "description": "Island"
+      },
+      {
+        "name": "AMF",
+        "type": "input",
+        "address": 1019,
+        "bit": 6,
+        "description": "AMF"
+      },
+      {
+        "name": "Peak_shaving",
+        "type": "input",
+        "address": 1019,
+        "bit": 7,
+        "description": "Peak shaving"
+      },
+      {
+        "name": "Fixed_power",
+        "type": "input",
+        "address": 1019,
+        "bit": 8,
+        "description": "Fixed power"
+      },
+      {
+        "name": "Mains_power_export",
+        "type": "input",
+        "address": 1019,
+        "bit": 9,
+        "description": "Mains power export"
+      },
+      {
+        "name": "Load_takeover",
+        "type": "input",
+        "address": 1019,
+        "bit": 10,
+        "description": "Load takeover"
+      },
+      {
+        "name": "Power_management",
+        "type": "input",
+        "address": 1019,
+        "bit": 11,
+        "description": "Power management"
+      },
+      {
+        "name": "AMF_active",
+        "type": "input",
+        "address": 1019,
+        "bit": 15,
+        "description": "AMF active"
+      }
+    ]
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "name": "siemens_versicharge_ac",
+  "description": "Siemens VersiCharge AC series wallbox, firmware V2.135 or higher, Modbus TCP (port 502) and Modbus RTU (38400 8E1, default address 2), FC 03. The charger needs a response timeout of at least 10 s and is polled no faster than every 5 s; values may take several cycles to update. Source: \"VERSICHARGE AC SERIES ModBus Map\", Product Information A5E52200882-AJ, 06/2024, https://cache.industry.siemens.com/dl/files/359/109814359/att_1291322/v1/versicharge_wallbox_modBus_map_en-US.pdf (sha256 8bf40ac5e3b7). \u00a9 Siemens AG 2023. All rights reserved. Addresses are the document's Internal column. Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_read_gap": 0,
+    "min_rate": 5
+  },
+  "events": {
+    "OEM_Production": [
+      {
+        "name": "Manufacturer_Name",
+        "address": 0,
+        "datatype": "string",
+        "length": 5
+      },
+      {
+        "name": "Serial_Number",
+        "address": 7,
+        "datatype": "string",
+        "length": 5,
+        "description": "Product serial number"
+      },
+      {
+        "name": "MLFB_Number",
+        "address": 12,
+        "datatype": "string",
+        "length": 10,
+        "description": "Product catalog number"
+      }
+    ],
+    "Charger_HW": [
+      {
+        "name": "Platform_Type",
+        "address": 22,
+        "datatype": "uint16",
+        "values": {
+          "1": "Residential",
+          "2": "Commercial",
+          "3": "ERK"
+        }
+      },
+      {
+        "name": "Number_of_Outlets",
+        "address": 24,
+        "datatype": "uint16",
+        "values": {
+          "1": "1 outlet",
+          "2": "2 outlets"
+        }
+      },
+      {
+        "name": "Type_of_Outlet",
+        "address": 25,
+        "datatype": "uint16",
+        "values": {
+          "0": "Left: socket type 2",
+          "1": "Left: cable with plug type 2 (7 m)",
+          "2": "Left: socket with shutters type 2 - France",
+          "3": "Left: cable with plug type 1 (7 m)",
+          "4": "Left: cable with plug type GB-/T (6 m)",
+          "5": "Front SAE J1772 (20 ft)",
+          "6": "Front SAE J1772 (25 ft)",
+          "7": "Right: socket type 2",
+          "8": "Right: cable with plug type 2 (7 m)",
+          "9": "Right: cover type 2 - with shutter and E-plug",
+          "10": "Right: cable with plug type 1 (7 m)",
+          "11": "Right: cover type 2 - with shutter and F-plug",
+          "12": "Right: cover type 2 - with shutter only",
+          "14": "Left and right: socket type 2",
+          "15": "Left and Right: cable with plug type 2 (7 m)",
+          "16": "Left and Right: cover type 2 - France (7 m)",
+          "17": "Left and Right: cable with plug type 1 (7 m)",
+          "18": "Left and Right: cable with plug type GB-/T (7 m)",
+          "19": "CCS1/J1772 (25ft)",
+          "22": "Blocked"
+        }
+      },
+      {
+        "name": "Delay_Button_Status",
+        "address": 26,
+        "datatype": "uint16",
+        "values": {
+          "0": "No delay",
+          "1": "2 Hours delay",
+          "2": "4 Hours delay",
+          "3": "6 Hours delay",
+          "4": "8 Hours delay"
+        }
+      },
+      {
+        "name": "Utilized_Connectivity_Stream",
+        "address": 27,
+        "datatype": "uint16",
+        "values": {
+          "0": "Not Commissioned",
+          "1": "Wi-Fi",
+          "2": "Cellular",
+          "3": "Ethernet"
+        },
+        "description": "Stream through which the charger is commissioned"
+      },
+      {
+        "name": "Rated_Current",
+        "address": 28,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Rated (maximum) current, 6 to 80 A"
+      },
+      {
+        "name": "Installation_Current_DIP_switch",
+        "address": 29,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Derated setting: the lower of the DIP switch rating and the rated current"
+      },
+      {
+        "name": "Meter_Type",
+        "address": 30,
+        "datatype": "uint16",
+        "values": {
+          "0": "no metering",
+          "1": "Basic",
+          "2": "ANSI",
+          "3": "MID",
+          "4": "integrated meter MID",
+          "5": "Eichrechtskonform Metering (ERK)",
+          "7": "CMC Meter",
+          "9": "Onboard CMC",
+          "25": "Blocked"
+        }
+      }
+    ],
+    "Charger_SW": [
+      {
+        "name": "A8_FW_Version",
+        "address": 31,
+        "datatype": "string",
+        "length": 5,
+        "description": "Firmware flashed in A8, for example 2.135"
+      },
+      {
+        "name": "M0_FW_Version",
+        "address": 36,
+        "datatype": "string",
+        "length": 5,
+        "description": "Firmware flashed in M0, for example 4.3.5"
+      },
+      {
+        "name": "Modbus_App_Version",
+        "address": 41,
+        "datatype": "uint16"
+      },
+      {
+        "name": "A8_FW_Variant",
+        "address": 42,
+        "datatype": "string",
+        "length": 6,
+        "description": "Firmware variant name; blank when the build has none"
+      },
+      {
+        "name": "A8_FW_Release_Date",
+        "address": 48,
+        "datatype": "string",
+        "length": 3,
+        "description": "Firmware release year and work week"
+      }
+    ],
+    "Mode_3_Charging_States": [
+      {
+        "name": "EVSE_State",
+        "address": 1599,
+        "datatype": "string",
+        "length": 1,
+        "description": "J1772 state: A1, A2, B1, B2, C1, C2, F"
+      }
+    ],
+    "Charger_States": [
+      {
+        "name": "EVSE_Error_Code",
+        "address": 1600,
+        "datatype": "int16",
+        "values": {
+          "0": "No fault",
+          "2": "Line phase A under volt",
+          "3": "Line phase B under volt",
+          "4": "Line phase C under volt",
+          "6": "Line phase A over volt",
+          "7": "Line phase B over volt",
+          "8": "Line phase C over volt",
+          "10": "Line phase A zero volt",
+          "11": "Line phase B zero volt",
+          "12": "Line phase C zero volt",
+          "22": "Load phase A zero volt",
+          "23": "Load phase B zero volt",
+          "24": "Load phase C zero volt",
+          "25": "Bad pilot voltage",
+          "26": "Bad amp switch position",
+          "27": "ADC fault",
+          "28": "Static memory fault",
+          "29": "CCID fault",
+          "30": "CCID self test fault",
+          "35": "EEPROM rw fault",
+          "36": "FRAM rw fault",
+          "37": "Metering chip rw fault",
+          "38": "CCID close ON fault",
+          "40": "Connector lock fault",
+          "41": "Cable max temperature fault",
+          "42": "Welded contact phase A fault",
+          "43": "Welded contact phase B fault",
+          "44": "Welded contact phase C fault",
+          "45": "Diode fault",
+          "46": "Ground monitoring fault",
+          "47": "On-board temperature fault",
+          "48": "Over current fault"
+        }
+      },
+      {
+        "name": "OCPP_State",
+        "address": 1601,
+        "datatype": "uint16",
+        "values": {
+          "1": "Available",
+          "2": "Preparing",
+          "3": "Charging",
+          "4": "Suspended EV",
+          "5": "Suspended EVSE",
+          "6": "Faulted",
+          "7": "Finishing"
+        },
+        "description": "Reads 1 when the charger is not connected to an OCPP backend"
+      },
+      {
+        "name": "PCBA_Temperature",
+        "address": 1602,
+        "datatype": "int16",
+        "unit": "\u00b0C",
+        "description": "On-board temperature"
+      }
+    ],
+    "Limit_Charging_Power_Energy_Delivered": [
+      {
+        "name": "Charging_Current_Limit",
+        "address": 1633,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Maximum current set over Modbus, read back in the 0 to 80 A range; not what the vehicle draws"
+      }
+    ],
+    "Switch_between_1ph-_3ph-charging": [
+      {
+        "name": "Charger_Phase",
+        "address": 1642,
+        "datatype": "uint16",
+        "values": {
+          "0": "1-Phase Charger",
+          "1": "3-Phase Charger"
+        }
+      }
+    ],
+    "Actual_charging_values": [
+      {
+        "name": "Charging_Current_Phase_L1",
+        "address": 1647,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Actual Irms of phase 1"
+      },
+      {
+        "name": "Charging_Current_Phase_L2",
+        "address": 1648,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Charging_Current_Phase_L3",
+        "address": 1649,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Average_Charging_Current",
+        "address": 1650,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Actual Irms of phase sum"
+      },
+      {
+        "name": "Charging_Voltage_Phase_V_L1-N",
+        "address": 1651,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "Actual Vrms of phase 1"
+      },
+      {
+        "name": "Charging_Voltage_Phase_V_L2-N",
+        "address": 1652,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Charging_Voltage_Phase_V_L3-N",
+        "address": 1653,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Charging_Voltage_Line_V_L1-L2",
+        "address": 1654,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "3-phase chargers; 0 on the ERK variant"
+      },
+      {
+        "name": "Charging_Voltage_Line_V_L2-L3",
+        "address": 1655,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "3-phase chargers; 0 on the ERK variant"
+      },
+      {
+        "name": "Charging_Voltage_Line_V_L3-L1",
+        "address": 1656,
+        "datatype": "uint16",
+        "unit": "V",
+        "description": "3-phase chargers; 0 on the ERK variant"
+      }
+    ],
+    "Charging_Fallback_Settings": [
+      {
+        "name": "Fallback_Current_Phase_Sum",
+        "address": 1660,
+        "datatype": "uint16",
+        "unit": "A",
+        "description": "Current applied when the Modbus connection is lost for the fallback time"
+      },
+      {
+        "name": "Fallback_Time",
+        "address": 1661,
+        "datatype": "uint16",
+        "unit": "s",
+        "description": "0, or 60 to 600 s"
+      }
+    ],
+    "Additional_charging_session_information": [
+      {
+        "name": "Current_Charging_Speed_L1",
+        "address": 1662,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Active power of phase 1"
+      },
+      {
+        "name": "Current_Charging_Speed_L2",
+        "address": 1663,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Current_Charging_Speed_L3",
+        "address": 1664,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Current_Charging_Speed_Phase_Sum",
+        "address": 1665,
+        "datatype": "uint16",
+        "unit": "W",
+        "description": "Total active power"
+      },
+      {
+        "name": "Power_Factor_Phase_L1",
+        "address": 1666,
+        "datatype": "uint16",
+        "scale": 0.001
+      },
+      {
+        "name": "Power_Factor_Phase_L2",
+        "address": 1667,
+        "datatype": "uint16",
+        "scale": 0.001,
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Power_Factor_Phase_L3",
+        "address": 1668,
+        "datatype": "uint16",
+        "scale": 0.001,
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Average_Power_Factor",
+        "address": 1669,
+        "datatype": "uint16",
+        "scale": 0.001,
+        "description": "Average of all phases: a 1-phase load on a 3-phase charger reads L1 / 3"
+      },
+      {
+        "name": "Apparent_Power_Phase_L1",
+        "address": 1670,
+        "datatype": "uint16",
+        "unit": "VA"
+      },
+      {
+        "name": "Apparent_Power_Phase_L2",
+        "address": 1671,
+        "datatype": "uint16",
+        "unit": "VA",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Apparent_Power_Phase_L3",
+        "address": 1672,
+        "datatype": "uint16",
+        "unit": "VA",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Apparent_Power_Phase_Sum",
+        "address": 1673,
+        "datatype": "uint16",
+        "unit": "VA"
+      },
+      {
+        "name": "Reactive_Power_Phase_L1",
+        "address": 1674,
+        "datatype": "int16",
+        "unit": "var"
+      },
+      {
+        "name": "Reactive_Power_Phase_L2",
+        "address": 1675,
+        "datatype": "int16",
+        "unit": "var",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Reactive_Power_Phase_L3",
+        "address": 1676,
+        "datatype": "int16",
+        "unit": "var",
+        "description": "3-phase charger only"
+      },
+      {
+        "name": "Reactive_Power_Phase_Sum",
+        "address": 1677,
+        "datatype": "uint16",
+        "unit": "var",
+        "description": "Printed as UInt16; the per-phase registers are Int16"
+      },
+      {
+        "name": "Real_Energy_Consumed_Phase_Sum",
+        "address": 1692,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "description": "Total consumed real energy"
+      }
+    ]
+  }
+}

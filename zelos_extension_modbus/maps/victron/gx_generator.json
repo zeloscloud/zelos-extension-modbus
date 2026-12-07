@@ -1,0 +1,120 @@
+{
+  "name": "victron_gx_generator",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.generator. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "generator": [
+      {
+        "name": "ManualStart",
+        "address": 3500,
+        "datatype": "uint16",
+        "values": {
+          "0": "Stop generator",
+          "1": "Start generator"
+        },
+        "description": "Manual Start"
+      },
+      {
+        "name": "RunningByConditionCode",
+        "address": 3501,
+        "datatype": "uint16",
+        "values": {
+          "0": "Stopped",
+          "1": "Manual",
+          "2": "TestRun",
+          "3": "LossOfComms",
+          "4": "Soc",
+          "5": "AcLoad",
+          "6": "BatteryCurrent",
+          "7": "BatteryVoltage",
+          "8": "InverterTemperatur",
+          "9": "InverterOverload",
+          "10": "StopOnAc1"
+        },
+        "description": "Condition that started the generator"
+      },
+      {
+        "name": "QuietHours",
+        "address": 3503,
+        "datatype": "uint16",
+        "values": {
+          "0": "Quiet hours inactive",
+          "1": "Quiet hours active"
+        },
+        "description": "Quiet hours active"
+      },
+      {
+        "name": "Runtime",
+        "address": 3504,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Runtime in seconds"
+      },
+      {
+        "name": "State",
+        "address": 3506,
+        "datatype": "uint16",
+        "values": {
+          "0": "Stopped",
+          "1": "Running",
+          "2": "Warm-up",
+          "3": "Cool-down",
+          "4": "Stopping",
+          "10": "Error"
+        },
+        "description": "Generator start/stop state"
+      },
+      {
+        "name": "Error",
+        "address": 3507,
+        "datatype": "uint16",
+        "values": {
+          "0": "No Error",
+          "1": "Remote disabled",
+          "2": "Remote fault"
+        },
+        "description": "Generator remote error. Only used for FisherPanda gensets"
+      },
+      {
+        "name": "AutoStartEnabled",
+        "address": 3509,
+        "datatype": "uint16",
+        "values": {
+          "0": "Autostart disabled",
+          "1": "Autostart enabled"
+        },
+        "description": "Auto start enabled/disabled"
+      },
+      {
+        "name": "ServiceCounter",
+        "address": 3510,
+        "datatype": "uint32",
+        "unit": "s",
+        "description": "Service countdown counter"
+      },
+      {
+        "name": "ServiceCounterReset",
+        "address": 3512,
+        "datatype": "uint16",
+        "values": {
+          "1": "Reset"
+        },
+        "description": "Service countdown reset"
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "NoGeneratorAtAcIn",
+        "address": 3508,
+        "datatype": "uint16",
+        "values": {
+          "0": "No Alarm",
+          "2": "Alarm"
+        },
+        "description": "Generator not detected at AC input alarm"
+      }
+    ]
+  }
+}

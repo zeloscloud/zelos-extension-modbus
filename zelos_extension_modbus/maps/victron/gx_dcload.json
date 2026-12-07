@@ -1,0 +1,124 @@
+{
+  "name": "victron_gx_dcload",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.dcload. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Dc": [
+      {
+        "name": "0_Voltage",
+        "address": 4300,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "V",
+        "description": "Battery voltage"
+      },
+      {
+        "name": "0_Current",
+        "address": 4301,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "Battery current"
+      },
+      {
+        "name": "1_Voltage",
+        "address": 4302,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "Auxiliary voltage"
+      },
+      {
+        "name": "0_Temperature",
+        "address": 4303,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "\u00b0C",
+        "description": "Temperature"
+      }
+    ],
+    "History": [
+      {
+        "name": "EnergyIn",
+        "address": 4304,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "Total energy consumed"
+      }
+    ],
+    "Alarms": [
+      {
+        "name": "LowVoltage",
+        "address": 4306,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low voltage alarm"
+      },
+      {
+        "name": "HighVoltage",
+        "address": 4307,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High voltage alarm"
+      },
+      {
+        "name": "LowStarterVoltage",
+        "address": 4308,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low auxiliary voltage alarm"
+      },
+      {
+        "name": "HighStarterVoltage",
+        "address": 4309,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High auxiliary voltage alarm"
+      },
+      {
+        "name": "LowTemperature",
+        "address": 4310,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "Low temperature alarm"
+      },
+      {
+        "name": "HighTemperature",
+        "address": 4311,
+        "datatype": "uint16",
+        "values": {
+          "0": "No alarm",
+          "2": "Alarm"
+        },
+        "description": "High temperature alarm"
+      }
+    ],
+    "dcload": [
+      {
+        "name": "CustomName",
+        "address": 4320,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

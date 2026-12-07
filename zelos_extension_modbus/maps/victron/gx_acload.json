@@ -1,0 +1,156 @@
+{
+  "name": "victron_gx_acload",
+  "description": "Victron GX device (Modbus TCP), com.victronenergy.acload. Generated from https://github.com/victronenergy/dbus_modbustcp attributes.csv at 205bf75 (sha256 1bd3dfd3115e). Copyright (c) 2014 Victron Energy BV, MIT License. Read-only.",
+  "device": {
+    "address_base": 0
+  },
+  "events": {
+    "Ac": [
+      {
+        "name": "L1_Voltage",
+        "address": 3910,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L1 Voltage"
+      },
+      {
+        "name": "L1_Current",
+        "address": 3911,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L1 Current"
+      },
+      {
+        "name": "L2_Voltage",
+        "address": 3912,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L2 Voltage"
+      },
+      {
+        "name": "L2_Current",
+        "address": 3913,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L2 Current"
+      },
+      {
+        "name": "L3_Voltage",
+        "address": 3914,
+        "datatype": "uint16",
+        "scale": 0.1,
+        "unit": "V",
+        "description": "L3 Voltage"
+      },
+      {
+        "name": "L3_Current",
+        "address": 3915,
+        "datatype": "int16",
+        "scale": 0.1,
+        "unit": "A",
+        "description": "L3 Current"
+      },
+      {
+        "name": "L1_Energy_Forward",
+        "address": 3916,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L1 Energy"
+      },
+      {
+        "name": "L2_Energy_Forward",
+        "address": 3918,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L2 Energy"
+      },
+      {
+        "name": "L3_Energy_Forward",
+        "address": 3920,
+        "datatype": "uint32",
+        "scale": 0.01,
+        "unit": "kWh",
+        "description": "L3 Energy"
+      },
+      {
+        "name": "Frequency",
+        "address": 3922,
+        "datatype": "uint16",
+        "scale": 0.01,
+        "unit": "Hz",
+        "description": "AC Frequency"
+      },
+      {
+        "name": "L1_Power",
+        "address": 3924,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "L1 Power"
+      },
+      {
+        "name": "L2_Power",
+        "address": 3926,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "L2 Power"
+      },
+      {
+        "name": "L3_Power",
+        "address": 3928,
+        "datatype": "int32",
+        "unit": "W",
+        "description": "L3 Power"
+      },
+      {
+        "name": "L1_PowerFactor",
+        "address": 3930,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L1 Power Factor"
+      },
+      {
+        "name": "L2_PowerFactor",
+        "address": 3931,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L2 Power Factor"
+      },
+      {
+        "name": "L3_PowerFactor",
+        "address": 3932,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "L3 Power Factor"
+      },
+      {
+        "name": "PowerFactor",
+        "address": 3933,
+        "datatype": "int16",
+        "scale": 0.001,
+        "description": "Total Power Factor"
+      }
+    ],
+    "acload": [
+      {
+        "name": "Serial",
+        "address": 3903,
+        "datatype": "string",
+        "length": 7,
+        "description": "Serial number"
+      },
+      {
+        "name": "CustomName",
+        "address": 3940,
+        "datatype": "string",
+        "length": 8,
+        "description": "Custom Name"
+      }
+    ]
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "name": "schneider_iem3150",
+  "description": "Schneider Electric iEM3150 / iEM3250 / iEM3350 energy meter (Modbus RTU, function 3). From the Modbus register list in 'iEM3100 / iEM3200 / iEM3300 series User manual', DOCA0005EN-16, 05/2026, pp. 62-69, https://download.schneider-electric.com/files?p_Doc_Ref=DOCA0005EN (sha256 43f3fc74197f). 'This document and its content are protected under applicable copyright laws and provided for informative use only.' (Schneider Electric). Read-only.",
+  "device": {
+    "address_base": 1,
+    "max_read_gap": 0
+  },
+  "events": {
+    "System": [
+      {
+        "name": "Meter_Name",
+        "address": 30,
+        "datatype": "string",
+        "length": 20,
+        "description": "Meter Name"
+      },
+      {
+        "name": "Meter_Model",
+        "address": 50,
+        "datatype": "string",
+        "length": 20,
+        "description": "Meter Model"
+      },
+      {
+        "name": "Manufacturer",
+        "address": 70,
+        "datatype": "string",
+        "length": 20
+      },
+      {
+        "name": "Serial_Number",
+        "address": 130,
+        "datatype": "uint32",
+        "description": "Serial Number"
+      },
+      {
+        "name": "Hardware_Revision",
+        "address": 136,
+        "datatype": "string",
+        "length": 5,
+        "description": "Hardware Revision"
+      },
+      {
+        "name": "Present_Firmware_Version",
+        "address": 1637,
+        "datatype": "uint16",
+        "description": "Present Firmware Version (DLF format): X.Y.ZTT"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_101",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 0,
+        "description": "Diagnostics error status, Bit0 = Code 101; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_102",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 1,
+        "description": "Diagnostics error status, Bit1 = Code 102; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_201",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 2,
+        "description": "Diagnostics error status, Bit2 = Code 201; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_202",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 3,
+        "description": "Diagnostics error status, Bit3 = Code 202; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_203",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 4,
+        "description": "Diagnostics error status, Bit4 = Code 203; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_204",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 5,
+        "description": "Diagnostics error status, Bit5 = Code 204; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_205",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 6,
+        "description": "Diagnostics error status, Bit6 = Code 205; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_206",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 7,
+        "description": "Diagnostics error status, Bit7 = Code 206; 0 = Inactive, 1 = Active"
+      },
+      {
+        "name": "Diagnostics_error_status_Code_207",
+        "address": 45000,
+        "datatype": "uint16",
+        "bit": 8,
+        "description": "Diagnostics error status, Bit8 = Code 207; 0 = Inactive, 1 = Active"
+      }
+    ],
+    "Meter_Data": [
+      {
+        "name": "I1_phase_1_current",
+        "address": 3000,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "I1: phase 1 current"
+      },
+      {
+        "name": "I2_phase_2_current",
+        "address": 3002,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "I2: phase 2 current"
+      },
+      {
+        "name": "I3_phase_3_current",
+        "address": 3004,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "I3: phase 3 current"
+      },
+      {
+        "name": "Current_Avg",
+        "address": 3010,
+        "datatype": "float32",
+        "unit": "A",
+        "description": "Current Avg"
+      },
+      {
+        "name": "Voltage_L1-L2",
+        "address": 3020,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L1-L2"
+      },
+      {
+        "name": "Voltage_L2-L3",
+        "address": 3022,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L2-L3"
+      },
+      {
+        "name": "Voltage_L3-L1",
+        "address": 3024,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L3-L1"
+      },
+      {
+        "name": "Voltage_L-L_Avg",
+        "address": 3026,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L-L Avg"
+      },
+      {
+        "name": "Voltage_L1-N",
+        "address": 3028,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L1-N"
+      },
+      {
+        "name": "Voltage_L2-N",
+        "address": 3030,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L2-N"
+      },
+      {
+        "name": "Voltage_L3-N",
+        "address": 3032,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L3-N"
+      },
+      {
+        "name": "Voltage_L-N_Avg",
+        "address": 3036,
+        "datatype": "float32",
+        "unit": "V",
+        "description": "Voltage L-N Avg"
+      },
+      {
+        "name": "Active_Power_Phase_1",
+        "address": 3054,
+        "datatype": "float32",
+        "unit": "kW",
+        "description": "Active Power Phase 1"
+      },
+      {
+        "name": "Active_Power_Phase_2",
+        "address": 3056,
+        "datatype": "float32",
+        "unit": "kW",
+        "description": "Active Power Phase 2"
+      },
+      {
+        "name": "Active_Power_Phase_3",
+        "address": 3058,
+        "datatype": "float32",
+        "unit": "kW",
+        "description": "Active Power Phase 3"
+      },
+      {
+        "name": "Total_Active_Power",
+        "address": 3060,
+        "datatype": "float32",
+        "unit": "kW",
+        "description": "Total Active Power"
+      },
+      {
+        "name": "Total_Power_Factor",
+        "address": 3084,
+        "datatype": "float32",
+        "description": "Total Power Factor: -1 < PF < 0 = Quad 2, active power negative, capacitive; -2 < PF < -1 = Quad 3, active power negative, inductive; 0 < PF < 1 = Quad 1, active power positive, inductive; 1 < PF < 2 = Quad 4, active power positive, capacitive"
+      },
+      {
+        "name": "Frequency",
+        "address": 3110,
+        "datatype": "float32",
+        "unit": "Hz"
+      }
+    ],
+    "Energy": [
+      {
+        "name": "Total_Active_Energy_Import",
+        "address": 3204,
+        "datatype": "int64",
+        "unit": "Wh",
+        "description": "Total Active Energy Import"
+      },
+      {
+        "name": "Partial_Active_Energy_Import",
+        "address": 3256,
+        "datatype": "int64",
+        "unit": "Wh",
+        "description": "Partial Active Energy Import"
+      },
+      {
+        "name": "Active_Energy_Import_Phase_1",
+        "address": 3518,
+        "datatype": "int64",
+        "unit": "Wh",
+        "description": "Active Energy Import Phase 1"
+      },
+      {
+        "name": "Active_Energy_Import_Phase_2",
+        "address": 3522,
+        "datatype": "int64",
+        "unit": "Wh",
+        "description": "Active Energy Import Phase 2"
+      },
+      {
+        "name": "Active_Energy_Import_Phase_3",
+        "address": 3526,
+        "datatype": "int64",
+        "unit": "Wh",
+        "description": "Active Energy Import Phase 3"
+      }
+    ]
+  }
+}

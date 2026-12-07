@@ -1521,7 +1521,9 @@ def _merge(connections: list[dict[str, Any]], found: list[dict[str, Any]]) -> li
                 added.append(unit)
             device = next(d for d in devices if d.get("unit_id", 1) == unit)
             if "sunspec" in f and device.get("register_map") != "sunspec":
-                if device.get("register_map_file"):
+                if device.get("register_map") == "library":
+                    notes.append("SunSpec detected, device map kept")
+                elif device.get("register_map_file"):
                     notes.append("SunSpec detected, register_map_file kept")
                 else:
                     device["register_map"] = "sunspec"
@@ -1654,6 +1656,28 @@ def list_serial_ports() -> dict[str, Any]:
     }
 
 
+@zelos_sdk.action(
+    "List Device Maps",
+    "The register maps bundled with the extension, as choices for a device's Device Map "
+    "field (Register Map: Device library).",
+    standalone=True,
+    hidden=True,
+    read_only=True,
+)
+def list_device_maps() -> dict[str, Any]:
+    """The app's `action-choices` contract: `choices` in the order to show."""
+    import json
+
+    from zelos_extension_modbus.register_map import LIBRARY, library_maps
+
+    choices = []
+    for name in library_maps():
+        described = json.loads((LIBRARY / f"{name}.json").read_text(encoding="utf-8"))
+        # The description leads with the device; the source and licence follow.
+        choices.append({"value": name, "detail": described.get("description", "").split(". ")[0]})
+    return {"status": "success", "choices": choices}
+
+
 def _port_detail(p: Any) -> str:
     detail = p.description if p.description != "n/a" else ""
     if Path(p.device).is_symlink():
@@ -1679,4 +1703,5 @@ ALL_ACTIONS = [
     verify_map,
     auto_config,
     list_serial_ports,
+    list_device_maps,
 ]

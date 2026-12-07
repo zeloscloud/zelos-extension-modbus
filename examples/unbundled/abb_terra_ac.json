@@ -1,0 +1,142 @@
+{
+  "name": "abb_terra_ac",
+  "description": "Warning: the charger treats read polling as its communication heartbeat. As a secondary device of a local controller it expects a request within its Communication timeout (default 60 s, settable from 10 s); when polling stops it can enter an error state and stop the charging session, and polling from here can hide a failed controller. Keep the poll period below the timeout (ABB recommends polling every 30 to 90 s). ABB Terra AC wallbox, Modbus RTU (RS485) and Modbus TCP, FC 03, addresses printed in hex (4000h = 16384). Source: \"TERRA AC WALLBOX TAC Modbus Communication\" (Modbus RTU RS485 and TCP/IP), rev 1.7, July 2022, https://library.e.abb.com/public/4124e0d39f614ba7b0a7a6f7a2ce1f99/ABB_Terra_AC_Charger_ModbusCommunication_v1.7.pdf (sha256 2c1491975163). \u00a9 Copyright ABB. All rights reserved. Left out: the write-only registers. Read-only.",
+  "device": {
+    "address_base": 0,
+    "max_read_gap": 0
+  },
+  "events": {
+    "Modbus_Map": [
+      {
+        "name": "Serial_Number",
+        "address": 16384,
+        "datatype": "uint64",
+        "description": "Read as hex, bytes 7 to 0: connector type (47 = G type 2 cable, 50 = P type 1 cable, 53 = S type 2 socket with shutter, 54 = T type 2 socket), rated power (07, 11, 22 kW), plant ID, spare, production week, production year, unique serial high, low. 0x5422040049200025 is TACW22-4-4920-T0025"
+      },
+      {
+        "name": "Firmware_version",
+        "address": 16388,
+        "datatype": "uint32",
+        "description": "Read as hex, one byte each: major, minor, patch, reserved. 0x01021300 is v1.2.13"
+      },
+      {
+        "name": "User_Settable_Max_Current",
+        "address": 16390,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Maximum current the hardware supports, settable in the Terra Config app"
+      },
+      {
+        "name": "Error_Code",
+        "address": 16392,
+        "datatype": "uint32",
+        "description": "0 = no error; others: Terra AC user manual"
+      },
+      {
+        "name": "Socket_Lock_State",
+        "address": 16394,
+        "datatype": "uint32",
+        "values": {
+          "0": "No cable is plugged",
+          "1": "Cable connected to the charging station, unlocked",
+          "17": "Cable connected to the charging station, locked",
+          "257": "Cable connected to the charging station and the vehicle, unlocked",
+          "273": "Cable connected to the charging station and the vehicle, locked"
+        },
+        "description": "Locking exists on socket versions only"
+      },
+      {
+        "name": "Charging_State",
+        "address": 16396,
+        "datatype": "uint32",
+        "values": {
+          "0": "State A (idle)",
+          "256": "State B1 (EV plugged in, pending authorization)",
+          "512": "State B2 (EV plugged in, EVSE ready for charging, PWM)",
+          "768": "State C1 (EV ready for charge, S2 closed, no PWM)",
+          "1024": "State C2 (charging contact closed, energy delivering)",
+          "1280": "Others",
+          "32768": "State A (idle), below the value commanded by 4100h",
+          "33024": "State B1 (EV plugged in, pending authorization), below the value commanded by 4100h",
+          "33280": "State B2 (EV plugged in, EVSE ready for charging, PWM), below the value commanded by 4100h",
+          "33536": "State C1 (EV ready for charge, S2 closed, no PWM), below the value commanded by 4100h",
+          "33792": "State C2 (charging contact closed, energy delivering), below the value commanded by 4100h",
+          "34048": "Others, below the value commanded by 4100h"
+        },
+        "description": "IEC 61851-1 state in bits 14 to 8, bit 15 set while charging below the value commanded by 4100h; the other bytes are spare"
+      },
+      {
+        "name": "Charging_Current_Limit",
+        "address": 16398,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001,
+        "description": "Limit chosen by the charger, including the limit set over Modbus"
+      },
+      {
+        "name": "Charging_Current_L1",
+        "address": 16400,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001
+      },
+      {
+        "name": "Charging_Current_L2",
+        "address": 16402,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001
+      },
+      {
+        "name": "Charging_Current_L3",
+        "address": 16404,
+        "datatype": "uint32",
+        "unit": "A",
+        "scale": 0.001
+      },
+      {
+        "name": "Voltage_L1",
+        "address": 16406,
+        "datatype": "uint32",
+        "unit": "V",
+        "scale": 0.1,
+        "description": "Line to neutral or line to line, by grid type setting"
+      },
+      {
+        "name": "Voltage_L2",
+        "address": 16408,
+        "datatype": "uint32",
+        "unit": "V",
+        "scale": 0.1
+      },
+      {
+        "name": "Voltage_L3",
+        "address": 16410,
+        "datatype": "uint32",
+        "unit": "V",
+        "scale": 0.1
+      },
+      {
+        "name": "Active_Power",
+        "address": 16412,
+        "datatype": "uint32",
+        "unit": "W"
+      },
+      {
+        "name": "Energy_Delivered",
+        "address": 16414,
+        "datatype": "uint32",
+        "unit": "Wh",
+        "description": "Energy of the current session"
+      },
+      {
+        "name": "Communication_timeout",
+        "address": 16416,
+        "datatype": "uint16",
+        "unit": "s",
+        "description": "Time without any Modbus request after which the charger declares the communication lost. Default 60 s"
+      }
+    ]
+  }
+}
